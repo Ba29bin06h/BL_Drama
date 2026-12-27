@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
+<title>台灣BL劇2_其他分類</title>
+
+<style>
+/* ============================================================
+   1. 全域變數與基礎設定
+   ============================================================ */
+:root {
+  --main: #2563eb;
+  --main-dark: #1e40af;
+  --bg: linear-gradient(to right, #e6f2ff, #e6fce6);
+  --card: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --table-head: #f8fafc;
+  --row-blue: #eef6ff;
+  --row-purple: #f6f0ff;
+  --row-green: #f1fbf4;
+  --link-main-dark: #93c5fd;
+  --table-border: #000000;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+body.dark {
+  --bg: linear-gradient(to right, #0f172a, #111827);
+  --card: #1f2937;
+  --text: #e0e7ff;
+  --border: #374151;
+  --table-head: #334155;
+  --row-blue: #1e2c44;
+  --row-purple: #2a223b;
+  --row-green: #1e3a2f;
+  --link-main-dark: #80b3ff;
+  --table-border: #3a3f52;  
+}
+
+/* ============================================================
+   2. 導覽列與按鈕
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a,
+.navbar .right-buttons button {
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--main);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a {
+  color: var(--main) !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--main) !important;
+  padding: 4px 8px;
+}
+
+.navbar .right-buttons a { padding: 4px 12px; }
+.navbar .right-buttons { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.navbar .right-buttons button { padding: 6px 12px; background: var(--card); color: var(--text); }
+
+.navbar .home-link:hover,
+.navbar .right-buttons a:hover,
+.navbar .right-buttons button:hover {
+  background-color: var(--main-dark) !important;
+  color: white !important;
+  border-color: var(--main-dark) !important;
+}
+
+/* ============================================================
+   3. 主要佈局與側邊欄
+   ============================================================ */
+.layout { max-width: 1600px; margin: 40px auto; display: grid; grid-template-columns: 220px 1fr 220px; gap: 30px; align-items: start; }
+
+.side { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); height: fit-content; }
+.side h3 { margin-top: 0; font-size: 16px; text-align: center; }
+.side a { display: block; text-decoration: none; color: var(--main); margin: 8px 0; font-size: 14px; }
+.side a:hover, .content h2 a:hover { color: var(--main-dark); text-decoration: underline; }
+
+body.dark .side { color: #cbd5e1; }
+body.dark .side a { color: var(--link-main-dark); }
+body.dark .side a:hover, body.dark .content h2 a:hover { color: #ffffff; }
+
+/* ============================================================
+   4. 內容區與文字樣式
+   ============================================================ */
+.content { background: var(--card); padding: 20px 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); min-width: 0; }
+.content h1, .content h2, .content h3 { text-align: center; color: var(--text); margin: 20px 0 15px; font-weight: 600; }
+.content h2 a { color: var(--main); text-decoration: underline; }
+body.dark .content h2 a { color: var(--link-main-dark); }
+
+.card-link.bold-black { font-family: '黑體', 'Microsoft JhengHei', sans-serif; font-weight: 700; color: var(--text) !important; text-decoration: none !important; cursor: default; }
+.card-link .num { display: inline-block; text-align: right; margin-right: 6px; }
+body.dark .card-link.bold-black { color: #ffffff !important; }
+
+.desc-list { list-style: none; padding: 0; margin: 0; }
+.desc-list li { margin: 3px 0; padding-left: 14px; position: relative; line-height: 1.4; }
+.desc-list li::before { content: "-"; position: absolute; left: 0; color: var(--text); }
+
+/* ============================================================
+   5. 資料表格樣式
+   ============================================================ */
+.table-wrapper { overflow: auto; margin-top: 20px; max-height: 600px; }
+table { width: 100%; border-collapse: collapse; min-width: 900px; table-layout: fixed; }
+th, td { padding: 8px; border-bottom: 1px solid var(--table-border); text-align: left; }
+table tbody td.center { border-right: 1px solid var(--table-border); text-align: center; }
+
+/* 用 box-shadow 畫底線，往下捲動時才不會消失 */
+thead tr th { background: var(--table-head); position: sticky; top: 0; z-index: 5; font-weight: 600; font-size: 0.9rem; border-bottom: none; padding-bottom: 10px; box-shadow: inset 0 -2px 0 var(--table-border); text-align: center; }
+body.dark thead tr th { background: #2c3340; box-shadow: inset 0 -2px 0 #475569; } /* 深色表頭與其他頁一致 */
+table a { color: var(--main); text-decoration: underline; }
+body.dark table a { color: var(--link-main-dark); }
+.content table tbody tr:hover td { color: inherit !important; }
+.row-bold { font-weight: bold; }
+.row-green, .row-green td, .slide-3 .cell-green { background-color: var(--row-green); }
+
+/* ============================================================
+   6. 輪播組件與互動分頁
+   ============================================================ */
+.slider { position: relative; width: 100%; margin-top: 20px; }
+.slider-window { overflow: hidden; }
+.slider-track { display: flex; transition: transform 0.4s ease; }
+.slide { min-width: 100%; text-align: center; }
+
+.nav { position: absolute; top: 50%; transform: translateY(-50%); background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 50%; width: 40px; height: 40px; cursor: pointer; z-index: 5; transition: 0.25s; }
+.prev { left: -50px; }
+.next { right: -50px; }
+.nav:hover { background: var(--main); color: #ffffff; border-color: var(--main); }
+
+.dots { text-align: center; margin-top: 15px; }
+.dots span { display: inline-block; width: 10px; height: 10px; margin: 5px; background: #cbd5e1; border-radius: 50%; cursor: pointer; }
+.dots span.active { background: var(--main); transform: scale(1.2); }
+body.dark .dots span.active { background: var(--link-main-dark); }
+
+.tf-header { display: flex; justify-content: center; align-items: center; position: relative; }
+.tf-select { position: absolute; right: 0; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ============================================================
+   7. 簡報專屬樣式 (Slide 1 ~ 5)
+   ============================================================ */
+.slide-2 th:nth-child(1), .slide-2 td:nth-child(1) { width: 10%; }
+.slide-2 th:nth-child(2), .slide-2 td:nth-child(2) { width: 25%; }
+.slide-2 th:nth-child(n+3), .slide-2 td:nth-child(n+3) { width: 14%; }
+   
+.slide-3 th, .slide-3 td:last-child, .slide-3 th:last-child { border-right: none !important; }
+.slide-3 td:nth-child(1), .slide-3 td:nth-child(3), .slide-3 td:nth-child(5) { border-right: 1px solid var(--table-border); }
+.slide-3 th[rowspan], .slide-3 td:first-child { border-right: 1px solid var(--table-border) !important; }
+.slide-3 td[colspan="2"], .slide-3 th[colspan="2"] { border-right: 1px solid var(--table-border); }
+
+.slide-5 th:nth-child(1), 
+.slide-5 td:nth-child(1), 
+.slide-6 th:nth-child(1), 
+.slide-6 td:nth-child(1) { width: 20%; }
+
+.slide-5 th:nth-child(n+2), 
+.slide-5 td:nth-child(n+2), 
+.slide-6 th:nth-child(n+2), 
+.slide-6 td:nth-child(n+2) { width: 40%; }
+
+#Summary th.no-right-border { border-right: none !important; }
+#Summary .text-center td { text-align: center; }
+
+/* 角色設定：兩列標題整組固定，黑線用 box-shadow 畫在格子內，捲動時不會消失 */
+#Role thead { position: sticky; top: 0; z-index: 6; }
+#Role thead th { position: static; border-bottom: none; padding-bottom: 8px; }
+#Role thead tr:nth-child(1) th { box-shadow: inset 0 -1px 0 var(--table-border); }
+#Role thead tr:nth-child(1) th[rowspan],
+#Role thead tr:nth-child(2) th { box-shadow: inset 0 -2px 0 var(--table-border); }
+body.dark #Role thead tr:nth-child(1) th { box-shadow: inset 0 -1px 0 #475569; }
+body.dark #Role thead tr:nth-child(1) th[rowspan],
+body.dark #Role thead tr:nth-child(2) th { box-shadow: inset 0 -2px 0 #475569; }
+
+
+/* ============================================================
+   8. 資料篩選器與 DataTables 覆寫設定
+   ============================================================ */
+.filter-panel { background: var(--table-head); padding: 15px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; }
+.filter-container { background: var(--card); border-radius: 8px; padding: 8px 12px; }
+.row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.row-bottom { display: flex; align-items: center; gap: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+.row-mid { display: none; gap: 15px; background: var(--table-head); padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+
+.filter-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.filter-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: 1; min-width: 120px; }
+.filter-group { display: flex; flex-direction: column; min-width: 150px; }
+.filter-group label { font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; color: var(--text); }
+
+.mode-disabled { opacity: 0.5; pointer-events: none; filter: grayscale(0.5); }
+.reset-btn { padding: 8px 16px; background-color: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.reset-btn:hover { background-color: #c82333; }
+
+select { height: 32px; padding: 0 5px; border: 1px solid var(--border); border-radius: 4px; background-color: var(--card); color: var(--text); }
+
+#drillTable th, #drillTable td { white-space: normal !important; word-break: break-all; vertical-align: middle; }
+#drillTable thead th { text-align: center !important; cursor: pointer !important; position: relative; padding-right: 18px !important; }
+#drillTable thead th::after { content: " ↕"; font-size: 10px; color: #999; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
+#drillTable thead th.sorting_asc::after { content: " ↑"; color: #0d6efd; }
+#drillTable thead th.sorting_desc::after { content: " ↓"; color: #dc3545; }
+
+table.dataTable thead th, body.dark table.dataTable thead th { box-shadow: none; } /* DataTables 表頭在獨立的捲動區，不需要 box-shadow 底線 */
+table.dataTable thead .sorting::after, table.dataTable thead .sorting_asc::after, table.dataTable thead .sorting_desc::after { display: none !important; }
+table tbody tr, table tbody td, .dataTables_scrollBody td, .slide-1 tbody td { background-color: var(--card) !important; color: var(--text); }
+table tbody tr:hover td { background-color: rgba(37, 99, 235, 0.08); }
+
+/* ============================================================
+   9. 響應式設計
+   ============================================================ */
+@media(max-width: 1200px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { order: 2; }
+  .content { order: 1; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <!-- 左側回目錄 -->
+  <a href="https://ba29bin06h.github.io/BL_Drama/Catalog.html" class="home-link">
+    🏠 回目錄 (Back To Catalog)
+  </a>
+  <a href="https://ba29bin06h.github.io/BL_Drama/TWBL.html" class="home-link">
+    📖 回台灣BL劇
+  </a>
+  
+  <!-- 右側按鈕群 -->
+  <div class="right-buttons">
+    <a href="https://www.dcard.tw/@ba06bin29h" target="_blank">
+      💬 Dcard 個人牆
+    </a>
+    <button id="darkBtn" onclick="toggleDark()">🌙 夜間模式</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- 左側欄 -->
+  <aside class="side left">
+    <h3>📂巴比恩整理區</h3>
+    <hr />
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/TWBL1_Company.html"><span class="num">1.</span>依工作室分類</a>
+    <a class="card-link bold-black"><span class="num">2.</span>其他分類</a>
+	<a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/International.html" target="_blank"><span class="num">3.</span>跨國整理(另開視窗)</a>
+	<hr class="divider"> 
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/TWBL4_Actors.html"><span class="num">4.</span>依演員分類</a>
+    <a class="card-link" href="https://www.dcard.tw/f/tvepisode/p/259107016" target="_blank"><span class="num">5.</span>依男團分類</a>
+	<hr class="divider"> 
+	<br>
+	<br>
+	<br>
+	<br>	
+  </aside>
+
+  <!-- 中間內容 ✅（重點） -->
+  <div class="content">
+	<div class="slider">
+	<h1>台灣BL劇2_其他分類</h1>
+	  <button class="nav prev" onclick="moveSlide(-1)">❮</button>
+		<div class="slider-window">
+        <div class="slider-track" id="track">
+		
+<!-- BL資訊 -->		
+<!-- Slide 1 -->
+<div class="slide slide-1" id="IOT">
+    <h2 style="margin-top:0;">IOT Simulation</h2>
+    
+<div class="filter-panel">
+    <div class="row-top">
+        <div id="areaA" class="filter-group">
+            <label class="method-label">方式 A. 方向篩選</label>
+            <select id="mainCategory">
+                <option value="">-- 請選擇 --</option>
+                <option value="Supply">S. 台腐搖籃集</option>
+                <option value="Demand">D. 依工作室分類</option>
+            </select>
+        </div>
+        <button class="reset-btn" id="btnReset">全部重設</button>
+    </div>
+
+    <div id="dynamic-row" class="row-mid dynamic-row-hidden">
+        <div id="step2-group" class="filter-item">
+            <label id="labelStep2">次級</label>
+            <select id="step2"></select>
+        </div>
+        <div id="step3-group" class="filter-item">
+            <label id="labelStep3">三級</label>
+            <select id="step3"></select>
+        </div>
+        <div id="step4-group" class="filter-item">
+            <label id="labelStep4">四級</label>
+            <select id="step4"></select>
+        </div>
+    </div>
+
+    <div class="row-bottom">
+        <div id="areaB" class="filter-group">
+            <label class="method-label">方式 B. 演員篩選</label>
+            <select id="filterAct">
+                <option value="">-- 全部 --</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+    <div class="table-container" style="margin-top: 10px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <table id="drillTable" class="display nowrap" style="width:100%">
+        </table>
+    </div>
+</div>
+<!-- 貼到這裡 -->
+
+
+
+<!-- Slide 2 -->
+<div class="slide slide-2">
+  <h2>台灣BL劇如何取名字</h2>
+  <div class="table-wrapper">
+  <table>
+  <thead>
+    <tr>
+      <th>BL上映日期</th>
+      <th>BL劇名</th>
+      <th>主攻</th>
+	  <th>主受</th>
+	  <th>副攻</th>
+	  <th>副受</th>
+	</tr>     
+  </thead>
+      <tbody>
+      <!-- 【台灣BL劇取名相關資料】的資料請放這裡 -->
+      <tr>
+        <td>2018-01-30</td>
+        <td>是非</td>
+        <td>是奕杰</td>
+        <td>非盛哲</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2018-03-06</td>
+        <td>越界</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>王振武</td>
+        <td>王振文</td>
+      </tr>
+      <tr>
+        <td>2021-05-20</td>
+        <td>約·定</td>
+        <td>金予真</td>
+        <td>石磊</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2022-04-15</td>
+        <td>正負之間</td>
+        <td>鄭則守</td>
+        <td>傅理躬</td>
+        <td>加藤勇氣</td>
+        <td>簡英澤</td>
+      </tr>
+      <tr>
+        <td>2024-02-02</td>
+        <td>恆久定律</td>
+        <td>褚一平</td>
+        <td>恆9</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2024-08-12</td>
+        <td>彈一場完美戀愛</td>
+        <td>Neil</td>
+        <td>Sea</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2024-10-23</td>
+        <td>看見愛</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2024-12-20</td>
+        <td>全面管控</td>
+        <td>恆4</td>
+        <td>羅布仕</td>
+        <td>林賈騫</td>
+        <td>周禎群</td>
+      </tr>
+      <tr>
+        <td>2025-03-28</td>
+        <td>對立而已</td>
+        <td>黑宇柏</td>
+        <td>白舟齊</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td rowspan='2'>2025-06-27</td>
+        <td rowspan='2'>靈魂約定</td>
+        <td>葉海淵</td>
+        <td>夏茶</td>
+        <td>江百凌</td>
+        <td>陳千歲</td>
+      </tr>
+      <tr>
+        <td>關日清</td>
+        <td>夏澤方</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+	  <!--貼到這裡 -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+<!-- Slide 3 -->
+<div class="slide slide-3">
+
+  <div class="tf-header">
+    <h2>僕人王子</h2>
+
+    <!-- 🔘 子分類按鈕 -->
+    <select class="tf-select" onchange="switchTab(this)">
+      <option value="Summary">劇情大綱</option>
+	  <option value="Role">角色設定</option>
+    </select>
+  </div>
+
+  <!-- ===== 劇情大綱 ===== -->
+  <!-- 要在style裡面加上 【<th rowspan="2" class="no-right-border">項目</th>】 -->
+  <!-- 要在上映日期上面的<tr>加上 【class="text-center】 -->
+  <div class="tab-content active" id="Summary">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+  <tr>
+    <th class="no-right-border">項目</th>
+    <th colspan="2">看見愛</th>
+    <th colspan="2">全面管控</th>
+    <th colspan="2">獨佔接班人</th>
+  </tr>   
+  </thead>
+      <tbody>
+	  <!-- 【劇情大綱】的資料請放這裡 -->
+	<tr class="text-center">
+	  <td style="text-align: left;">上映日期</td>
+	  <td colspan="2">2024-10-23</td>
+	  <td colspan="2">2024-12-20</td>
+	  <td colspan="2">2025-02-14</td>
+	</tr>
+      <tr>
+        <td>公司</td>
+        <td colspan='2'>恆鋒集團</td>
+        <td colspan='2'>&nbsp;</td>
+        <td colspan='2'>鴻澤禮儀</td>
+      </tr>
+      <tr>
+        <td>家庭狀況</td>
+        <td colspan='2'>堂兄弟<br>母親未知</td>
+        <td colspan='2'>外面兄弟姊妹很多<br>媽媽離婚</td>
+        <td colspan='2'>養兄弟<br>父親離開，母親改嫁</td>
+      </tr>
+      <tr>
+        <td>接班態勢</td>
+        <td colspan='2'>父傳子，但堂哥來搶</td>
+        <td colspan='2'>?</td>
+        <td colspan='2'>養兄傳給親弟</td>
+      </tr>
+      <tr>
+        <td>婚約</td>
+        <td colspan='2'>主CP</td>
+        <td colspan='2'>X</td>
+        <td colspan='2'>副CP</td>
+      </tr>
+      <tr>
+        <td>找廢二代</td>
+        <td colspan='2'>摔到山谷</td>
+        <td colspan='2'>10點門禁</td>
+        <td colspan='2'>被當作通緝犯</td>
+      </tr>
+      <tr>
+        <td>綁架廢二代</td>
+        <td colspan='2'>搞錯人</td>
+        <td colspan='2'>綁架</td>
+        <td colspan='2'>強制訓練</td>
+      </tr>
+      <tr>
+        <td>特殊形態</td>
+        <td colspan='2'>聽不見</td>
+        <td colspan='2'>沒有心跳</td>
+        <td colspan='2'>弟弟坐輪椅</td>
+      </tr>
+      <tr>
+        <td>生日</td>
+        <td colspan='2'>兩人生日</td>
+        <td colspan='2'>684生日+恆4出廠日</td>
+        <td colspan='2'>唐篤知父母忌日</td>
+      </tr>
+      <tr>
+        <td>定情物</td>
+        <td colspan='2'>X</td>
+        <td colspan='2'>軍工廠製造的手環</td>
+        <td colspan='2'>琴弦製作的手環</td>
+      </tr>
+      <tr>
+        <td>頓悟</td>
+        <td colspan='2'>自己領悟</td>
+        <td colspan='2'>先調教後領悟</td>
+        <td colspan='2'>哥哥的事被迫成長</td>
+      </tr>
+      <tr>
+        <td>雙向治癒</td>
+        <td colspan='2'>讓彼此知道存在的意義</td>
+        <td colspan='2'>讓彼此知道自己是不可複製的</td>
+        <td colspan='2'>攻因為受走出傷痛；受??</td>
+      </tr>
+      <tr>
+        <td>廢物型態</td>
+        <td colspan='2'>為了反抗家庭的束縛<br>所以耍廢</td>
+        <td colspan='2'>因為母親離開，所以開始耍廢</td>
+        <td colspan='2'>因為對血害怕，所以逃避接班(進公司還穿短褲)</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+
+  <!-- ===== 角色設定 ===== -->
+  <div class="tab-content" id="Role">
+    <div class="table-wrapper">
+      <table>	
+<thead>
+  <tr>
+    <th rowspan="2">項目</th>
+    <th colspan="2">看見愛</th>
+    <th colspan="2">全面管控</th>
+    <th colspan="2">獨佔接班人</th>
+  </tr>
+
+  <tr>
+    <th class="sub-head">演員</th>
+    <th class="sub-head">角色</th>
+
+    <th class="sub-head">演員</th>
+    <th class="sub-head">角色</th>
+
+    <th class="sub-head">演員</th>
+    <th class="sub-head">角色</th>
+  </tr>  
+  </thead>
+      <tbody>
+	  <!-- 【角色設定】的資料請放這裡 -->
+      <tr>
+        <td>主攻</td>
+        <td>金雲</td>
+        <td>聽不見的看護<br>姜紹朋</td>
+        <td>張哲偉</td>
+        <td>高科技機器人<br>恆4</td>
+        <td>毛祈生</td>
+        <td>冷血師傅<br>唐篤知</td>
+      </tr>
+      <tr>
+        <td>主受</td>
+        <td>林宇</td>
+        <td>楊子翔</td>
+        <td>陳峻廷</td>
+        <td>羅布仕</td>
+        <td>張家陞</td>
+        <td>王湛</td>
+      </tr>
+      <tr>
+        <td>與主攻有關</td>
+        <td>李悠</td>
+        <td>宋舒禾</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>鄭吏佑</td>
+        <td>紀輝宇</td>
+      </tr>
+      <tr>
+        <td>與主受有關</td>
+        <td>艾雨帆</td>
+        <td>鄭雨儂</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>孫麥傑</td>
+        <td>Ian</td>
+      </tr>
+      <tr>
+        <td>床戲</td>
+        <td colspan='2'>EP11、EP13</td>
+        <td colspan='2'>EP4、EP10</td>
+        <td colspan='2'>EP12</td>
+      </tr>
+      <tr>
+        <td>關係</td>
+        <td colspan='2'>&nbsp;</td>
+        <td colspan='2'>&nbsp;</td>
+        <td colspan='2'>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>副攻</td>
+        <td>林家佑</td>
+        <td>成豐傑</td>
+        <td>羅章恩</td>
+        <td>林賈騫</td>
+        <td>徐瑋澤</td>
+        <td>張以慶</td>
+      </tr>
+      <tr>
+        <td>副受</td>
+        <td>林詠傑</td>
+        <td>王信家</td>
+        <td>洪言翔</td>
+        <td>周禎群</td>
+        <td>朴靖恆</td>
+        <td>涂井和</td>
+      </tr>
+      <tr>
+        <td>與副攻有關</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>與副受有關</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>紀欣伶</td>
+        <td>周宥寧</td>
+      </tr>
+      <tr>
+        <td>床戲</td>
+        <td colspan='2'>EP4假床戲(喝酒吐整身)<br>EP13真床戲</td>
+        <td colspan='2' style="text-align: center;" >X</td>
+        <td colspan='2'>EP7假床戲(喝酒打翻)<br>EP11、EP12真床戲</td>
+      </tr>
+      <tr>
+        <td>關係</td>
+        <td colspan='2'>管家v.s.黑道小弟</td>
+        <td colspan='2'>債權人v.s.債務人(同學)</td>
+        <td colspan='2'>高中同學(婚顧v.s.公司小開)</td>
+      </tr>
+      <tr>
+        <td>陳柏文參與</td>
+        <td colspan='2' style="text-align: center;" >O</td>
+        <td colspan='2' style="text-align: center;" >X</td>
+        <td colspan='2' style="text-align: center;" >O</td>
+      </tr>
+      <tr>
+        <td>身高差</td>
+        <td colspan='2' style="text-align: center;" >O</td>
+        <td colspan='2' style="text-align: center;" >O</td>
+        <td colspan='2' style="text-align: center;" >O</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <!-- 如果有新的劇，請往下貼 -->  
+  <!-- 這裡是第3張最後面 --> 
+</div>
+
+
+<div class="slide slide-3">
+
+  <div class="tf-header">
+    <h2>平行世界的戀人</h2>
+    <!-- 🔘 子分類按鈕 -->
+    <select class="tf-select" onchange="switchTab(this)">
+      <option value="Summary">劇情大綱</option>
+	  <option value="Role">角色設定</option>
+	  <option value="Detail">角色細節</option>
+    </select>
+  </div>
+
+  <!-- ===== 劇情大綱 ===== -->
+  <!-- 要在style裡面加上 【<th rowspan="2" class="no-right-border">項目</th>】 -->
+  <!-- 要在上映日期上面的<tr>加上 【class="text-center"】 -->
+  <div class="tab-content active" id="Summary">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+  <tr>
+    <th rowspan="2" class="no-right-border">項目</th>
+    <th colspan="2">遇見未來的你</th>
+    <th colspan="2">靈魂約定</th>
+    <th colspan="2">向流星許願的我們</th>
+  </tr>   
+  </thead>
+      <tbody>
+	  <!-- 【劇情大綱】的資料請放這裡 -->
+      <tr class="text-center">
+        <td style="text-align: left;">上映日期</td>
+        <td colspan='2'>2022-12-28</td>
+        <td colspan='2'>2025-06-27</td>
+        <td colspan='2'>2026-03-26</td>
+      </tr>  
+      <tr>
+        <td>主攻主受相遇</td>
+        <td colspan='2'>客訴相遇</td>
+        <td colspan='2'>蟬鳴相遇</td>
+        <td colspan='2'>小幫手相遇</td>
+      </tr>
+      <tr>
+        <td>黑白配色</td>
+        <td colspan='2'>西裝</td>
+        <td colspan='2'>頭髮</td>
+        <td colspan='2'>吊嘎</td>
+      </tr>
+      <tr>
+        <td>年齡</td>
+        <td colspan='2'>1994攻 v.s. 1978受<br>(1994攻 v.s. 2004受)</td>
+        <td colspan='2'>2005攻 v.s. 1956受<br>(2005攻 v.s. 2005受)</td>
+        <td colspan='2'>實際2003 v.s. 2003<br> (Wiki1997 v.s. 1998)<br>年齡有bug</td>
+      </tr>
+      <tr>
+        <td>樓梯用途</td>
+        <td colspan='2'>我都坐電梯</td>
+        <td colspan='2'>靈魂交換</td>
+        <td colspan='2'>告白+賣冰</td>
+      </tr>
+      <tr>
+        <td>睡覺的地方</td>
+        <td colspan='2'>沙發(郁哉表示…)</td>
+        <td colspan='2'>宿舍床墊</td>
+        <td colspan='2'>地板+床墊</td>
+      </tr>
+      <tr>
+        <td>卡打車~<br>菸要漲價耶</td>
+        <td colspan='2'>R牌汽車直接違停</td>
+        <td colspan='2'>被鞭炮嚇到</td>
+        <td colspan='2'>殺到碼頭去</td>
+      </tr>
+      <tr>
+        <td>粥</td>
+        <td colspan='2'>生病煮粥</td>
+        <td colspan='2'>宵夜海鮮粥</td>
+        <td colspan='2'>醒酒魚粥</td>
+      </tr>
+      <tr>
+        <td>受→攻<br>定情物</td>
+        <td colspan='2'>幸運繩</td>
+        <td colspan='2'><ul class='desc-list'><li>送的那隻蟬</li><li>熊貓、木雕</li></ul></td>
+        <td colspan='2'>項鍊</td>
+      </tr>
+      <tr>
+        <td>擦藥</td>
+        <td colspan='2'>打拳擊受傷擦藥</td>
+        <td colspan='2'>擦藥+冰敷</td>
+        <td colspan='2'>打架冰敷</td>
+      </tr>
+      <tr>
+        <td>受要切段段</td>
+        <td colspan='2'>切八段</td>
+        <td colspan='2'>這條紅線該切喔</td>
+        <td colspan='2'>切好幾十段</td>
+      </tr>
+      <tr>
+        <td>結尾四人</td>
+        <td colspan='2'>永幸婚禮</td>
+        <td colspan='2'>畢業典禮</td>
+        <td colspan='2'>玩水</td>
+      </tr>
+      <tr>
+        <td>使者</td>
+        <td colspan='2'>福德哥</td>
+        <td colspan='2'>千歲哥可以通靈?<br>(大醋缸一桶)</td>
+        <td colspan='2'>阿宏哥、希希(7??)</td>
+      </tr>	  
+      <tr class="text-center">
+        <td style="text-align: left;">政令宣導</td>
+        <td colspan='2'>O</td>
+        <td colspan='2'>O</td>
+        <td colspan='2'>X</td>
+      </tr>
+
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+
+  <!-- ===== 角色設定 ===== -->
+  <div class="tab-content" id="Role">
+    <div class="table-wrapper">
+      <table>	
+<thead>
+  <tr>
+    <th rowspan="2">項目</th>
+    <th colspan="2">遇見未來的你</th>
+    <th colspan="2">靈魂約定</th>
+    <th colspan="2">向流星許願的我們</th>
+  </tr>
+
+  <tr>
+    <th class="sub-head">演員</th>
+    <th class="sub-head">角色</th>
+
+    <th class="sub-head">演員</th>
+    <th class="sub-head">角色</th>
+
+    <th class="sub-head">演員</th>
+    <th class="sub-head">角色</th>
+  </tr>  
+  </thead>
+      <tbody>
+	  <!-- 【角色設定】的資料請放這裡 -->
+      <tr>
+        <td>主攻</td>
+        <td>王肇緯</td>
+        <td>海翼</td>
+        <td>范麒智</td>
+        <td>葉海淵</td>
+        <td>初孟軒</td>
+        <td>陳皓維</td>
+      </tr>
+      <tr>
+        <td>主受</td>
+        <td>張碩航</td>
+        <td>何柏緯/戴哲尼</td>
+        <td>王智騫</td>
+        <td>夏茶</td>
+        <td>鍾岳軒</td>
+        <td>何向永／鍾小右</td>
+      </tr>
+      <tr>
+        <td>與主攻有關</td>
+        <td>簡莉紋</td>
+        <td>陸思琪</td>
+        <td>王智騫</td>
+        <td>夏澤方</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>與主受有關</td>
+        <td>何紫妍</td>
+        <td>魏瑟茉</td>
+        <td>邱勝揚</td>
+        <td>關日清</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>床戲</td>
+        <td colspan='2'>EP16那個為愛鼓掌太靠杯<br>EP20</td>
+        <td colspan='2'>EP1_海 v.s. 澤<br>EP8_清 v.s. 茶<br>EP12_海 v.s. 茶</td>
+        <td colspan='2'>EP8_迴紋針</td>
+      </tr>
+      <tr>
+        <td>關係</td>
+        <td colspan='2'>未來少東攻 v.s. 過去外送師受</td>
+        <td colspan='2'>少爺攻 v.s. 僕人受</td>
+        <td colspan='2'>理專工讀生攻 v.s. 畫家民宿少東受</td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='6'></td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='6'></td>
+      </tr>	  
+      <tr>
+        <td>副攻</td>
+        <td>陳璽安</td>
+        <td>梁文森</td>
+        <td>洪暐</td>
+        <td>江百凌</td>
+        <td>余杰恩</td>
+        <td>李宛哲</td>
+      </tr>
+      <tr>
+        <td>副受</td>
+        <td>徐韜</td>
+        <td>林懷恩</td>
+        <td>李定</td>
+        <td>陳千歲</td>
+        <td>各務孝太</td>
+        <td>濱口蒼海</td>
+      </tr>
+      <tr>
+        <td>床戲</td>
+        <td colspan='2'>EP19</td>
+        <td colspan='2'>X，一起游泳就該偷笑了</td>
+        <td colspan='2'>EP6_只有一半、EP11</td>
+      </tr>
+      <tr>
+        <td>關係</td>
+        <td colspan='2'>總經理攻 v.s. 小職員受</td>
+        <td colspan='2'>百攻 v.s. 千受</td>
+        <td colspan='2'>冰店少東攻 v.s.混血船員受</td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='6'></td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='6'></td>
+      </tr>	 	  
+      <tr>
+        <td>客串</td>
+        <td colspan='2'>EP17《近距離愛上你》</td>
+        <td colspan='2'>EP11《對立而已》</td>
+        <td colspan='2'>EP12《我的牙想你》</td>
+      </tr>
+      <tr>
+        <td>原子少年</td>
+        <td colspan='2'>片頭曲</td>
+        <td colspan='2'>副CP+第三者</td>
+        <td colspan='2'>兒時回憶</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <div class="tab-content" id="Detail">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+  <tr>
+    <th rowspan="2" class="no-right-border">項目</th>
+    <th colspan="2">遇見未來的你</th>
+    <th colspan="2">靈魂約定</th>
+    <th colspan="2">向流星許願的我們</th>
+  </tr>   
+  </thead>
+      <tbody>
+	  <!-- 【角色細節】的資料請放這裡 -->
+      <tr>
+        <td>主攻的疾病</td>
+        <td colspan='2'>EP4_幽閉恐懼症</td>
+        <td colspan='2'>很健康</td>
+        <td colspan='2'>EP2_恐慌症</td>
+      </tr>
+      <tr>
+        <td>主攻搬家</td>
+        <td colspan='2'>EP4_隔離結束搬家</td>
+        <td colspan='2'>EP3_請假結束</td>
+        <td colspan='2'>EP7_聖地巡禮</td>
+      </tr>
+      <tr>
+        <td>主攻噴香水</td>
+        <td colspan='2' style="text-align: center;">O</td>
+        <td colspan='2' style="text-align: center;">X</td>
+        <td colspan='2' style="text-align: center;">O</td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='6'></td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='6'></td>
+      </tr>	
+      <tr>
+        <td>主受演員特徵</td>
+        <td colspan='2'>淚痣</td>
+        <td colspan='2'>頭髮：爺直孫彎(KenJi有淚痣)</td>
+        <td colspan='2'>酒窩</td>
+      </tr>
+      <tr>
+        <td>主受家庭</td>
+        <td colspan='2'><ul class='desc-list'><li>受跟奶奶關係不錯</li><li>受父母雙亡</li></ul></td>
+        <td colspan='2'><ul class='desc-list'><li>爺孫吵架</li><li>茶的家人全部離開</li></ul></td>
+        <td colspan='2'><ul class='desc-list'><li>受跟爸爸關係不太好</li><li>受媽媽辭世</li></ul></td>
+      </tr>
+      <tr>
+        <td>主受家人狀況</td>
+        <td colspan='2'>奶奶膝蓋痛</td>
+        <td colspan='2'>家人都走了</td>
+        <td colspan='2'>爸爸腎有問題</td>
+      </tr>
+      <tr>
+        <td>主受的個性</td>
+        <td colspan='2'><ul class='desc-list'><li>何柏緯很開朗+摳</li><li>戴哲尼很一言難盡</li></ul></td>
+        <td colspan='2'><ul class='desc-list'><li>夏茶很開朗+摳</li><li>夏澤方很自卑</li></ul></td>
+        <td colspan='2'><ul class='desc-list'><li>何向永很自卑</li><li>鍾小右Unknown</li></ul></td>
+      </tr>
+      <tr>
+        <td>主受的心理</td>
+        <td colspan='2'>何伯緯地震</td>
+        <td colspan='2'>幽閉恐懼症</td>
+        <td colspan='2'>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>主受的願望</td>
+        <td>EP1_to煙火</td>
+        <td><ul class='desc-list'><li>存錢買房</li><li>阿嬤身體健康</li><li>遇到對的人</li></ul></td>
+        <td>EP1_to阿公</td>
+        <td>要喀嚓掉</td>
+        <td>EP1_受to流星</td>
+        <td>脫離何向永的人生</td>
+      </tr>
+      <tr>
+        <td>主受雙重身分</td>
+        <td>EP1</td>
+        <td>因為車禍，穿越到戴哲尼的人生</td>
+        <td>EP1</td>
+        <td><ul class='desc-list'><li>爺孫兩人摔下樓梯</li><li>海淵的錯覺&amp;蟬鳴</li></ul></td>
+        <td>EP1、EP2</td>
+        <td><ul class='desc-list'><li>陳皓維亂k石頭</li><li>李宛哲編造的平行線</li><li>手機掉下去</li></ul></td>
+      </tr>
+      <tr>
+        <td>主受特徵</td>
+        <td colspan='2'><ul class='desc-list'><li>螢光棒</li><li>臭豆腐</li></ul></td>
+        <td colspan='2'><ul class='desc-list'><li>愛裝熟、裝扮XDDD</li><li>毛筆字+修椅子</li></ul></td>
+        <td colspan='2'><ul class='desc-list'><li>142857</li><li>摸耳朵</li></ul></td>
+      </tr>
+      <tr>
+        <td>主受寄人籬下</td>
+        <td colspan='2'><ul class='desc-list'><li>海翼家倉庫</li><li>海翼家(勞贖XDDD)</li></ul></td>
+        <td colspan='2'><ul class='desc-list'><li>寄住103海淵宿舍</li><li>定哥表示你神經病</li></ul></td>
+        <td colspan='2'>應該是自己家?</td>
+      </tr>
+      <tr>
+        <td>主受想回去嗎?</td>
+        <td colspan='2' style="text-align: center;">O</td>
+        <td colspan='2' style="text-align: center;">O</td>
+        <td colspan='2' style="text-align: center;">O</td>
+      </tr>
+      <tr>
+        <td>主受跳水</td>
+        <td colspan='2' style="text-align: center;">O</td>
+        <td colspan='2' style="text-align: center;">O</td>
+        <td colspan='2' style="text-align: center;">O</td>
+      </tr>
+      <tr>
+        <td>主受喜歡吃</td>
+        <td colspan='2'>藥膳排骨湯</td>
+        <td colspan='2'>阿公的茶跳樓大拍賣</td>
+        <td colspan='2'>蒜蝦河粉</td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='6'></td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='6'></td>
+      </tr>	
+      <tr>
+        <td>副CP的肉</td>
+        <td>EP7_戰斧豬排</td>
+        <td>&nbsp;</td>
+        <td>EP4_炸雞</td>
+        <td>&nbsp;</td>
+        <td>EP9_戰斧牛排</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>副CP食物</td>
+        <td colspan='2'>早餐、午餐、電燈泡</td>
+        <td colspan='2'>吃彼此的醋、泡麵</td>
+        <td colspan='2'>全台美食</td>
+      </tr>
+      <tr>
+        <td>副CP的海</td>
+        <td colspan='2'>海邊小屋</td>
+        <td colspan='2'>我…怕水</td>
+        <td colspan='2'>當船員環遊世界</td>
+      </tr>
+      <tr>
+        <td>副受生日</td>
+        <td colspan='2'>怎麼是副攻生日</td>
+        <td colspan='2'>豬腳麵線</td>
+        <td colspan='2'>搶黃牛票</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>  
+  
+  <!-- 如果有新的劇，請往下貼 -->  
+  <!-- 這裡是第4張最後面 --> 
+</div>
+
+
+<!-- Slide 5 -->
+<div class="slide slide-5">
+
+  <div class="tf-header">
+    <h2>男友比較表</h2>
+
+    <!-- 🔘 子分類按鈕 -->
+    <select class="tf-select" onchange="switchTab(this)">
+      <option value="AI">AI</option>
+      <option value="ArkIs">A_rk_I_s</option>
+      <option value="ARphaKiss">ARphaKiss</option>
+    </select>
+  </div>
+
+  <!-- ===== AI男友 ===== -->
+  <div class="tab-content active" id="AI">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th></th>
+      <th>恆9</th>
+      <th>恆4</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【AI男友】的資料請放這裡 -->
+      <tr>
+        <td>定位</td>
+        <td>忙內</td>
+        <td>隊長</td>
+      </tr>
+      <tr>
+        <td>優點/特長</td>
+        <td>情感、思考</td>
+        <td>策略分析、護衛、邏輯</td>
+      </tr>
+      <tr>
+        <td>弱點</td>
+        <td>雷聲</td>
+        <td>眼睛、右手食指</td>
+      </tr>
+      <tr>
+        <td>開關鈕</td>
+        <td>脖子</td>
+        <td>眼睛/眼鏡有保護機制</td>
+      </tr>
+      <tr>
+        <td>用途</td>
+        <td>治療情緒障礙</td>
+        <td>貼身護衛</td>
+      </tr>
+      <tr>
+        <td>年齡?</td>
+        <td><ul class='desc-list'><li>幼幼班</li><li>預設22歲</li><li>18歲生科系</li><li>大二咖啡社</li></ul></td>
+        <td><ul class='desc-list'><li>機齡3年</li><li>S級護衛</li><li>185cm-72kg</li><li>試用期LV3</li></ul></td>
+      </tr>
+      <tr>
+        <td>煮飯能力</td>
+        <td>10/10</td>
+        <td>8/10</td>
+      </tr>
+      <tr>
+        <td>附加功能</td>
+        <td>1次(恆9有著裝)</td>
+        <td>1次下藥<br>1次清醒</td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='2'></td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='2'></td>
+      </tr>
+      <tr>
+        <td>客戶</td>
+        <td>冷面歷史系教授</td>
+        <td>熱血「金」濟系小屁孩</td>
+      </tr>
+      <tr>
+        <td>年紀</td>
+        <td>&lt;30</td>
+        <td>18歲(大一生)</td>
+      </tr>
+      <tr>
+        <td>初次見面</td>
+        <td>不請自來</td>
+        <td>老爸死馬當活馬醫</td>
+      </tr>
+      <tr>
+        <td>稱謂</td>
+        <td>主人</td>
+        <td>少爺</td>
+      </tr>
+      <tr>
+        <td>客戶心理</td>
+        <td>狗狗Haru</td>
+        <td>媽媽離婚</td>
+      </tr>
+      <tr>
+        <td>櫃子</td>
+        <td>EP2_0800抽屜內褲…</td>
+        <td>EP5_1100美冴衣櫃…</td>
+      </tr>
+      <tr>
+        <td>劇情</td>
+        <td>1+9=10</td>
+        <td>4×N=684</td>
+      </tr>
+      <tr>
+        <td>身高</td>
+        <td>教授&gt;恆9</td>
+        <td>恆4&gt;684</td>
+      </tr>
+      <tr>
+        <td>定情物</td>
+        <td>項鍊(載具)</td>
+        <td>手環、戒指、耳環?</td>
+      </tr>
+      <tr>
+        <td>時間軸</td>
+        <td>7年獨守空閨</td>
+        <td>5年創造羅恆</td>
+      </tr>
+	  <!--貼到這裡 -->
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ===== ArkIs ===== -->
+  <div class="tab-content" id="ArkIs">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th></th>
+      <th>Din</th>
+      <th>Alex</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【ArkIs】的資料請放這裡 -->
+      <tr>
+        <td>生日</td>
+        <td>2004-05-22</td>
+        <td>2000-05-24</td>
+      </tr>
+      <tr>
+        <td>團體定位</td>
+        <td>忙內</td>
+        <td>隊長</td>
+      </tr>
+      <tr>
+        <td>戲劇</td>
+        <td>靈魂約定</td>
+        <td>這個殺手非常冷</td>
+      </tr>
+      <tr>
+        <td>戲劇上映日期</td>
+        <td>2025-06-27</td>
+        <td>?</td>
+      </tr>
+      <tr>
+        <td>戲劇角色名稱</td>
+        <td>陳千歲</td>
+        <td>林悠樂</td>
+      </tr>
+	  <!--貼到這裡 -->
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ===== ARphaKiss_轉過頭 ===== -->  
+  <div class="tab-content" id="ARphaKiss">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th></th>
+      <th>禾雁凱</th>
+      <th>鄭彫秦</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【ARphaKiss_轉過頭】的資料請放這裡 -->
+      <tr>
+        <td>生日</td>
+        <td>2003-09-26</td>
+        <td>2003-07-19</td>
+      </tr>
+      <tr>
+        <td>定位</td>
+        <td>六道門冷面貓系男孩</td>
+        <td>六扇門陽光犬系男孩</td>
+      </tr>
+      <tr>
+        <td>社團</td>
+        <td>熱音社</td>
+        <td>籃球社(考慮教定哥游泳?)</td>
+      </tr>
+      <tr>
+        <td>狀況</td>
+        <td>腫瘤</td>
+        <td>肩膀韌帶撕裂傷</td>
+      </tr>
+      <tr>
+        <td>賣肉</td>
+        <td>X</td>
+        <td>毛巾🎵~毛巾~🎵</td>
+      </tr>
+      <tr>
+        <td>寵物</td>
+        <td>O</td>
+        <td>X</td>
+      </tr>
+      <tr>
+        <td>身旁的「親友」</td>
+        <td>舞蹈社顧依彤</td>
+        <td>X</td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='2'></td>
+      </tr>
+	  <tr>
+	    <td></td>
+        <td colspan='2'></td>
+      </tr>	  
+	  <tr>
+        <td>學長下馬威</td>
+        <td>時時勤拂拭，勿使惹塵埃</td>
+        <td>本來無一物，何處惹塵埃</td>
+      </tr>
+      <tr>
+        <td>第一次見面</td>
+        <td><ul class='desc-list'><li>從黑頭車往外看</li><li>沒有咖啡濕背秀?</li></ul></td>
+        <td><ul class='desc-list'><li>小時候</li></ul></td>
+      </tr>
+      <tr>
+        <td>與+1的關係</td>
+        <td>一見鍾情的學長與學弟</td>
+        <td>青梅竹馬又同班</td>
+      </tr>
+      <tr>
+        <td>跟蹤</td>
+        <td>EP3韓式炸雞(來都來了~)</td>
+        <td>EP11萊X富(行天宮)</td>
+      </tr>
+      <tr>
+        <td>教學</td>
+        <td>吉他</td>
+        <td>英文</td>
+      </tr>
+      <tr>
+        <td>約會1</td>
+        <td>EP4_千歲千歲千千歲<br>(6500元演唱會)</td>
+        <td>EP5_吃不到豬腳麵線沒關係<br>(650元豆腐鴨血冰水)</td>
+      </tr>
+      <tr>
+        <td>約會2</td>
+        <td>水族館</td>
+        <td>水族館、鬼片、問大A</td>
+      </tr>
+      <tr>
+        <td>送給+1的禮物</td>
+        <td><ul class='desc-list'><li>手工便當(剛好今天沒用到)</li><li>貓咪吊飾、綁帶、吉他、Peak</li></ul></td>
+        <td><ul class='desc-list'><li>外面便當(不小心多買了一份)</li><li>冰水、薑茶</li></ul></td>
+      </tr>
+      <tr>
+        <td>+1送的禮物</td>
+        <td>果汁、貓項圈、貓咪圖</td>
+        <td>熊貓玩偶、籃球吊飾</td>
+      </tr>
+      <tr>
+        <td>睡覺</td>
+        <td>EP4_一起睡 </td>
+        <td>EP9_分床睡</td>
+      </tr>
+      <tr>
+        <td>告白</td>
+        <td>EP6受→攻</td>
+        <td>EP11攻→受</td>
+      </tr>
+	  <!--貼到這裡 -->
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+ <!--要再加標籤的話，請往下加 --> 
+</div>
+
+
+
+<!-- Slide 6 -->
+<div class="slide slide-6">
+
+  <div class="tf-header">
+    <h2>演員比較表</h2>
+
+    <!-- 🔘 子分類按鈕 -->
+    <select class="tf-select" onchange="switchTab(this)">
+      <option value="Hsu">徐謀俊</option>
+      <option value="Babaro">毛祈生</option>
+	  <option value="JN">余杰恩</option>
+    </select>
+  </div>
+
+  <!-- ===== 徐謀俊 ===== -->
+  <div class="tab-content active" id="Hsu">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th></th>
+      <th>2020因為愛你</th>
+      <th>印象 青春</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【徐謀俊】的資料請放這裡 -->
+      <tr>
+        <td>上映日期</td>
+        <td>2020-02-14</td>
+        <td>2025-01-15</td>
+      </tr>
+      <tr>
+        <td>徐謀俊飾演角色</td>
+        <td>林尋</td>
+        <td>余行</td>
+      </tr>
+      <tr>
+        <td>定位</td>
+        <td><ul class='desc-list'><li>希望大學順利畢業</li><li>角色定位：受</li></ul></td>
+        <td><ul class='desc-list'><li>希望研究所順利畢業</li><li>角色定位：攻</li></ul></td>
+      </tr>
+      <tr>
+        <td>對手</td>
+        <td>大哥元君澄</td>
+        <td>小弟許陸暉</td>
+      </tr>
+      <tr>
+        <td>劇中混血</td>
+        <td><ul class='desc-list'><li>韓國演員李時剛</li><li>飾演台韓混血元君澄</li></ul></td>
+        <td><ul class='desc-list'><li>台泰演員文威登</li><li>飾演許陸曦</li></ul></td>
+      </tr>
+      <tr>
+        <td>兄弟數</td>
+        <td>3對都在一起</td>
+        <td>2對都在一起</td>
+      </tr>
+      <tr>
+        <td>灑骨灰</td>
+        <td>撒林尋媽媽的骨灰</td>
+        <td>撒葉秉辰前女友的骨灰</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ===== 毛祈生 ===== -->
+  <div class="tab-content" id="Babaro">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th></th>
+      <th>絕對佔領</th>
+      <th>獨佔接班人</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【毛祈生】的資料請放這裡 -->
+      <tr>
+        <td>上映日期</td>
+        <td>2023-09-15</td>
+        <td>2025-02-14</td>
+      </tr>
+      <tr>
+        <td>毛祈生飾演角色</td>
+        <td>夏商舟</td>
+        <td>唐篤知</td>
+      </tr>
+      <tr>
+        <td>定位</td>
+        <td><ul class='desc-list'><li>難搞的上司</li><li>別讓我說第三次</li></ul></td>
+        <td><ul class='desc-list'><li>難搞的指導員</li><li>我不喜歡話說第二遍</li></ul></td>
+      </tr>
+      <tr>
+        <td>對手</td>
+        <td><ul class='desc-list'><li>堯舜宇(蕭鴻 飾演)</li><li>新進秘書</li><li>很認真在學</li></ul></td>
+        <td><ul class='desc-list'><li>王湛(張家陞 飾演)</li><li>禮儀公司接班人</li><li>一臉不情願</li></ul></td>
+      </tr>
+      <tr>
+        <td>兩人設定</td>
+        <td>上司與下屬</td>
+        <td>師父與徒弟</td>
+      </tr>
+      <tr>
+        <td>相處時間</td>
+        <td>3個月試用期</td>
+        <td>3個月訓練規劃</td>
+      </tr>
+      <tr>
+        <td>後記</td>
+        <td>前面有「馴貓小分隊」</td>
+        <td>後面有「接班人後記」</td>
+      </tr>
+      <tr>
+        <td>接班人</td>
+        <td>毛是接班人<br>鴻算接班人??<br>(夏氏集團→早餐店?)</td>
+        <td>張是接班人<br><br>(禮儀公司_熟業務)</td>
+      </tr>
+      <tr>
+        <td>接班人PTSD</td>
+        <td>EP5香水</td>
+        <td>EP1血水</td>
+      </tr>
+      <tr>
+        <td>按摩</td>
+        <td>EP1頭部按摩</td>
+        <td>EP10全身按摩??</td>
+      </tr>
+      <tr>
+        <td>綁架</td>
+        <td>EP4綁錯人<br>靠名片拯救</td>
+        <td>EP11綁下去+刀<br>靠禮物拯救</td>
+      </tr>
+      <tr>
+        <td>破壞相親</td>
+        <td>主CP破壞</td>
+        <td>副CP破壞</td>
+      </tr>
+      <tr>
+        <td>家屬</td>
+        <td>親家母</td>
+        <td>兩對兄弟</td>
+      </tr>
+      <tr>
+        <td>婚禮穿著</td>
+        <td>毛黑鴻藍</td>
+        <td>毛藍張白</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ===== 余杰恩 ===== -->
+  <div class="tab-content" id="JN">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th></th>
+      <th>約·定</th>
+      <th>向流星許願的我們</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【余杰恩】的資料請放這裡 -->
+      <tr>
+        <td>上映日期</td>
+        <td>2021-05-20</td>
+        <td>2026-03-26</td>
+      </tr>
+      <tr>
+        <td>余杰恩飾演角色</td>
+        <td>午思齊</td>
+        <td>李宛哲</td>
+      </tr>
+      <tr>
+        <td>定位</td>
+        <td><ul class='desc-list'><li>精誠工藝坊菜鳥講師</li><li>角色定位：受</li><li>母胎單身22年</li><li>都穿長袖衣服</li><li>做飯能力0分</li></ul></td>
+        <td><ul class='desc-list'><li>樓梯腳冰店少東</li><li>角色定位：攻?</li><li>母胎單身2X年</li><li>都穿短袖、無袖衣服</li><li>做飯能力未知</li></ul></td>
+      </tr>
+      <tr>
+        <td>對手</td>
+        <td><ul class='desc-list'><li>言兆綱(廖偉博 飾演)</li><li>黑沃咖啡廳店長</li><li>愛情的遊子</li></ul></td>
+        <td><ul class='desc-list'><li>濱口蒼海(各務孝太 飾演)</li><li>船員1枚、喜歡環遊世界</li><li>被願望吸引</li></ul></td>
+      </tr>
+      <tr>
+        <td>請客</td>
+        <td>白色情人節義理巧克力</td>
+        <td>全台灣的美食都買/做給你</td>
+      </tr>
+      <tr>
+        <td>傢私</td>
+        <td>銅纏繞作品，想要纏住你</td>
+        <td>鈴鐺，有任何事情都可以找我</td>
+      </tr>
+      <tr>
+        <td>為愛離職</td>
+        <td>O</td>
+        <td>O</td>
+      </tr>
+      <tr>
+        <td>初吻</td>
+        <td>EP7店長主動</td>
+        <td>EP6船員主動(酒)</td>
+      </tr>
+      <tr>
+        <td>床戲</td>
+        <td>EP10伸手手而已</td>
+        <td>EP11棉被蓋在下半部</td>
+      </tr>
+      <tr>
+        <td>葉配</td>
+        <td><ul class='desc-list'><li>燕麥飲</li><li>頂X呱</li></ul></td>
+        <td><ul class='desc-list'><li>B群(還2次)</li></ul></td>
+      </tr>
+      <tr>
+        <td>主食</td>
+        <td>義大利麵</td>
+        <td>蒜蝦河粉</td>
+      </tr>
+      <tr>
+        <td>寵物</td>
+        <td>黑沃咖啡廳：萬萬(貓)</td>
+        <td>何處是我家：嘟嘟(狗)</td>
+      </tr>
+      <tr>
+        <td>賣掉的東西</td>
+        <td>精誠工藝坊EP1被轉賣</td>
+        <td>何處是我家EP5被轉賣</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+
+  
+<!-- 如果有新的公司，請往下貼 -->
+	  </div>
+      </div>
+      </div>
+	  <button class="nav next" onclick="moveSlide(1)">❯</button>
+	  <div class="dots" id="dots"></div>
+	</div>
+
+  </div>
+
+  <!-- 右側欄 -->
+  <aside class="side right">
+	<h3>📂台腐搖籃集</h3>
+    <hr />
+    <a class="card-link" href="https://www.dcard.tw/f/tvepisode/p/258441703" target="_blank"><span class="num">(上) </span>飛魚高校生	</a>
+    <a class="card-link" href="https://www.dcard.tw/f/tvepisode/p/258698418" target="_blank"><span class="num">(中) </span>全明星運動會</a>
+    <a class="card-link" href="https://www.dcard.tw/f/tvepisode/p/259107016" target="_blank"><span class="num">(下) </span>原子少年</a>
+	<br>
+	<br>
+	<hr class="divider"> 
+	<br>
+	<br>
+	<br>
+	<br>	
+  </aside>
+
+</div>
+
+<script>
+// [01] UI 佈景與模式切換
+function toggleDark() {
+  const isDark = document.body.classList.toggle("dark");
+  document.getElementById("darkBtn").textContent = isDark ? "☀️ 日間模式" : "🌙 夜間模式";
+}
+
+// [02] 輪播圖與分頁狀態管理
+let currentIndex = 1, isAnimating = false;
+
+window.addEventListener("DOMContentLoaded", () => {
+  const totalBLDramas = Array.from(document.querySelectorAll(".slide tbody tr"))
+    .filter(row => row.cells[0] && /^\d{4}[./-]\d{2}[./-]\d{2}/.test(row.cells[0].textContent.trim())).length;
+  console.log(`Slide 1+2 計算完成：共 ${totalBLDramas} 部`);
+
+  const track = document.getElementById("track");
+  const slides = document.querySelectorAll("#track .slide");
+  const dotsContainer = document.getElementById("dots");
+  const realCount = slides.length;
+
+  if (track && realCount > 0) {
+    track.append(slides[0].cloneNode(true));
+    track.prepend(slides[realCount - 1].cloneNode(true));
+
+    const match = window.location.hash.match(/\d+/);
+    if (match) currentIndex = Math.max(1, Math.min(parseInt(match[0], 10), realCount));
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+    dotsContainer.innerHTML = Array.from({ length: realCount }, () => `<span></span>`).join('');
+    dotsContainer.querySelectorAll("span").forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        if (isAnimating || currentIndex === i + 1) return;
+        currentIndex = i + 1;
+        track.style.transition = "transform 0.5s ease-in-out";
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateDots();
+        syncHash();
+      });
+    });
+    updateDots();
+  }
+});
+
+// [03] 輪播圖動畫與位移控制
+function moveSlide(dir) {
+  if (isAnimating) return;
+  isAnimating = true;
+  currentIndex += dir;
+  
+  const track = document.getElementById("track");
+  const realCount = document.querySelectorAll(".dots span").length;
+
+  track.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+  track.addEventListener("transitionend", function onEnd() {
+    track.removeEventListener("transitionend", onEnd);
+    if (currentIndex === 0 || currentIndex === realCount + 1) {
+      currentIndex = currentIndex === 0 ? realCount : 1;
+      track.style.transition = "none";
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+    updateDots();
+    syncHash();
+    isAnimating = false;
+  });
+}
+
+function updateDots() {
+  const dots = document.querySelectorAll(".dots span");
+  if (!dots.length) return;
+  dots.forEach(d => d.classList.remove("active"));
+  dots[(currentIndex - 1 + dots.length) % dots.length].classList.add("active");
+}
+
+function syncHash() {
+  const total = document.querySelectorAll(".dots span").length;
+  const realIndex = ((currentIndex - 1 + total) % total) + 1;
+  realIndex === 1 
+    ? history.replaceState(null, "", location.pathname + location.search) 
+    : history.replaceState(null, "", `#table${realIndex}`);
+}
+
+function switchTab(el) {
+  const slide = el.closest(".slide");
+  slide.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+  slide.querySelector(`#${el.value}`).classList.add("active");
+}
+
+// [04] 全域資料與 DataTables 結構設定
+const customSortOrder = { 
+  "高校系列": 1, "機智校園生活": 2, "全明星運動會": 3,  "選秀節目": 4,
+  "料理高校生": 11, "飛魚高校生": 12, "高校英雄傳": 13,
+  "S1": 21, "S1_1": 22, "S1_2": 23, "S1~S5": 24, "S1~S4": 25,
+  "S2": 26, "S2_1": 27, "S2_2": 28, "S2_3": 29, 
+  "S3": 30, "S3_1": 31,"S3_2": 32,
+  "S4": 33, 
+  "S5": 34,
+  "S6": 35,
+  "S7": 36,
+  "原子少年": 41, "SCOOL": 42,
+  "飛魚隊_蝶式": 52, "飛魚隊_蛙式": 53, "馬林魚隊_自由式": 55, "馬林魚隊_蛙式": 57, "馬林魚隊_仰式": 58,
+  
+  "Blue": 71, "Red": 72, "Yellow": 73,
+  
+  "HIStory": 101, "結果娛樂": 201, "艾雨帆": 301, "VBL": 401, "其他1": 501, "其他2": 601,
+  
+  "My Hero": 111, "離我遠一點": 112, "越界": 115, "圈套": 116, "那一天": 117, "近距離愛上你": 118, "遇見未來的你": 119, 
+  "獨佔接班人": 120,"這個殺手非常冷":121,
+  "關於未知的我們": 214, "向流星許願的我們": 215,
+  "約·定": 311, "看見愛": 314,
+  "全面管控": 421, "對立而已": 422, "靈魂約定": 423,
+  "2020因為愛你": 511, "基因決定我愛你": 512, "印象 青春": 513,
+  "紅色氣球": 611, "默默的我，不默默的我們": 612, "彈一場完美戀愛": 613, "秘密關係": 614, "轉過頭幫你擦眼淚": 615
+};
+
+$.extend($.fn.dataTable.ext.type.order, {
+  "custom-sort-pre": s => customSortOrder[s] || 9999
+});
+
+const rawData = [
+  { "SupplyType": "高校系列", "SupplySubType": "料理高校生", "SupplySubType2": "", "Actor": "洪言翔", "Date": "2024-12-20", "DemandSubType2": "全面管控", "DemandType": "VBL", "DemandSubType": "S2_1", "Role": "周禎群" },
+  { "SupplyType": "高校系列", "SupplySubType": "料理高校生", "SupplySubType2": "", "Actor": "黃新皓", "Date": "2022-03-14", "DemandSubType2": "基因決定我愛你", "DemandType": "其他1", "DemandSubType": "", "Role": "浦樂建" },
+  { "SupplyType": "高校系列", "SupplySubType": "飛魚高校生", "SupplySubType2": "飛魚隊_蝶式", "Actor": "賴東賢", "Date": "2017-02-14", "DemandSubType2": "My Hero", "DemandType": "HIStory", "DemandSubType": "S1_1", "Role": "麥英雄" },
+  { "SupplyType": "高校系列", "SupplySubType": "飛魚高校生", "SupplySubType2": "飛魚隊_蝶式", "Actor": "賴東賢", "Date": "2021-05-20", "DemandSubType2": "約·定", "DemandType": "艾雨帆", "DemandSubType": "", "Role": "金予真" },
+  { "SupplyType": "高校系列", "SupplySubType": "飛魚高校生", "SupplySubType2": "飛魚隊_蛙式", "Actor": "黃宏軒", "Date": "2024-02-24", "DemandSubType2": "關於未知的我們", "DemandType": "結果娛樂", "DemandSubType": "", "Role": "魏之遠" },
+  { "SupplyType": "高校系列", "SupplySubType": "飛魚高校生", "SupplySubType2": "馬林魚隊_自由式", "Actor": "涂善存", "Date": "2021-03-14", "DemandSubType2": "近距離愛上你", "DemandType": "HIStory", "DemandSubType": "S4", "Role": "蕭立呈" },
+  { "SupplyType": "高校系列", "SupplySubType": "飛魚高校生", "SupplySubType2": "馬林魚隊_自由式", "Actor": "涂善存", "Date": "2024-08-12", "DemandSubType2": "彈一場完美戀愛", "DemandType": "其他2", "DemandSubType": "", "Role": "Neil" },
+  { "SupplyType": "高校系列", "SupplySubType": "飛魚高校生", "SupplySubType2": "馬林魚隊_仰式", "Actor": "英成晞", "Date": "2025-07-22", "DemandSubType2": "秘密關係", "DemandType": "其他2", "DemandSubType": "", "Role": "韓拓" },
+  { "SupplyType": "高校系列", "SupplySubType": "飛魚高校生", "SupplySubType2": "馬林魚隊_蛙式", "Actor": "宋偉恩", "Date": "2019-10-16", "DemandSubType2": "那一天", "DemandType": "HIStory", "DemandSubType": "S3_2", "Role": "項豪廷" },
+  { "SupplyType": "高校系列", "SupplySubType": "高校英雄傳", "SupplySubType2": "", "Actor": "宋偉恩", "Date": "2019-10-16", "DemandSubType2": "那一天", "DemandType": "HIStory", "DemandSubType": "S3_2", "Role": "項豪廷" },
+  { "SupplyType": "高校系列", "SupplySubType": "高校英雄傳", "SupplySubType2": "", "Actor": "徐韜", "Date": "2017-05-10", "DemandSubType2": "紅色氣球", "DemandType": "其他2", "DemandSubType": "", "Role": "李向晚" },
+  { "SupplyType": "高校系列", "SupplySubType": "高校英雄傳", "SupplySubType2": "", "Actor": "徐韜", "Date": "2022-12-28", "DemandSubType2": "遇見未來的你", "DemandType": "HIStory", "DemandSubType": "S5", "Role": "林懷恩" },
+  { "SupplyType": "高校系列", "SupplySubType": "高校英雄傳", "SupplySubType2": "", "Actor": "陳立安", "Date": "2021-03-14", "DemandSubType2": "近距離愛上你", "DemandType": "HIStory", "DemandSubType": "S4", "Role": "藤沐仁" },
+  { "SupplyType": "高校系列", "SupplySubType": "高校英雄傳", "SupplySubType2": "", "Actor": "張碩航", "Date": "2022-12-28", "DemandSubType2": "遇見未來的你", "DemandType": "HIStory", "DemandSubType": "S5", "Role": "何柏緯/戴哲尼" },
+  { "SupplyType": "機智校園生活", "SupplySubType": "S1~S5", "SupplySubType2": "", "Actor": "鍾岳軒", "Date": "2026-03-26", "DemandSubType2": "向流星許願的我們", "DemandType": "結果娛樂", "DemandSubType": "", "Role": "何向永／鍾小右" },
+  { "SupplyType": "機智校園生活", "SupplySubType": "S1~S4", "SupplySubType2": "", "Actor": "林輝瑝", "Date": "2025-03-28", "DemandSubType2": "對立而已", "DemandType": "VBL", "DemandSubType": "S2_2", "Role": "白舟國" },
+  { "SupplyType": "機智校園生活", "SupplySubType": "S1~S4", "SupplySubType2": "", "Actor": "盧彥澤", "Date": "2018-03-06", "DemandSubType2": "越界", "DemandType": "HIStory", "DemandSubType": "S2_2", "Role": "邱子軒" },
+  { "SupplyType": "機智校園生活", "SupplySubType": "S3", "SupplySubType2": "", "Actor": "吳承洋", "Date": "2019-04-16", "DemandSubType2": "圈套", "DemandType": "HIStory", "DemandSubType": "S3_1", "Role": "唐毅" },
+  { "SupplyType": "機智校園生活", "SupplySubType": "S5", "SupplySubType2": "", "Actor": "王碩瀚", "Date": "2021-05-20", "DemandSubType2": "約·定", "DemandType": "艾雨帆", "DemandSubType": "", "Role": "石磊" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S1", "SupplySubType2": "Blue", "Actor": "邱宇辰", "Date": "2024-02-24", "DemandSubType2": "關於未知的我們", "DemandType": "結果娛樂", "DemandSubType": "", "Role": "魏謙" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S3", "SupplySubType2": "Red", "Actor": "徐謀俊", "Date": "2020-02-14", "DemandSubType2": "2020因為愛你", "DemandType": "其他1", "DemandSubType": "", "Role": "林尋" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S3", "SupplySubType2": "Red", "Actor": "徐謀俊", "Date": "2025-01-15", "DemandSubType2": "印象 青春", "DemandType": "其他1", "DemandSubType": "", "Role": "余行" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S4", "SupplySubType2": "Blue", "Actor": "吳珝陽", "Date": "2017-02-21", "DemandSubType2": "離我遠一點", "DemandType": "HIStory", "DemandSubType": "S1_2", "Role": "程清" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S4", "SupplySubType2": "Blue", "Actor": "涂善存", "Date": "2021-03-14", "DemandSubType2": "近距離愛上你", "DemandType": "HIStory", "DemandSubType": "S4", "Role": "蕭立呈" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S4", "SupplySubType2": "Blue", "Actor": "涂善存", "Date": "2024-08-12", "DemandSubType2": "彈一場完美戀愛", "DemandType": "其他2", "DemandSubType": "", "Role": "Neil" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S4", "SupplySubType2": "Blue", "Actor": "黃宏軒", "Date": "2024-02-24", "DemandSubType2": "關於未知的我們", "DemandType": "結果娛樂", "DemandSubType": "", "Role": "魏之遠" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S4", "SupplySubType2": "Blue", "Actor": "林家佑", "Date": "2024-10-23", "DemandSubType2": "看見愛", "DemandType": "艾雨帆", "DemandSubType": "", "Role": "成豐傑" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S4", "SupplySubType2": "Blue", "Actor": "林輝瑝", "Date": "2025-03-28", "DemandSubType2": "對立而已", "DemandType": "VBL", "DemandSubType": "S2_2", "Role": "白舟國" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S4", "SupplySubType2": "Red", "Actor": "張家陞", "Date": "2025-02-14", "DemandSubType2": "獨佔接班人", "DemandType": "HIStory", "DemandSubType": "S6", "Role": "王湛" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S4", "SupplySubType2": "Yellow", "Actor": "徐瑋澤", "Date": "2025-02-14", "DemandSubType2": "獨佔接班人", "DemandType": "HIStory", "DemandSubType": "S6", "Role": "張以慶" },
+  { "SupplyType": "全明星運動會", "SupplySubType": "S4", "SupplySubType2": "Yellow", "Actor": "各務孝太", "Date": "2026-03-26", "DemandSubType2": "向流星許願的我們", "DemandType": "結果娛樂", "DemandSubType": "", "Role": "濱口蒼海" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S1", "Actor": "陳廷軒", "Date": "2019-04-16", "DemandSubType2": "圈套", "DemandType": "HIStory", "DemandSubType": "S3_1", "Role": "趙立安" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S1", "Actor": "金雲", "Date": "2024-10-23", "DemandSubType2": "看見愛", "DemandType": "艾雨帆", "DemandSubType": "", "Role": "姜紹朋" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S1", "Actor": "羅奕傑", "Date": "2027-03-14", "DemandSubType2": "星光燦爛的你", "DemandType": "", "DemandSubType": "", "Role": "" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S1_FEniX", "Actor": "陳峻廷", "Date": "2024-12-20", "DemandSubType2": "全面管控", "DemandType": "VBL", "DemandSubType": "S2_1", "Role": "羅布仕" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S1_VERA", "Actor": "紀成澔", "Date": "2025-03-28", "DemandSubType2": "對立而已", "DemandType": "VBL", "DemandSubType": "S2_2", "Role": "白舟齊" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S1_OPENsi", "Actor": "邱勝揚", "Date": "2025-06-27", "DemandSubType2": "靈魂約定", "DemandType": "VBL", "DemandSubType": "S2_3", "Role": "關日清" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S2_WOFA", "Actor": "洪暐", "Date": "2025-06-27", "DemandSubType2": "靈魂約定", "DemandType": "VBL", "DemandSubType": "S2_3", "Role": "江百凌" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S2_ARKis", "Actor": "李定", "Date": "2025-06-27", "DemandSubType2": "靈魂約定", "DemandType": "VBL", "DemandSubType": "S2_3", "Role": "陳千歲" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S2_ARKis", "Actor": "禾雁凱", "Date": "2026-05-20", "DemandSubType2": "轉過頭幫你擦眼淚", "DemandType": "其他2", "DemandSubType": "", "Role": "禾雁凱(同名演出)" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S2_ARKis", "Actor": "鄭彫秦", "Date": "2026-05-20", "DemandSubType2": "轉過頭幫你擦眼淚", "DemandType": "其他2", "DemandSubType": "", "Role": "鄭彫秦(同名演出)" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S2_ARKis", "Actor": "葉志廷(Alex)", "Date": "2027-02-14", "DemandSubType2": "這個殺手非常冷", "DemandType": "HIStory", "DemandSubType": "S7", "Role": "林悠樂" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S2_F.F.O", "Actor": "陳彥旭", "Date": "2026-03-26", "DemandSubType2": "向流星許願的我們", "DemandType": "結果娛樂", "DemandSubType": "", "Role": "少年何向永" },
+  { "SupplyType": "選秀節目", "SupplySubType": "原子少年", "SupplySubType2": "S2_F.F.O", "Actor": "張鈞嘉", "Date": "2026-05-20", "DemandSubType2": "轉過頭幫你擦眼淚", "DemandType": "其他2", "DemandSubType": "", "Role": "張鈞嘉(同名演出)" },
+  { "SupplyType": "選秀節目", "SupplySubType": "SCOOL", "SupplySubType2": "", "Actor": "李振浩", "Date": "2022-08-29", "DemandSubType2": "默默的我，不默默的我們", "DemandType": "其他2", "DemandSubType": "", "Role": "葉廣" },
+  { "SupplyType": "選秀節目", "SupplySubType": "SCOOL", "SupplySubType2": "", "Actor": "韓晨", "Date": "2027-03-14", "DemandSubType2": "星光燦爛的你", "DemandType": "", "DemandSubType": "", "Role": "" }
+];
+
+const cD = {
+  sT: { title: "台腐搖籃集", data: "SupplyType", name: "SupplyType", width: "10%" },
+  sS: { title: "台腐搖籃集<br>細項", data: "SupplySubType", name: "SupplySubType", width: "10%" },
+  sS2: { title: "台腐搖籃集<br>細項2", data: "SupplySubType2", name: "SupplySubType2", width: "10%" },
+  act: { title: "演員", data: "Actor", name: "Actor", width: "10%" },
+  rol: { title: "角色", data: "Role", name: "Role", width: "10%" },
+  dT2: { title: "BL劇名", data: "DemandSubType2", name: "DemandSubType2", width: "10%" },
+  dT: { title: "BL分類", data: "DemandType", name: "DemandType", width: "10%" },
+  dS: { title: "BL分類_細項", data: "DemandSubType", name: "DemandSubType", width: "10%" },
+  dat: { title: "BL上映日期", data: "Date", name: "Date", width: "10%" }
+};
+
+const defaultCols = [cD.act, cD.dat, cD.dT2, cD.rol];
+const supplyModeCols = [cD.sT, cD.sS, cD.sS2, cD.act, cD.dat, cD.dT2, cD.rol];
+const demandModeCols = [cD.dT, cD.dS, cD.dat, cD.dT2, cD.act, cD.rol];
+
+let tableInstance = null;
+
+// [05] 核心操作邏輯與 DOM 監聽
+$(() => {
+  reinitTable(defaultCols, [[0, 'asc']]);
+
+  const actors = [...new Set(rawData.map(i => i.Actor).filter(Boolean))].sort();
+  $('#filterAct').append(actors.map(a => `<option value="${a}">${a}</option>`));
+
+  $('#mainCategory').on('change', function() {
+    const dir = $(this).val();
+    if (!dir) return unlockAll();
+
+    $('#dynamic-row').css('display', 'flex').removeClass('dynamic-row-hidden');
+    $('#areaB').addClass('mode-disabled');
+    resetStepFilters(1);
+
+    const isSup = dir === "Supply";
+    $('#step4-group').toggle(isSup).css('display', isSup ? 'flex' : 'none');
+    $('#labelStep2').text(isSup ? "台腐搖籃集" : "BL分類");
+    $('#labelStep3').text(isSup ? "台腐搖籃集細項" : "BL劇名");
+    if (isSup) $('#labelStep4').text("台腐搖籃集細項2");
+
+    reinitTable(isSup ? supplyModeCols : demandModeCols, isSup ? [[0, 'asc'], [1, 'asc'], [2, 'asc']] : [[0, 'asc'], [2, 'asc'], [3, 'asc']]);
+    populateStepSelect($('#step2'), isSup ? "SupplyType" : "DemandType");
+  });
+
+  $('#step2').on('change', function() {
+    const val = $(this).val(), isSup = $('#mainCategory').val() === "Supply";
+    resetStepFilters(2);
+    if (val) populateStepSelect($('#step3'), isSup ? "SupplySubType" : "DemandSubType2", isSup ? "SupplyType" : "DemandType", val);
+    applyStepFilters();
+  });
+
+  $('#step3').on('change', function() {
+    const val = $(this).val();
+    resetStepFilters(3);
+    if (val && $('#mainCategory').val() === "Supply") populateStepSelect($('#step4'), "SupplySubType2", "SupplySubType", val);
+    applyStepFilters();
+  });
+
+  $('#step4').on('change', applyStepFilters);
+
+  $('#filterAct').on('change', function() {
+    const val = $(this).val();
+    if (val) {
+      $('#areaA').addClass('mode-disabled');
+      reinitTable(defaultCols, [[0, 'asc']]);
+      tableInstance.column('Actor:name').search('^' + $.fn.dataTable.util.escapeRegex(val) + '$', true, false).draw();
+    } else {
+      unlockAll();
+    }
+  });
+
+  $('#btnReset').on('click', unlockAll);
+});
+
+// [06] 過濾與表格刷新機制
+function applyStepFilters() {
+  if (!tableInstance) return;
+  tableInstance.columns().search('');
+  
+  const rules = $('#mainCategory').val() === "Supply" 
+    ? [['step2', 'SupplyType'], ['step3', 'SupplySubType'], ['step4', 'SupplySubType2']]
+    : [['step2', 'DemandType'], ['step3', 'DemandSubType2']];
+
+  rules.forEach(([id, col]) => {
+    const val = $(`#${id}`).val();
+    if (val) tableInstance.column(`${col}:name`).search('^' + $.fn.dataTable.util.escapeRegex(val) + '$', true, false);
+  });
+  tableInstance.draw();
+}
+
+function reinitTable(cols, order) {
+  if ($.fn.DataTable.isDataTable('#drillTable')) {
+    tableInstance.destroy();
+    $('#drillTable').empty().html('<thead></thead><tbody></tbody>');
+  }
+
+  const dir = $('#mainCategory').val();
+  const filteredData = rawData.filter((item, index, self) => 
+    index === self.findIndex(t => {
+      if (dir === "Supply") return t.SupplyType === item.SupplyType && t.SupplySubType === item.SupplySubType && t.SupplySubType2 === item.SupplySubType2 && t.Actor === item.Actor && t.Date === item.Date && t.Role === item.Role;
+      if (dir === "Demand") return t.DemandType === item.DemandType && t.DemandSubType === item.DemandSubType && t.DemandSubType2 === item.DemandSubType2 && t.Actor === item.Actor && t.Date === item.Date && t.Role === item.Role;
+      return t.Actor === item.Actor && t.Date === item.Date && t.DemandSubType2 === item.DemandSubType2 && t.Role === item.Role;
+    })
+  );
+
+  tableInstance = $('#drillTable').DataTable({
+    data: filteredData,
+    columns: cols,
+    order: order,
+    paging: false,
+    info: false,
+    ordering: true,
+    columnDefs: [{
+      targets: '_all',
+      type: 'string',
+      render: (data, type, row, meta) => {
+        if (type === 'sort') {
+          const colName = cols[meta.col].data;
+          if (colName === "Date") return (!data || !data.trim() || data === "待定") ? "99999999" : data.replace(/\./g, '');
+          if (customSortOrder[data] !== undefined) return String(customSortOrder[data]).padStart(5, '0');
+          return data ? String(data).toLowerCase() : "zzzzzz";
+        }
+        return data || "";
+      }
+    }],
+    searching: true,
+    dom: 'rt',
+    scrollY: "500px",
+    scrollX: true,
+    scrollCollapse: true,
+    autoWidth: false,
+    drawCallback: function() {
+      setTimeout(() => this.api().columns.adjust(), 50);
+    }
+  });
+}
+
+// [07] 選單產生與狀態重置
+function populateStepSelect(target, key, filterKey, filterVal) {
+  target.html('<option value="">-- 全部 --</option>');
+  const list = filterKey ? rawData.filter(i => i[filterKey] === filterVal) : rawData;
+  [...new Set(list.map(i => i[key]))].filter(Boolean).sort((a, b) => 
+    (customSortOrder[a] || 999) - (customSortOrder[b] || 999) || String(a).localeCompare(String(b))
+  ).forEach(v => target.append(`<option value="${v}">${v}</option>`));
+}
+
+function resetStepFilters(level) {
+  if (level <= 1) $('#step2').html('<option value="">-- 全部 --</option>');
+  if (level <= 2) $('#step3').html('<option value="">-- 全部 --</option>');
+  if (level <= 3) $('#step4').html('<option value="">-- 全部 --</option>');
+}
+
+function unlockAll() {
+  $('#areaA, #areaB').removeClass('mode-disabled');
+  $('#dynamic-row').hide();
+  $('#mainCategory, #filterAct').val("");
+  resetStepFilters(1);
+  reinitTable(defaultCols, [[0, 'asc']]);
+}
+
+function triggerManualSort(colKey, dir = 'asc') {
+  if (!tableInstance) return;
+  const idx = tableInstance.column(`${colKey}:name`).index();
+  idx !== undefined ? tableInstance.order([idx, dir]).draw() : (!isNaN(colKey) && tableInstance.order([colKey, dir]).draw());
+}
+</script>
+
+</body>
+</html>

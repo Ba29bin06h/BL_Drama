@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>韓國BL劇5_依男團分類</title>
+
+<style>
+/* ============================================================
+   1. 全域變數與基礎設定
+   ============================================================ */
+:root {
+  --main: #2563eb;
+  --main-dark: #1e40af;
+  --bg: linear-gradient(to right, #e6f2ff, #e6fce6);
+  --card: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --table-head: #f8fafc;
+  --blue-row: #eef6ff;
+  --purple-row: #f6f0ff;
+  --link-main-dark: #93c5fd;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+body.dark {
+  --bg: linear-gradient(to right, #0f172a, #111827);
+  --card: #1f2937;
+  --text: #e0e7ff;
+  --border: #374151;
+  --table-head: #334155;
+  --blue-row: #1e2c44;
+  --purple-row: #2a223b;
+  --link-main-dark: #80b3ff;
+}
+
+/* ============================================================
+   2. 導覽列與按鈕
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a,
+.navbar .right-buttons button {
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--main);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a {
+  color: var(--main) !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--main) !important;
+  padding: 4px 8px;
+}
+
+.navbar .right-buttons a { padding: 4px 12px; }
+.navbar .right-buttons { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.navbar .right-buttons button { padding: 6px 12px; background: var(--card); color: var(--text); }
+
+.navbar .home-link:hover,
+.navbar .right-buttons a:hover,
+.navbar .right-buttons button:hover {
+  background-color: var(--main-dark) !important;
+  color: white !important;
+  border-color: var(--main-dark) !important;
+}
+
+/* ============================================================
+   3. 主要佈局與側邊欄
+   ============================================================ */
+.layout {
+  max-width: 1600px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  gap: 30px;
+  align-items: start;
+}
+
+.side {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  height: fit-content;
+  color: var(--text);
+}
+
+.side h3 { margin-top: 0; font-size: 16px; text-align: center; }
+.side a { display: block; text-decoration: none; color: var(--main); margin: 8px 0; font-size: 14px; }
+.side a:hover { text-decoration: underline; color: var(--main-dark); }
+
+body.dark .side { color: #cbd5e1; }
+body.dark .side a { color: var(--link-main-dark); }
+body.dark .side a:hover { color: #ffffff; }
+
+/* ============================================================
+   4. 內容區與文字樣式
+   ============================================================ */
+.content {
+  background: var(--card);
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  min-width: 0;
+}
+
+.content h1, .content h2, .content h3 {
+  text-align: center;
+  color: var(--text);
+  margin-top: 20px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.content h2 a { color: var(--main); text-decoration: underline; }
+body.dark .content h2 { color: #e0e7ff; }
+body.dark .content h2 a { color: var(--link-main-dark); }
+
+.card-link.bold-black {
+  font-family: '黑體', 'Microsoft JhengHei', 'SimHei', sans-serif;
+  font-weight: 700;
+  background: none !important;
+  text-decoration: none !important;
+  cursor: default;
+  color: black !important;
+}
+
+body.dark .card-link.bold-black { color: white !important; }
+.card-link .num { display: inline-block; text-align: right; margin-right: 6px; }
+
+/* ============================================================
+   5. 資料表格樣式
+   ============================================================ */
+.table-wrapper { overflow: auto; margin-top: 20px; max-height: 600px; }
+table { width: 100%; border-collapse: collapse; min-width: 900px; border: none; }
+th, td { 
+  padding: 8px; 
+  text-align: left; 
+  border-bottom: 1px solid #000; 
+  border-right: 1px solid #000; 
+}
+
+thead tr th {
+  background: var(--table-head);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: none;
+  padding-bottom: 10px;
+  box-shadow: inset 0 -2px 0 #000; /* 用 box-shadow 畫底線，往下捲動時才不會消失 */
+  border-right: none; 
+  border-left: none;
+  text-align: center;
+}
+
+/* 移除每一行最後一個單元格的右邊框 */
+th:last-child, td:last-child { border-right: none; }
+
+/* 背景色類別合併 (讓語義化 class 與原本的 year class 共用相同變數) */
+.blue-row { background-color: var(--blue-row); }
+.purple-row { background-color: var(--purple-row); }
+td.center { text-align: center; }
+
+table a { color: var(--main); text-decoration: underline; transition: 0.2s; }
+.content table tbody tr:hover td { color: inherit !important; }
+
+/* 深色模式表格修正 */
+body.dark table, body.dark th, body.dark td { 
+  color: #dfe2f0; 
+  border-bottom: 1px solid #3a3f52; 
+  border-right: 1px solid #3a3f52; 
+}
+
+body.dark th:last-child,
+body.dark td:last-child {
+  border-right: none;
+}
+
+body.dark thead th {
+  background-color: #2c3340;
+  border-bottom: none;
+  box-shadow: inset 0 -2px 0 #475569;
+  border-right: none;
+}
+
+body.dark .blue-row {
+  background-color: #1e2a3b;
+}
+
+body.dark .purple-row {
+  background-color: #2a223b;
+}
+
+body.dark table a {
+  color: var(--link-main-dark);
+}
+
+/* ============================================================
+   6. 輪播組件與互動分頁
+   ============================================================ */
+.slider { position: relative; width: 100%; margin-top: 20px; }
+.slider-window { overflow: hidden; }
+.slider-track { display: flex; transition: transform 0.4s ease; }
+.slide { min-width: 100%; text-align: center; }
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 5;
+  transition: 0.25s;
+}
+.prev { left: -50px; }
+.next { right: -50px; }
+.nav:hover { background: var(--main); color: white; border-color: var(--main); }
+
+.dots { text-align: center; margin-top: 15px; }
+.dots span {
+  display: inline-block;
+  width: 10px; height: 10px; margin: 5px;
+  background: #cbd5e1; border-radius: 50%;
+  cursor: pointer; transition: 0.3s;
+}
+.dots span.active { background: var(--main); transform: scale(1.2); }
+
+body.dark .nav { background: #1f2937; border-color: #374151; }
+body.dark .nav:hover { background: #3b82f6; border-color: #3b82f6; }
+body.dark .dots span { background: #475569; }
+body.dark .dots span.active { background: var(--link-main-dark); }
+
+/* ============================================================
+   7. 響應式設計
+   ============================================================ */
+@media(max-width: 1200px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { order: 2; }
+  .content { order: 1; }
+  .navbar a:first-child { margin-bottom: 5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <!-- 左側回目錄 -->
+  <a href="https://ba29bin06h.github.io/BL_Drama/Catalog.html" class="home-link">
+    🏠 回目錄 (Back To Catalog)
+  </a>
+  <a href="https://ba29bin06h.github.io/BL_Drama/KRBL.html" class="home-link">
+    📖 回韓國BL劇
+  </a>
+  
+  <!-- 右側按鈕群 -->
+  <div class="right-buttons">
+    <a href="https://www.dcard.tw/@ba06bin29h" target="_blank">
+      💬 Dcard 個人牆
+    </a>
+    <button id="darkBtn" onclick="toggleDark()">🌙 夜間模式</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- 左側欄 -->
+  <aside class="side left">
+    <h3>📂巴比恩整理區</h3>
+    <hr />
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/KRBL1_Company.html"><span class="num">1.</span>依工作室分類</a>
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/KRBL2_Others.html"><span class="num">2.</span>其他分類</a>
+	<a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/International.html" target="_blank"><span class="num">3.</span>跨國整理(另開視窗)</a>
+	<hr class="divider"> 
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/KRBL4_Actors.html"><span class="num">4.</span>依演員分類</a>
+    <a class="card-link bold-black"><span class="num">5.</span>依男團分類</a>
+	<hr class="divider"> 
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/KRBL6_Shortfilm.html"><span class="num">6.</span>韓腐小短片</a>	
+	<br>
+	<br>
+	<br>	
+  </aside>
+
+  <!-- 中間內容 ✅（重點） -->
+  <div class="content">
+	<div class="slider">
+	<h1>韓國BL劇5_依男團分類</h1>
+	  <button class="nav prev" onclick="moveSlide(-1)">❮</button>
+		<div class="slider-window">
+        <div class="slider-track" id="track">
+		
+<!-- BL資訊 -->		
+<!-- Slide 1 -->
+<div class="slide">
+  <h2>2005~2014年出道之韓國團體</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>團體出道日</th>
+          <th>團體名稱</th>
+          <th>團員(韓)</th>
+          <th>團員</th>
+		  <th>BL上映日期</th>
+		  <th>BL劇名</th>
+		  <th>BL角色名稱</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- 【2005年~2014年出道男團】的資料請放這裡 -->
+      <tr>
+        <td>2005-06-08</td>
+        <td><a href='https://namu.wiki/w/SS501' target='_blank'>SS501</a></td>
+        <td><a href='https://namu.wiki/w/%EA%B9%80%EA%B7%9C%EC%A2%85' target='_blank'>김규종</a></td>
+        <td>金圭鐘</td>
+        <td>2023-04-27</td>
+        <td>婚禮心旋律</td>
+        <td>김주원</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2006-12-14</td>
+        <td><a href='https://namu.wiki/w/%EC%96%B4%EC%84%BC%ED%8A%B8(%EC%95%84%EC%9D%B4%EB%8F%8C)' target='_blank'>XING/DGNA/ASCENT</a></td>
+        <td><a href='https://namu.wiki/w/%EA%B0%80%EB%9E%8C(%EC%96%B4%EC%84%BC%ED%8A%B8)' target='_blank'>박현철</a></td>
+        <td>朴賢哲</td>
+        <td>2022-11-24</td>
+        <td>圍籬外的Happy Ending</td>
+        <td>차정우</td>
+      </tr>
+      <tr>
+        <td>2007-06-07</td>
+        <td><a href='https://namu.wiki/w/FTISLAND' target='_blank'>FT Island</a></td>
+        <td><a href='https://namu.wiki/w/%EC%86%A1%EC%8A%B9%ED%98%84' target='_blank'>송승현</a></td>
+        <td>宋承炫</td>
+        <td>2022-12-01</td>
+        <td>哦！我的助手大人</td>
+        <td>신선호</td>
+      </tr>
+      <tr class='blue-row'>
+        <td rowspan='2'>2009-05-26</td>
+        <td rowspan='2'><a href='https://namu.wiki/w/X-5' target='_blank'>3 Chongsa/X-5</a></td>
+        <td rowspan='2'><a href='https://namu.wiki/w/%EC%86%90%EC%9A%B0%ED%98%84(%EB%B0%B0%EC%9A%B0)' target='_blank'>손현석</a></td>
+        <td rowspan='2'>孫玄石</td>
+        <td>2021-01-22</td>
+        <td>致我的星星</td>
+        <td>강서준</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2022-06-05</td>
+        <td>致我的星星 II</td>
+        <td>강서준</td>
+      </tr>
+      <tr>
+        <td>2010-07-10</td>
+        <td><a href='https://namu.wiki/w/%ED%8B%B4%ED%83%91' target='_blank'>TEENTOP</a></td>
+        <td><a href='https://namu.wiki/w/%EC%8B%A0%EC%84%B1%ED%95%98' target='_blank'>이병헌</a></td>
+        <td>李秉憲</td>
+        <td>2025-08-28</td>
+        <td>我的偶像倒追我</td>
+        <td>연주하</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2010-10-07</td>
+        <td><a href='https://namu.wiki/w/%EB%A0%88%EB%93%9C%ED%8B%B0(%EB%B0%B4%EB%93%9C)' target='_blank'>Ledapple/BEAT4</a></td>
+        <td>최재훈</td>
+        <td>崔宰勛</td>
+        <td>2021-09-24</td>
+        <td>佛羅里達飯店</td>
+        <td>하진</td>
+      </tr>
+      <tr>
+        <td>2011-04-23</td>
+        <td><a href='https://namu.wiki/w/B1A4' target='_blank'>B1A4</a></td>
+        <td><a href='https://namu.wiki/w/%EA%B3%B5%EC%B0%AC' target='_blank'>공찬식</a></td>
+        <td>孔燦植</td>
+        <td>2023-03-17</td>
+        <td>非意圖的戀愛談</td>
+        <td>지원영</td>
+      </tr>
+      <tr class='blue-row'>
+        <td rowspan='3'>2011-10-27</td>
+        <td rowspan='3'><a href='https://namu.wiki/w/%EB%A7%88%EC%9D%B4%EB%84%A4%EC%9E%84' target='_blank'>MYNAME</a></td>
+        <td rowspan='2'><a href='https://namu.wiki/w/%EC%9D%B8%EC%88%98(%EB%A7%88%EC%9D%B4%EB%84%A4%EC%9E%84)' target='_blank'>강인수</a></td>
+        <td rowspan='2'>姜仁秀</td>
+        <td>2020-12-04</td>
+        <td>Wish You：你在我心中的旋律</td>
+        <td>강인수</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2021-04-15</td>
+        <td>柳書生的婚禮</td>
+        <td>류호선</td>
+      </tr>
+      <tr class='blue-row'>
+        <td><a href='https://namu.wiki/w/%EA%B0%95%EC%A4%80%EA%B7%9C' target='_blank'>강준규</a></td>
+        <td>姜俊圭</td>
+        <td>2023-01-19</td>
+        <td>各自的理由</td>
+        <td>성우재</td>
+      </tr>
+      <tr>
+        <td>2012-01-27</td>
+        <td><a href='https://namu.wiki/w/B.A.P' target='_blank'>B.A.P</a></td>
+        <td><a href='https://namu.wiki/w/%EC%9C%A0%EC%98%81%EC%9E%AC' target='_blank'>유영재</a></td>
+        <td>劉永才</td>
+        <td>2022-05-18</td>
+        <td>春情之亂</td>
+        <td>진금성</td>
+      </tr>
+      <tr>
+        <td rowspan='2'>2012-05-24</td>
+        <td rowspan='2'><a href='https://namu.wiki/w/VIXX' target='_blank'>VIXX</a></td>
+        <td><a href='https://namu.wiki/w/%EB%A0%88%EC%98%A4(VIXX)' target='_blank'>정택운</a></td>
+        <td>鄭澤運</td>
+        <td>2022-11-24</td>
+        <td>圍籬外的Happy Ending</td>
+        <td>김정현</td>
+      </tr>
+      <tr>
+        <td><a href='https://namu.wiki/w/%ED%98%81' target='_blank'>한상혁</a></td>
+        <td>韓相爀</td>
+        <td>2022-01-21</td>
+        <td>遇見你之後 II</td>
+        <td>김세현</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2012-06-01</td>
+        <td><a href='https://namu.wiki/w/A-JAX' target='_blank'>A-JAX</a></td>
+        <td><a href='https://namu.wiki/w/%EB%AC%B8%EC%A7%80%ED%9B%84' target='_blank'>문지후</a></td>
+        <td>文智厚</td>
+        <td>2022-02-03</td>
+        <td>想咬一口的嘴唇</td>
+        <td>권해수</td>
+      </tr>
+      <tr>
+        <td>2012-06-11</td>
+        <td><a href='https://namu.wiki/w/%ED%81%AC%EB%A1%9C%EC%8A%A4%EC%A7%84' target='_blank'>CROSS GENE</a></td>
+        <td><a href='https://namu.wiki/w/%ED%85%8C%EB%9D%BC%EB%8B%A4 %ED%83%80%EC%BF%A0%EC%95%BC' target='_blank'>寺田拓哉</a></td>
+        <td>寺田拓哉</td>
+        <td>2026-06-05</td>
+        <td>我們生活在謊言之中</td>
+        <td>健太郎</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2012-10-04</td>
+        <td><a href='https://namu.wiki/w/%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%AF%B8%EC%8A%A4%ED%84%B0' target='_blank'>MR.MR.</a></td>
+        <td>유승준</td>
+        <td>劉昇俊</td>
+        <td>2021-09-24</td>
+        <td>佛羅里達飯店</td>
+        <td>주서혁</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2013-01-17</td>
+        <td><a href='https://namu.wiki/w/SPEED(%EC%95%84%EC%9D%B4%EB%8F%8C)' target='_blank'>SPEED</a></td>
+        <td><a href='https://namu.wiki/w/%EC%9C%A0%ED%99%98(%EB%B0%B0%EC%9A%B0)' target='_blank'>김유환</a></td>
+        <td>金裕桓</td>
+        <td>2021-09-24</td>
+        <td>佛羅里達飯店</td>
+        <td>백은규</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2013-06-14</td>
+        <td><a href='https://namu.wiki/w/BeMAX' target='_blank'>Underdog/MustB/BE:MAX</a></td>
+        <td><a href='https://namu.wiki/w/%EB%8F%84%ED%95%98(BeMAX)?from=%EB%8F%84%ED%95%98%28%EB%A8%B8%EC%8A%A4%ED%8A%B8%EB%B9%84%29' target='_blank'>김도현</a></td>
+        <td>金道賢</td>
+        <td>2026-10-08</td>
+        <td>糾纏的領帶</td>
+        <td>이선우</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2014-03-25</td>
+        <td><a href='https://namu.wiki/w/%EB%A6%AC%EC%98%A8%ED%8C%8C%EC%9D%B4%EB%B8%8C' target='_blank'>Rion Five/W.O.W</a></td>
+        <td><a href='https://namu.wiki/w/%EC%9E%A5%EC%9C%A0%EC%84%B1' target='_blank'>장유성</a></td>
+        <td>張宥城</td>
+        <td>2022-12-15</td>
+        <td>經常請吃飯的理事大人</td>
+        <td>데니스</td>
+      </tr>
+      <tr class='blue-row'>
+        <td>2014-06-23</td>
+        <td><a href='https://namu.wiki/w/%EB%B9%85%ED%94%8C%EB%A1%9C' target='_blank'>BIGFLO</a></td>
+        <td><a href='https://namu.wiki/w/%EB%A0%89%EC%8A%A4(%EB%AE%A4%EC%A7%80%EC%BB%AC %EB%B0%B0%EC%9A%B0)' target='_blank'>전형민</a></td>
+        <td>全炯玟</td>
+        <td>2021-02-26</td>
+        <td>時光可期</td>
+        <td>이정훈</td>
+      </tr>
+      <tr>
+        <td>2014-10-31</td>
+        <td><a href='https://namu.wiki/w/%ED%95%AB%EC%83%B7(%EC%95%84%EC%9D%B4%EB%8F%8C)' target='_blank'>HOTSHOT</a></td>
+        <td><a href='https://namu.wiki/w/%EA%B3%A0%ED%98%B8%EC%A0%95' target='_blank'>고호정</a></td>
+        <td>高鎬廷</td>
+        <td>2022-10-25</td>
+        <td>巧克力奶昔</td>
+        <td>정우</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <h2>2015~2024年出道之韓國團體</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>團體出道日</th>
+          <th>團體名稱</th>
+          <th>團員(韓)</th>
+          <th>團員</th>
+		  <th>BL上映日期</th>
+		  <th>BL劇名</th>
+		  <th>BL角色名稱</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- 【2015年~2024年出道男團】的資料請放這裡 -->
+      <tr>
+        <td rowspan='3'>2015-09-11</td>
+        <td rowspan='3'><a href='https://namu.wiki/w/%EC%97%85%ED%85%90%EC%85%98' target='_blank'>UP10TION</a></td>
+        <td><a href='https://namu.wiki/w/%EC%9D%B4%EB%8F%99%EC%97%B4(%EC%97%85%ED%85%90%EC%85%98)' target='_blank'>이동열</a></td>
+        <td>李東烈</td>
+        <td>2025-09-18</td>
+        <td>騙人！哪有吸血鬼</td>
+        <td>정규민</td>
+      </tr>
+      <tr>
+        <td><a href='https://namu.wiki/w/%EA%B3%A0%EA%B2%B0' target='_blank'>고민수</a></td>
+        <td>高敏秀</td>
+        <td>2026-10-23</td>
+        <td>方糖之聲</td>
+        <td>헤롯</td>
+      </tr>
+      <tr>
+        <td><a href='https://namu.wiki/w/%EB%B9%84%ED%86%A0(%EC%97%85%ED%85%90%EC%85%98)' target='_blank'>이창현</a></td>
+        <td>李昌賢</td>
+        <td>2026-10-23</td>
+        <td>方糖之聲</td>
+        <td>유다</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2016-01-27</td>
+        <td><a href='https://namu.wiki/w/%EC%9E%84%ED%8C%A9%ED%8A%B8(%EC%95%84%EC%9D%B4%EB%8F%8C)' target='_blank'>IMFACT</a></td>
+        <td><a href='https://namu.wiki/w/%EC%9D%B4%EC%83%81(1995)' target='_blank'>이상</a></td>
+        <td>李想</td>
+        <td>2020-12-04</td>
+        <td>Wish You：你在我心中的旋律</td>
+        <td>윤상이</td>
+      </tr>
+      <tr>
+        <td rowspan='2'>2016-03-03</td>
+        <td rowspan='2'><a href='https://namu.wiki/w/%ED%81%AC%EB%82%98%ED%81%B0(%EC%95%84%EC%9D%B4%EB%8F%8C)' target='_blank'>KNK</a></td>
+        <td><a href='https://namu.wiki/w/%EB%B0%95%EC%84%9C%ED%95%A8' target='_blank'>박서함</a></td>
+        <td>朴栖含</td>
+        <td>2022-02-16</td>
+        <td>語意錯誤</td>
+        <td>장재영</td>
+      </tr>
+      <tr>
+        <td><a href='https://namu.wiki/w/%EC%9D%B4%EB%8F%99%EC%9B%90(1994)' target='_blank'>이동원</a></td>
+        <td>李東源</td>
+        <td>2023-04-27</td>
+        <td>婚禮心旋律</td>
+        <td>이승준 </td>
+      </tr>
+      <tr class='purple-row'>
+        <td rowspan='2'>2016-08-02</td>
+        <td rowspan='2'><a href='https://namu.wiki/w/ZEROBASEONE' target='_blank'>INX/ZB1</a></td>
+        <td rowspan='2'><a href='https://namu.wiki/w/%EA%B9%80%EC%A7%80%EC%9B%85' target='_blank'>김지웅</a></td>
+        <td rowspan='2'>金地雄</td>
+        <td>2022-02-03</td>
+        <td>想咬一口的嘴唇</td>
+        <td>김준호</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2022-10-13</td>
+        <td>豐德別墅304號隱情</td>
+        <td>지호준</td>
+      </tr>
+      <tr>
+        <td>2016-10-05</td>
+        <td><a href='https://namu.wiki/w/SF9' target='_blank'>SF9</a></td>
+        <td><a href='https://namu.wiki/w/%EC%A3%BC%ED%98%B8(SF9)' target='_blank'>백주호</a></td>
+        <td>白朱鎬</td>
+        <td>2023-05-18</td>
+        <td>星夜戀人</td>
+        <td>조유재</td>
+      </tr>
+      <tr>
+        <td>2016-10-10</td>
+        <td><a href='https://namu.wiki/w/%ED%8E%9C%ED%83%80%EA%B3%A4(%EC%95%84%EC%9D%B4%EB%8F%8C)' target='_blank'>PENTAGON</a></td>
+        <td><a href='https://namu.wiki/w/%ED%99%8D%EC%84%9D' target='_blank'>양홍석</a></td>
+        <td>梁洪碩</td>
+        <td>2026-07-31</td>
+        <td>我們的排練</td>
+        <td>정이현【鄭以賢】</td>
+      </tr>
+      <tr>
+        <td>2016-11-09</td>
+        <td><a href='https://namu.wiki/w/VICTON' target='_blank'>VICTON</a></td>
+        <td><a href='https://namu.wiki/w/%EC%88%98%EB%B9%88(%EB%B0%B0%EC%9A%B0)' target='_blank'>정수빈</a></td>
+        <td>鄭秀彬</td>
+        <td>2025-11-06</td>
+        <td>桃花盛開</td>
+        <td>유도하</td>
+      </tr>
+      <tr>
+        <td rowspan='4'>2017-03-16</td>
+        <td rowspan='4'><a href='https://namu.wiki/w/OMEGA X' target='_blank'>7OC/Omega X</a></td>
+        <td><a href='https://namu.wiki/w/%ED%95%9C%EA%B2%B8' target='_blank'>송한겸</a></td>
+        <td>宋翰謙</td>
+        <td>2024-03-27</td>
+        <td>像爵士樂一樣</td>
+        <td>서도윤</td>
+      </tr>
+      <tr>
+        <td rowspan='3'><a href='https://namu.wiki/w/%EC%9E%84%EC%A0%95%EA%B7%9C' target='_blank'>임정규</a></td>
+        <td rowspan='3'>林政奎</td>
+        <td>2025-01-17</td>
+        <td>全偶像足球隊</td>
+        <td>한동희</td>
+      </tr>
+      <tr>
+        <td>2026-06-05</td>
+        <td>我們生活在謊言之中</td>
+        <td>성진우</td>
+      </tr>
+      <tr>
+        <td>2026-12-12</td>
+        <td>各位老闆，禁止辦公室戀情</td>
+        <td>송유찬</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2017-05-23</td>
+        <td><a href='https://namu.wiki/w/%EC%97%90%EC%9D%B4%EC%8A%A4(%EC%95%84%EC%9D%B4%EB%8F%8C)' target='_blank'>A.C.E</a></td>
+        <td><a href='https://namu.wiki/w/JUNHEE' target='_blank'>박준희</a></td>
+        <td>朴晙喜</td>
+        <td>2021-12-23</td>
+        <td>染色 </td>
+        <td>정은호</td>
+      </tr>
+      <tr class='purple-row'>
+        <td rowspan='3'>2017-07-26</td>
+        <td rowspan='3'><a href='https://namu.wiki/w/%EB%A7%88%EC%9D%B4%ED%8B%B4' target='_blank'>MYTEEN</a></td>
+        <td><a href='https://namu.wiki/w/%EC%86%A1%EC%9C%A0%EB%B9%88' target='_blank'>송유빈</a></td>
+        <td>宋有彬</td>
+        <td>2023-04-27</td>
+        <td>婚禮心旋律</td>
+        <td>김찬우</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EC%9D%B4%ED%83%9C%EB%B9%88' target='_blank'>이태빈</a></td>
+        <td>李泰彬</td>
+        <td>2024-01-24</td>
+        <td>戀愛至上主義區域</td>
+        <td>태명하</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EC%8B%A0%EC%A4%80%EC%84%AD(%EB%B0%B0%EC%9A%B0)' target='_blank'>신준섭</a></td>
+        <td>申準燮</td>
+        <td>2026-07-31</td>
+        <td>我們的排練</td>
+        <td>신경민</td>
+      </tr>
+      <tr>
+        <td>2017-08-07</td>
+        <td><a href='https://namu.wiki/w/Wanna One' target='_blank'>Wanna One</a></td>
+        <td><a href='https://namu.wiki/w/%EC%9C%A4%EC%A7%80%EC%84%B1' target='_blank'>윤지성</a></td>
+        <td>尹智聖</td>
+        <td>2025-11-28</td>
+        <td>雷雲暴雨</td>
+        <td>이일조</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2017-10-10</td>
+        <td><a href='https://namu.wiki/w/BXB' target='_blank'>TRCNG/BXB</a></td>
+        <td><a href='https://namu.wiki/w/%ED%95%98%EB%AF%BC(BXB)' target='_blank'>김강민</a></td>
+        <td>金岡玟</td>
+        <td>2025-02-06</td>
+        <td>我心臟的染色劑</td>
+        <td>박도하</td>
+      </tr>
+      <tr>
+        <td>2017-12-06</td>
+        <td><a href='https://namu.wiki/w/%EB%8D%94%EB%B3%B4%EC%9D%B4%EC%A6%88' target='_blank'>THE BOYZ</a></td>
+        <td><a href='https://namu.wiki/w/%ED%98%84%EC%A4%80(2000)' target='_blank'>허현준</a></td>
+        <td>許玹準</td>
+        <td>2020-12-30</td>
+        <td>遇見你之後</td>
+        <td>고유한</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2018-05-10</td>
+        <td><a href='https://namu.wiki/w/OMEGA X' target='_blank'>Spectrum/Omega X</a></td>
+        <td><a href='https://namu.wiki/w/%EC%9E%AC%ED%95%9C(OMEGA X)' target='_blank'>김재한</a></td>
+        <td>金宰漢</td>
+        <td>2023-03-14</td>
+        <td>愛箭穿心</td>
+        <td>이다열</td>
+      </tr>
+      <tr class='purple-row'>
+        <td rowspan='9'>2018-10-10</td>
+        <td rowspan='9'><a href='https://namu.wiki/w/%EB%8D%94 %EB%A7%A8 %EB%B8%94%EB%9E%99' target='_blank'>THE MAN BLK</a></td>
+        <td rowspan='3'><a href='https://namu.wiki/w/%EC%B2%9C%EC%8A%B9%ED%98%B8' target='_blank'>천승호</a></td>
+        <td rowspan='3'>千昇豪</td>
+        <td>2020-05-22</td>
+        <td>在你視線停留的地方</td>
+        <td>客串</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2020-09-18</td>
+        <td>匆匆心動</td>
+        <td>진원</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2023-07-20</td>
+        <td>戀愛準備中</td>
+        <td>客串Zeus團員</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EC%B5%9C%EC%B0%AC%EC%9D%B4' target='_blank'>최찬이</a></td>
+        <td>磪燦怡</td>
+        <td rowspan='2'>2021-06-29</td>
+        <td rowspan='2'>新光男高學生會</td>
+        <td>신다온</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EA%B3%A0%EC%9A%B0%EC%A7%84(1996)' target='_blank'>고우진</a></td>
+        <td>高禹真</td>
+        <td>남궁시운</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EC%97%84%EC%84%B8%EC%9B%85' target='_blank'>엄세웅</a></td>
+        <td>嚴世雄</td>
+        <td>2021-12-28</td>
+        <td>鏡頭之外</td>
+        <td>엄영우</td>
+      </tr>
+      <tr class='purple-row'>
+        <td rowspan='2'><a href='https://namu.wiki/w/%EC%8B%A0%EC%A0%95%EC%9C%A0' target='_blank'>신정유</a></td>
+        <td rowspan='2'>申正祐</td>
+        <td>2023-11-10</td>
+        <td>氣象預報式戀愛</td>
+        <td>반동욱</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2026-03-05</td>
+        <td>總會再次相遇</td>
+        <td>이우진</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EC%9C%A4%EC%A4%80%EC%9B%90' target='_blank'>윤준원</a></td>
+        <td>尹俊源</td>
+        <td>2024-10-10</td>
+        <td>奇異戀愛史</td>
+        <td>최성훈</td>
+      </tr>
+      <tr>
+        <td>2019-02-14</td>
+        <td><a href='https://namu.wiki/w/VANNER' target='_blank'>VANNER</a></td>
+        <td><a href='https://namu.wiki/w/%ED%83%9C%ED%99%98(VANNER)' target='_blank'>고태운</a></td>
+        <td>高泰澐</td>
+        <td>2026-10-08</td>
+        <td>糾纏的領帶</td>
+        <td>강도진</td>
+      </tr>
+      <tr>
+        <td>2019-04-13</td>
+        <td><a href='https://namu.wiki/w/OMEGA X' target='_blank'>1THE9/Omega X</a></td>
+        <td><a href='https://namu.wiki/w/%EC%98%88%EC%B0%AC(OMEGA X)' target='_blank'>신예찬</a></td>
+        <td>申藝燦</td>
+        <td>2023-03-14</td>
+        <td>愛箭穿心</td>
+        <td>조태현</td>
+      </tr>
+      <tr>
+        <td>2019-04-13</td>
+        <td><a href='https://namu.wiki/w/%EC%9C%84%EC%95%84%EC%9D%B4' target='_blank'>1THE9/WEi</a></td>
+        <td><a href='https://namu.wiki/w/%EA%B9%80%EC%A4%80%EC%84%9C' target='_blank'>김준서</a></td>
+        <td>金俊抒</td>
+        <td>2025-02-26</td>
+        <td>秘密關係</td>
+        <td>정다온</td>
+      </tr>
+      <tr>
+        <td>2019-04-19</td>
+        <td><a href='https://namu.wiki/w/OMEGA X' target='_blank'>ENOi/Omega X</a></td>
+        <td><a href='https://namu.wiki/w/%EC%BC%80%EB%B9%88(OMEGA X)' target='_blank'>박진우</a></td>
+        <td>朴盡遇</td>
+        <td>2025-08-28</td>
+        <td>我的偶像倒追我</td>
+        <td>나애준</td>
+      </tr>
+      <tr>
+        <td>2019-04-24</td>
+        <td><a href='https://namu.wiki/w/DKZ' target='_blank'>DKZ</a></td>
+        <td><a href='https://namu.wiki/w/%EB%B0%95%EC%9E%AC%EC%B0%AC' target='_blank'>박재찬</a></td>
+        <td>朴宰燦</td>
+        <td>2022-02-16</td>
+        <td>語意錯誤</td>
+        <td>추상우</td>
+      </tr>
+      <tr class='purple-row'>
+        <td rowspan='3'>2019-04-25</td>
+        <td rowspan='3'><a href='https://namu.wiki/w/%EB%89%B4%ED%82%A4%EB%93%9C' target='_blank'>NEWKIDD</a></td>
+        <td rowspan='3'><a href='https://namu.wiki/w/%EC%A7%84%EA%B6%8C(%EB%89%B4%ED%82%A4%EB%93%9C)' target='_blank'>김진권</a></td>
+        <td rowspan='3'>金真權</td>
+        <td>2021-01-22</td>
+        <td>致我的星星</td>
+        <td>백호민</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2022-06-05</td>
+        <td>致我的星星 II</td>
+        <td>백호민</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2024-03-27</td>
+        <td>像爵士樂一樣</td>
+        <td>윤세헌</td>
+      </tr>
+      <tr>
+        <td rowspan='2'>2019-05-22</td>
+        <td rowspan='2'><a href='https://namu.wiki/w/AB6IX' target='_blank'>AB6IX</a></td>
+        <td rowspan='2'><a href='https://namu.wiki/w/%EC%9E%84%EC%98%81%EB%AF%BC' target='_blank'>임영민</a></td>
+        <td rowspan='2'>林煐岷</td>
+        <td>2026-08-28</td>
+        <td>夏季</td>
+        <td>권이현</td>
+      </tr>
+      <tr>
+        <td>2026-11-27</td>
+        <td>冬季</td>
+        <td>권이현</td>
+      </tr>
+      <tr class='purple-row'>
+        <td rowspan='6'>2019-05-28</td>
+        <td rowspan='6'><a href='https://namu.wiki/w/OnlyOneOf' target='_blank'>OnlyOneOf</a></td>
+        <td><a href='https://namu.wiki/w/KB(%EA%B0%80%EC%88%98)' target='_blank'>신규빈</a></td>
+        <td>申揆彬</td>
+        <td rowspan='6'>2023-10-25</td>
+        <td rowspan='6'>偶像升級計劃</td>
+        <td>도현빈</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EB%A6%AC%EC%97%90(OnlyOneOf)' target='_blank'>이성호</a></td>
+        <td>李城昊</td>
+        <td>동건</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EC%9C%A0%EC%A0%95(OnlyOneOf)' target='_blank'>이태엽</a></td>
+        <td>李泰燁</td>
+        <td>제이</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EC%A4%80%EC%A7%80(OnlyOneOf)' target='_blank'>김준형</a></td>
+        <td>金俊炯</td>
+        <td>우성</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EC%9D%B4%EC%9A%A9%EC%88%98(%EB%B0%B0%EC%9A%B0)?from=Mill%28OnlyOneOf%29' target='_blank'>이용수</a></td>
+        <td>李鎔秀</td>
+        <td>강이든</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%EB%82%98%EC%9D%B8(OnlyOneOf)' target='_blank'>정욱진</a></td>
+        <td>鄭煜縝</td>
+        <td>공지훈</td>
+      </tr>
+      <tr class='purple-row'>
+        <td rowspan='2'>2020-01-14</td>
+        <td rowspan='2'><a href='https://namu.wiki/w/2Z' target='_blank'>2Z</a></td>
+        <td><a href='https://namu.wiki/w/%EB%B2%94%EC%A4%80' target='_blank'>박범준</a></td>
+        <td>朴范俊</td>
+        <td>2021-12-28</td>
+        <td>鏡頭之外</td>
+        <td>김기진</td>
+      </tr>
+      <tr class='purple-row'>
+        <td><a href='https://namu.wiki/w/%ED%98%B8%EC%A7%84(2Z)' target='_blank'>김호진</a></td>
+        <td>金虎真</td>
+        <td>2022-02-22</td>
+        <td>五號男子宿舍</td>
+        <td>남재우</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2020-04-01</td>
+        <td><a href='https://namu.wiki/w/TO1' target='_blank'>TO1/AHOF</a></td>
+        <td><a href='https://namu.wiki/w/%EC%B0%A8%EC%9B%85%EA%B8%B0' target='_blank'>차웅기</a></td>
+        <td>車雄基</td>
+        <td>2024-01-24</td>
+        <td>戀愛至上主義區域</td>
+        <td>안경훈</td>
+      </tr>
+      <tr>
+        <td>2020-08-22</td>
+        <td><a href='https://namu.wiki/w/%EB%8B%A4%EC%84%AF%EC%9E%A5' target='_blank'>SUPER FIVE</a></td>
+        <td><a href='https://namu.wiki/w/%EC%98%A5%EC%A7%84%EC%9A%B1' target='_blank'>옥진욱</a></td>
+        <td>玉真旭</td>
+        <td>2022-02-24</td>
+        <td>冬日後的櫻花</td>
+        <td>서해봄</td>
+      </tr>
+      <tr>
+        <td>2020-09-23</td>
+        <td><a href='https://namu.wiki/w/GHOST9' target='_blank'>GHOST9</a></td>
+        <td><a href='https://namu.wiki/w/%EC%9D%B4%EC%9A%B0%EC%A7%84(GHOST9)' target='_blank'>이우진</a></td>
+        <td>李優珍</td>
+        <td>2026-05-28</td>
+        <td>現正上課中 III</td>
+        <td>신재민</td>
+      </tr>
+      <tr>
+        <td>2020-11-19</td>
+        <td><a href='https://namu.wiki/w/BAE173' target='_blank'>BAE173</a></td>
+        <td><a href='https://namu.wiki/w/%EC%A0%84%EB%AF%BC%EC%9A%B1' target='_blank'>전민욱</a></td>
+        <td>全珉稶</td>
+        <td>2023-08-11</td>
+        <td>現正上課中 II</td>
+        <td>이현</td>
+      </tr>
+      <tr>
+        <td rowspan='2'>2021-02-24</td>
+        <td rowspan='2'>ATO6</td>
+        <td><a href='https://namu.wiki/w/%EC%9C%A0%ED%98%84%EC%9A%B0(%EB%AA%A8%EB%8D%B8)' target='_blank'>유현우</a></td>
+        <td>劉賢宇</td>
+        <td>2021-12-23</td>
+        <td>染色 </td>
+        <td>이헌【李헌】</td>
+      </tr>
+      <tr>
+        <td><a href='https://namu.wiki/w/%EC%86%90%ED%98%84%EC%9A%B0' target='_blank'>손현우</a></td>
+        <td>孫賢佑</td>
+        <td>2023-08-02</td>
+        <td>隨風</td>
+        <td>임한태</td>
+      </tr>
+      <tr>
+        <td>2021-03-17</td>
+        <td><a href='https://namu.wiki/w/%EB%AF%B8%EB%9E%98%EC%86%8C%EB%85%84' target='_blank'>MIRAE</a></td>
+        <td><a href='https://namu.wiki/w/%EC%9C%A0%EB%8F%84%ED%98%84' target='_blank'>유도현</a></td>
+        <td>柳道炫</td>
+        <td>2026-10-23</td>
+        <td>方糖之聲</td>
+        <td>이한율</td>
+      </tr>
+      <tr>
+        <td>2021-05-12</td>
+        <td><a href='https://namu.wiki/w/%EB%B8%94%EB%A6%AC%EC%B2%98%EC%8A%A4' target='_blank'>BLITZERS</a></td>
+        <td><a href='https://namu.wiki/w/%EB%A3%A8%ED%83%84' target='_blank'>최경석</a></td>
+        <td>崔京錫</td>
+        <td>2026-05-07</td>
+        <td>Private Lesson</td>
+        <td>해민</td>
+      </tr>
+      <tr class='purple-row'>
+        <td rowspan='3'>2021-06-30</td>
+        <td rowspan='3'><a href='https://namu.wiki/w/JUSTB' target='_blank'>JUST B</a></td>
+        <td><a href='https://namu.wiki/w/%EC%8B%9C%EC%9A%B0(JUSTB)' target='_blank'>추시우</a></td>
+        <td>秋시우</td>
+        <td>2024-04-01</td>
+        <td>像貓一樣的你</td>
+        <td>이대별</td>
+      </tr>
+      <tr class='purple-row'>
+        <td rowspan='2'><a href='https://namu.wiki/w/%EC%9D%B4%EA%B1%B4%EC%9A%B0(JUSTB)' target='_blank'>이건우</a></td>
+        <td rowspan='2'>李建宇</td>
+        <td>2024-04-01</td>
+        <td>像貓一樣的你</td>
+        <td>오기민</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2024-10-10</td>
+        <td>奇異戀愛史</td>
+        <td>정성주</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2022-02-17</td>
+        <td><a href='https://namu.wiki/w/JWiiver' target='_blank'>JWiiver</a></td>
+        <td><a href='https://namu.wiki/w/%EB%B0%B0%EC%8B%9C%EC%A4%80' target='_blank'>배시준</a></td>
+        <td>裴時晙</td>
+        <td>2023-03-02</td>
+        <td>為你沉醉</td>
+        <td>완</td>
+      </tr>
+      <tr class='purple-row'>
+        <td>2022-05-24</td>
+        <td><a href='https://namu.wiki/w/BLANK2Y' target='_blank'>BLANK2Y</a></td>
+        <td><a href='https://namu.wiki/w/%EB%B0%95%EC%8B%9C%EC%9A%B0(2001)' target='_blank'>박시우</a></td>
+        <td>朴時宇</td>
+        <td>2026-06-26</td>
+        <td>檢察官的提案</td>
+        <td>이채하</td>
+      </tr>
+      <tr>
+        <td>2024-01-08</td>
+        <td><a href='https://namu.wiki/w/WAKER' target='_blank'>Waker</a></td>
+        <td><a href='https://namu.wiki/w/%EC%83%88%EB%B3%84(WAKER)' target='_blank'>윤민국</a></td>
+        <td>尹民國</td>
+        <td>2026-05-28</td>
+        <td>現正上課中 III</td>
+        <td>김현재</td>
+      </tr>
+      <tr>
+        <td>2024-02-28</td>
+        <td><a href='https://namu.wiki/w/%EB%85%B8%EB%A7%A4%EB%93%9C(%EC%95%84%EC%9D%B4%EB%8F%8C)' target='_blank'>NOMAD</a></td>
+        <td><a href='https://namu.wiki/w/%EB%B0%95%EC%83%81%ED%95%98(1999)' target='_blank'>박상하</a></td>
+        <td>朴相河</td>
+        <td>2026-12-30</td>
+        <td>朴韓厚的經紀人</td>
+        <td>백찬솔</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- 如果有新的公司，請往下貼 -->
+	  
+        </div>
+      </div>
+	  <button class="nav next" onclick="moveSlide(1)">❯</button>
+	  <div class="dots" id="dots"></div>
+	</div>
+
+  </div>
+
+  <!-- 右側欄 -->
+  <aside class="side right">
+	<h3>📂韓團下海求生記</h3>
+    <hr />
+    <a class="card-link" href="https://www.dcard.tw/f/entertainer/p/254830204" target="_blank"><span class="num">(上) </span>(05~14出道)</a>
+    <a class="card-link" href="https://www.dcard.tw/f/entertainer/p/255051301" target="_blank"><span class="num">(下) </span>(15~24出道)</a>
+	<br>
+	<br>
+	<br>
+	<hr class="divider"> 
+	<br>
+	<br>
+	<br>
+	<br>	
+  </aside>
+
+</div>
+
+<script>
+// [01] 畫面深淺模式切換
+const toggleDark = () => {
+  const isDark = document.body.classList.toggle("dark");
+  document.getElementById("darkBtn").textContent = isDark ? "☀️ 日間模式" : "🌙 夜間模式";
+};
+
+// [02] 輪播圖全域變數與初始化
+let currentIndex = 1;
+let isAnimating = false;
+
+window.addEventListener("DOMContentLoaded", () => {
+  // 透過網址 Hash 決定初始顯示的投影片
+  currentIndex = window.location.hash === "#table2" ? 2 : 1;
+
+  const track = document.getElementById("track");
+  const slides = document.querySelectorAll("#track .slide");
+  const dotsContainer = document.getElementById("dots");
+  const realCount = slides.length;
+
+  // 建立無縫循環節點
+  track.append(slides[0].cloneNode(true));
+  track.prepend(slides[realCount - 1].cloneNode(true));
+
+  // 設定初始位置
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+  // [03] 導覽點生成與事件綁定
+  for (let i = 0; i < realCount; i++) {
+    const dot = document.createElement("span");
+    dot.addEventListener("click", () => {
+      currentIndex = i + 1;
+      track.style.transition = "none";
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      updateDots();
+    });
+    dotsContainer.append(dot);
+  }
+
+  updateDots();
+});
+
+// [04] 輪播圖左右切換與無縫循環處理
+function moveSlide(direction) {
+  if (isAnimating) return;
+  isAnimating = true;
+  currentIndex += direction;
+
+  const track = document.getElementById("track");
+  const allSlides = document.querySelectorAll(".slide");
+
+  track.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+  // 監聽動畫結束以處理無縫切換
+  track.addEventListener("transitionend", function onTransitionEnd() {
+    track.removeEventListener("transitionend", onTransitionEnd);
+
+    if (currentIndex === allSlides.length - 1) {
+      currentIndex = 1;
+      track.style.transition = "none";
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    } else if (currentIndex === 0) {
+      currentIndex = allSlides.length - 2;
+      track.style.transition = "none";
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    updateDots();
+    isAnimating = false;
+  });
+}
+
+// [05] 導覽點狀態更新
+function updateDots() {
+  const dots = document.querySelectorAll(".dots span");
+  if (!dots.length) return;
+
+  dots.forEach(dot => dot.classList.remove("active"));
+  
+  // 運用餘數計算出正確的導覽點索引，取代繁瑣的 if 判斷
+  const realIndex = (currentIndex - 1 + dots.length) % dots.length;
+  dots[realIndex].classList.add("active");
+}
+</script>
+
+</body>
+</html>

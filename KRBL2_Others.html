@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>韓國BL劇2_其他分類</title>
+
+<style>
+/* ============================================================
+   1. 全域變數與基礎設定
+   ============================================================ */
+:root {
+  --main: #2563eb;
+  --main-dark: #1e40af;
+  --bg: linear-gradient(to right, #e6f2ff, #e6fce6);
+  --card: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --table-head: #f8fafc;
+  --row-blue: #eef6ff;
+  --row-purple: #f6f0ff;
+  --row-green: #f1fbf4;
+  --link-main-dark: #93c5fd;
+  --table-border: #000000;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+body.dark {
+  --bg: linear-gradient(to right, #0f172a, #111827);
+  --card: #1f2937;
+  --text: #e0e7ff;
+  --border: #374151;
+  --table-head: #334155;
+  --row-blue: #1e2c44;
+  --row-purple: #2a223b;
+  --row-green: #1e3a2f;
+  --link-main-dark: #80b3ff;
+  --table-border: #3a3f52;
+}
+
+/* ============================================================
+   2. 導覽列與按鈕
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a,
+.navbar .right-buttons button {
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--main);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a {
+  color: var(--main) !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--main) !important;
+  padding: 4px 8px;
+}
+
+.navbar .right-buttons a { padding: 4px 12px; }
+.navbar .right-buttons { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.navbar .right-buttons button { padding: 6px 12px; background: var(--card); color: var(--text); }
+
+.navbar .home-link:hover,
+.navbar .right-buttons a:hover,
+.navbar .right-buttons button:hover {
+  background-color: var(--main-dark) !important;
+  color: white !important;
+  border-color: var(--main-dark) !important;
+}
+
+/* ============================================================
+   3. 主要佈局與側邊欄
+   ============================================================ */
+.layout {
+  max-width: 1600px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  gap: 30px;
+  align-items: start;
+}
+
+.side {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  height: fit-content;
+  color: var(--text);
+}
+
+.side h3 { margin-top: 0; font-size: 16px; text-align: center; }
+.side a { display: block; text-decoration: none; color: var(--main); margin: 8px 0; font-size: 14px; }
+.side a:hover { text-decoration: underline; color: var(--main-dark); }
+
+body.dark .side { color: #cbd5e1; }
+body.dark .side a { color: var(--link-main-dark); }
+body.dark .side a:hover { color: #ffffff; }
+
+/* ============================================================
+   4. 內容區與文字樣式
+   ============================================================ */
+.content {
+  background: var(--card);
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  min-width: 0;
+}
+
+.content h1, .content h2, .content h3 {
+  text-align: center;
+  color: var(--text);
+  margin-top: 20px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.content h2 a { color: var(--main); text-decoration: underline; }
+body.dark .content h2 { color: #e0e7ff; }
+body.dark .content h2 a { color: var(--link-main-dark); }
+
+.card-link.bold-black {
+  font-family: '黑體', 'Microsoft JhengHei', 'SimHei', sans-serif;
+  font-weight: 700;
+  background: none !important;
+  text-decoration: none !important;
+  cursor: default;
+  color: black !important;
+}
+
+body.dark .card-link.bold-black { color: white !important; }
+.card-link .num { display: inline-block; text-align: right; margin-right: 6px; }
+
+.desc-list { list-style: none; padding: 0; margin: 0; }
+.desc-list li { margin: 3px 0; padding-left: 14px; position: relative; line-height: 1.4; }
+.desc-list li::before { content: "-"; position: absolute; left: 0; color: var(--text); }
+
+/* ============================================================
+   5. 資料表格樣式
+   ============================================================ */
+.table-wrapper { overflow: auto; margin-top: 20px; max-height: 600px; }
+table { width: 100%; border-collapse: collapse; min-width: 900px; table-layout: fixed; }
+th, td { padding: 8px; border-bottom: 1px solid var(--table-border); text-align: left; }
+
+table th:nth-child(1), table td:nth-child(1) { width: 15%; }
+table th:nth-child(2), table td:nth-child(2) { width: 25%; }
+table th:nth-child(3), table td:nth-child(3) { width: 60%; }
+
+table tbody td.center { border-right: 1px solid var(--table-border); text-align: center; }
+
+/* 用 box-shadow 畫底線，往下捲動時才不會消失 */
+thead tr th { background: var(--table-head); position: sticky; top: 0; z-index: 5; font-weight: 600; font-size: 0.9rem; border-bottom: none; padding-bottom: 10px; box-shadow: inset 0 -2px 0 var(--table-border); text-align: center; }
+body.dark thead tr th { background: #2c3340; box-shadow: inset 0 -2px 0 #475569; } /* 深色表頭與其他頁一致 */
+
+.row-blue { background-color: var(--row-blue); }
+.row-purple { background-color: var(--row-purple); }
+/* 透過 CSS 變數直接控制深淺色，刪除冗贅的 body.dark 宣告 */
+.row-green, .row-green td, .slide-1 .cell-green { background-color: var(--row-green); }
+
+table a { color: var(--main); text-decoration: underline; }
+body.dark table a { color: var(--link-main-dark); }
+.content table tbody tr:hover td { color: inherit !important; }
+
+/* ============================================================
+   6. 輪播組件與互動分頁
+   ============================================================ */
+.slider { position: relative; width: 100%; margin-top: 20px; }
+.slider-window { overflow: hidden; }
+.slider-track { display: flex; transition: transform 0.4s ease; }
+.slide { min-width: 100%; text-align: center; }
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 5;
+  transition: 0.25s;
+}
+.prev { left: -50px; }
+.next { right: -50px; }
+.nav:hover { background: var(--main); color: white; border-color: var(--main); }
+
+.dots { text-align: center; margin-top: 15px; }
+.dots span {
+  display: inline-block;
+  width: 10px; height: 10px; margin: 5px;
+  background: #cbd5e1; border-radius: 50%;
+  cursor: pointer; transition: 0.3s;
+}
+.dots span.active { background: var(--main); transform: scale(1.2); }
+
+body.dark .nav { background: #1f2937; border-color: #374151; }
+body.dark .nav:hover { background: #3b82f6; border-color: #3b82f6; }
+body.dark .dots span { background: #475569; }
+body.dark .dots span.active { background: var(--link-main-dark); }
+
+.tf-header { display: flex; justify-content: center; align-items: center; position: relative; }
+.tf-select { position: absolute; right: 0; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ============================================================
+   7. 響應式設計
+   ============================================================ */
+@media(max-width: 1200px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { order: 2; }
+  .content { order: 1; }
+  .navbar a:first-child { margin-bottom: 5px; }
+}
+
+/* ============================================================
+   8. 獨立簡報區塊樣式 (特殊表格覆寫)
+   ============================================================ */
+.slide-1 thead th { border: none; box-shadow: inset 0 -2px 0 #000000; }
+body.dark .slide-1 thead th { border-bottom: none; box-shadow: inset 0 -2px 0 #475569; }
+
+.slide-1 td:first-child { border-right: none !important; }
+.slide-1 td:nth-child(4) { border-left: 1px solid var(--table-border); }
+.slide-1 td.role-dash { border-right: 1px dashed var(--table-border); }
+
+.slide-1 td:nth-child(2),
+.slide-1 td.actor-cell,
+.slide-1 td.role-end {
+  border-right: 1px solid var(--table-border) !important;
+}
+
+.slide-1 td:last-child {
+  border-left: 1px solid var(--table-border);
+  border-right: none !important;
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <!-- 左側回目錄 -->
+  <a href="https://ba29bin06h.github.io/BL_Drama/Catalog.html" class="home-link">
+    🏠 回目錄 (Back To Catalog)
+  </a>
+  <a href="https://ba29bin06h.github.io/BL_Drama/KRBL.html" class="home-link">
+    📖 回韓國BL劇
+  </a>
+  
+  <!-- 右側按鈕群 -->
+  <div class="right-buttons">
+    <a href="https://www.dcard.tw/@ba06bin29h" target="_blank">
+      💬 Dcard 個人牆
+    </a>
+    <button id="darkBtn" onclick="toggleDark()">🌙 夜間模式</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- 左側欄 -->
+  <aside class="side left">
+    <h3>📂巴比恩整理區</h3>
+    <hr />
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/KRBL1_Company.html"><span class="num">1.</span>依工作室分類</a>
+    <a class="card-link bold-black"><span class="num">2.</span>其他分類</a>
+	<a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/International.html" target="_blank"><span class="num">3.</span>跨國整理(另開視窗)</a>
+	<hr class="divider"> 
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/KRBL4_Actors.html"><span class="num">4.</span>依演員分類</a>
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/KRBL5_Group.html"><span class="num">5.</span>依男團分類</a>
+	<hr class="divider"> 
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/KRBL6_Shortfilm.html"><span class="num">6.</span>韓腐小短片</a>	
+	<br>
+	<br>
+	<br>	
+  </aside>
+
+  <!-- 中間內容 ✅（重點） -->
+  <div class="content">
+	<div class="slider">
+	<h1>韓國BL劇2_其他分類</h1>
+	  <button class="nav prev" onclick="moveSlide(-1)">❮</button>
+		<div class="slider-window">
+        <div class="slider-track" id="track">
+		
+<!-- BL資訊 -->
+<!-- Slide 1 -->
+<div class="slide slide-1">
+  <h2>3攻1受BL劇</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <colgroup>
+        <col style="width:110px;">
+        <col style="width:130px;">
+        <col style="width:120px;">
+        <col style="width:110px;">
+        <col style="width:100px;">
+        <col style="width:100px;">
+        <col>
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th rowspan="3">BL上映日期</th>
+          <th rowspan="3">BL劇名</th>
+          <th rowspan="3">演員</th>
+          <th colspan="3">角色</th>
+          <th rowspan="3">說明</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- 第1部 -->
+        <tr>
+          <td rowspan="4" class="line-solid">2023-07-20</td>
+          <td rowspan="4" class="line-solid">戀愛準備中</td>
+          <td class="cell-green actor-cell">梁俊模 飾演</td>
+          <td class="cell-green role-dash">受</td>
+          <td class="cell-green role-dash">이준</td>
+          <td class="cell-green role-end">(菜鳥)️</td>
+          <td rowspan="4">
+            <ul class="desc-list">
+              <li>主CP竹馬相愛</li>
+              <li>第三者純粹相愛</li>
+              <li>攻受慣用手都是右手</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="actor-cell">奇炫佑 飾演</td>
+          <td class="role-dash">主攻</td>
+          <td class="role-dash">최준</td>
+          <td class="role-end">本部長️</td>
+        </tr>
+        <tr>
+          <td class="actor-cell">曺瓚鉉 飾演</td>
+          <td class="role-dash">副攻1</td>
+          <td class="role-dash">송현재</td>
+          <td class="role-end">經紀人</td>
+        </tr>
+        <tr>
+          <td class="actor-cell">朴亨燮 飾演</td>
+          <td class="role-dash">副攻2</td>
+          <td class="role-dash">심온</td>
+          <td class="role-end">模特兒</td>
+        </tr>
+
+        <!-- 第2部 -->
+        <tr>
+          <td rowspan="4" class="line-solid">2025-02-26</td>
+          <td rowspan="4" class="line-solid">秘密關係(韓版)</td>
+          <td class="cell-green actor-cell">金俊抒 飾演</td>
+          <td class="cell-green role-dash">受</td>
+          <td class="cell-green role-dash">정다온</td>
+          <td class="cell-green role-end">(代理)</td>
+          <td rowspan="4">
+            <ul class="desc-list">
+              <li>主CP歡喜冤家+雙向治癒</li>
+              <li>第三者PUA</li>
+              <li>攻受慣用手兩面開攻</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="actor-cell">車善亨 飾演</td>
+          <td class="role-dash">主攻</td>
+          <td class="role-dash">주성현</td>
+          <td class="role-end">代理</td>
+        </tr>
+        <tr>
+          <td class="actor-cell">車晸優 飾演</td>
+          <td class="role-dash">副攻1</td>
+          <td class="role-dash">김수현</td>
+          <td class="role-end">本部長</td>
+        </tr>
+        <tr>
+          <td class="actor-cell">金澔永 飾演</td>
+          <td class="role-dash">副攻2</td>
+          <td class="role-dash">신재민</td>
+          <td class="role-end">教授</td>
+        </tr>
+
+        <!-- 第3部 -->
+        <tr>
+          <td rowspan="4" class="line-solid">2025-11-06</td>
+          <td rowspan="4" class="line-solid">桃花盛開</td>
+          <td class="cell-green actor-cell">鄭秀彬 飾演</td>
+          <td class="cell-green role-dash">【兔】受</td>
+          <td class="cell-green role-dash">유도하</td>
+          <td class="cell-green role-end">(辭職社員)</td>
+          <td rowspan="4">
+            <ul class="desc-list">
+              <li>主CP竹馬相愛</li>
+              <li>第三者純粹相愛</li>
+              <li>攻慣用手為右手</li>
+              <li>受兩面開攻</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="actor-cell">車世晉 飾演</td>
+          <td class="role-dash">【狗】主攻</td>
+          <td class="role-dash">택견</td>
+          <td class="role-end">柔術館館長</td>
+        </tr>
+        <tr>
+          <td class="actor-cell">李禱瀚 飾演</td>
+          <td class="role-dash">【狼】副攻1</td>
+          <td class="role-dash">전연상</td>
+          <td class="role-end">組長</td>
+        </tr>
+        <tr>
+          <td class="actor-cell">車有炫 飾演</td>
+          <td class="role-dash">【狐】副攻2</td>
+          <td class="role-dash">연하람</td>
+          <td class="role-end">咖啡廳店長</td>
+        </tr>
+
+        <!-- 第4部 -->
+        <tr>
+          <td rowspan="4" class="line-solid">2026-01-20</td>
+          <td rowspan="4" class="line-solid">
+            <a href="https://www.youtube.com/watch?v=sq02m1y1p3Q" target="_blank">
+              Saint Laurence Academy
+            </a>
+          </td>
+          <td class="cell-green actor-cell">李相旻 飾演</td>
+          <td class="cell-green role-dash">受</td>
+          <td class="cell-green role-dash">도유민</td>
+          <td class="cell-green role-end">(高材生)</td>
+          <td rowspan="4">
+            <ul class="desc-list">
+              <li>主CP師生戀</li>
+              <li>副攻2有PUA之傾向</li>
+              <li>攻受慣用手都是右手</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="actor-cell">タイショ 飾演</td>
+          <td class="role-dash">主攻</td>
+          <td class="role-dash">黒澤蓮</td>
+          <td class="role-end">日文老師</td>
+        </tr>
+        <tr>
+          <td class="actor-cell">洪東健 飾演</td>
+          <td class="role-dash">副攻1</td>
+          <td class="role-dash">한우주</td>
+          <td class="role-end">排球隊隊長</td>
+        </tr>
+        <tr>
+          <td class="actor-cell">許太允 飾演</td>
+          <td class="role-dash">副攻2</td>
+          <td class="role-dash">한이현</td>
+          <td class="role-end">校醫</td>
+        </tr>
+		<!-- 貼到這裡 -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <h2>特殊字母BL劇</h2>
+  <div class="table-wrapper">
+  <table>
+  <thead>
+    <tr>
+      <th>BL上映日期</th>
+      <th>BL劇名</th>
+      <th>說明</th>
+	</tr>     
+  </thead>
+      <tbody>
+      <!-- 【特殊字母BL劇】的資料請放這裡 -->
+      <tr>
+        <td>2021-06-29</td>
+        <td>新光男高學生會</td>
+        <td>U型(迴轉)BL劇</td>
+      </tr>
+      <tr>
+        <td>2022-12-21</td>
+        <td>新進社員</td>
+        <td>閉環正三角形BL劇(EP5_0900有解釋)</td>
+      </tr>
+      <tr>
+        <td>2025-02-06</td>
+        <td>我心臟的染色劑</td>
+        <td>U型(迴轉)BL劇</td>
+      </tr>
+      <tr>
+        <td>2025-03-28</td>
+        <td>2班李喜舒</td>
+        <td>U型(迴轉)BL劇+Z型BL劇</td>
+      </tr>
+      <tr>
+        <td>2025-05-09</td>
+        <td>甜心服務</td>
+        <td>Z型BL劇</td>
+      </tr>
+      <tr>
+        <td>2025-08-28</td>
+        <td>我的偶像倒追我</td>
+        <td><ul class='desc-list'><li>閉環正方形BL劇</li><li>1A與2B談團體戀愛、1B與2A被誤會是戀人而展開的故事</li></ul></td>
+      </tr>
+      <tr>
+        <td>2025-10-03</td>
+        <td>鼻荊傳：妖怪的主人</td>
+        <td><ul class='desc-list'><li>外觀看似3攻1受，實則雙CP</li><li>副CP容易站錯位置</li></ul></td>
+      </tr>
+      <tr>
+        <td>2025-10-23</td>
+        <td>請說是</td>
+        <td><ul class='desc-list'><li>正方形BL劇(兄)+GL劇(妹)，沒有骨科</li><li>媽媽的角度(EP8最後) v.s. 觀眾的角度</li></ul></td>
+      </tr>
+      <tr>
+        <td>2026-07-08</td>
+        <td>罪與愛</td>
+        <td><ul class='desc-list'><li>雙CP設置(主CP from 甜心服務)</li><li>但是小貓EP8鋪的閉環正方形我好愛</li></ul></td>
+      </tr>
+	  <!--貼到這裡 -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <h2>輪迴型BL劇</h2>
+  <div class="table-wrapper">
+  <table>
+  <thead>
+    <tr>
+      <th>BL上映日期</th>
+      <th>BL劇名</th>
+      <th>說明</th>
+	</tr>   
+  </thead>
+      <tbody>
+      <!-- 【輪迴型BL劇】的資料請放這裡 -->
+      <tr>
+        <td>2021-12-23</td>
+        <td>染色 </td>
+        <td><ul class='desc-list'><li>美術館的畫，穿越時空到朝鮮時代</li></ul></td>
+      </tr>
+      <tr>
+        <td>2022-02-11</td>
+        <td>再一次初戀</td>
+        <td><ul class='desc-list'><li>三生三世的하연、花(EP1)</li><li>僕人與主人</li></ul></td>
+      </tr>
+      <tr>
+        <td>2022-12-15</td>
+        <td>經常請吃飯的理事大人</td>
+        <td><ul class='desc-list'><li>兩班貴族與神之子的戀愛故事(EP7)</li><li>受傷的位置與兇手</li></ul></td>
+      </tr>
+      <tr>
+        <td>2025-10-03</td>
+        <td>鼻荊傳：妖怪的主人</td>
+        <td><ul class='desc-list'><li>新羅時代的鬼神雙向戀愛(EP4_0800)</li><li>農曆16滿月時，大難臨頭</li></ul></td>
+      </tr>
+      <tr>
+        <td>2022-02-03</td>
+        <td>想咬一口的嘴唇</td>
+        <td><ul class='desc-list'><li>500年遇到純正人類</li></ul></td>
+      </tr>
+      <tr>
+        <td>2022-10-13</td>
+        <td>豐德別墅304號隱情</td>
+        <td><ul class='desc-list'><li>房東與下屬、房客與上司的太極式戀愛</li></ul></td>
+      </tr>
+      <tr>
+        <td>2022-09-15</td>
+        <td>再一次來找我</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2022-12-21</td>
+        <td>新進社員</td>
+        <td>&nbsp;</td>
+      </tr>
+	  <!--貼到這裡 -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+
+  <div class="tf-header">
+    <h2>其他分類方式</h2>
+
+    <!-- 🔘 子分類按鈕 -->
+    <select class="tf-select" onchange="switchTab(this)">
+      <option value="music">音樂型BL劇</option>
+      <option value="author">作家型BL劇</option>
+	  <option value="actor">演藝型BL劇</option>
+	  <option value="sports">運動型BL劇</option>
+	  <option value="chef">廚師型BL劇</option>
+	  <option value="ancient">古裝型BL劇</option>
+    </select>
+  </div>
+
+  <!-- ===== 音樂 ===== -->
+  <div class="tab-content active" id="music">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th>BL上映日期</th>
+      <th>BL劇名</th>
+      <th>說明</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【音樂BL】的資料請放這裡 -->
+      <tr>
+        <td>2020-12-04</td>
+        <td>Wish You：你在我心中的旋律</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2023-04-27</td>
+        <td>婚禮心旋律</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2023-08-02</td>
+        <td>隨風</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2024-03-27</td>
+        <td>像爵士樂一樣</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2024-05-16</td>
+        <td>花開校園</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2025-03-28</td>
+        <td>2班李喜舒</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2025-04-16</td>
+        <td>有點不對勁</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2025-09-06</td>
+        <td>鄰家男人</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2026-05-28</td>
+        <td>現正上課中 III</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2026-10-23</td>
+        <td>方糖之聲</td>
+        <td>&nbsp;</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ===== 作家 ===== -->
+  <div class="tab-content" id="author">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th>BL上映日期</th>
+      <th>BL劇名</th>
+      <th>說明</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【作家BL】的資料請放這裡 -->
+      <tr>
+        <td>2022-02-11</td>
+        <td>再一次初戀</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2022-11-24</td>
+        <td>圍籬外的Happy Ending</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2022-12-01</td>
+        <td>哦！我的助手大人</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2023-01-19</td>
+        <td>各自的理由</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2024-08-17</td>
+        <td>首爾藍調</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2025-04-30</td>
+        <td>不公平的戀愛</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2025-09-06</td>
+        <td>鄰家男人</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2026-03-05</td>
+        <td>總會再次相遇</td>
+        <td>&nbsp;</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ===== 演員 ===== -->
+  <div class="tab-content" id="actor">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th>BL上映日期</th>
+      <th>BL劇名</th>
+      <th>說明</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【演員BL】的資料請放這裡 -->
+      <tr>
+        <td>2023-08-24</td>
+        <td>偏偏是你</td>
+        <td>演藝科系相關</td>
+      </tr>
+      <tr>
+        <td>2023-10-25</td>
+        <td>偶像升級計劃</td>
+        <td>OnlyOneOf全員下海</td>
+      </tr>
+      <tr>
+        <td>2024-04-01</td>
+        <td>像貓一樣的你</td>
+        <td>JUST B小試身手</td>
+      </tr>
+      <tr>
+        <td>2025-08-28</td>
+        <td>我的偶像倒追我</td>
+        <td>L.Joe自傳</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ===== 運動 ===== -->
+  <div class="tab-content" id="sports">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th>BL上映日期</th>
+      <th>BL劇名</th>
+      <th>說明</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【運動BL】的資料請放這裡 -->
+      <tr>
+        <td>2020-09-18</td>
+        <td>匆匆心動</td>
+        <td>跑步</td>
+      </tr>
+      <tr>
+        <td>2021-02-26</td>
+        <td>時光可期</td>
+        <td>跳舞</td>
+      </tr>
+      <tr>
+        <td>2022-03-15</td>
+        <td>柔道少年</td>
+        <td>柔道</td>
+      </tr>
+      <tr>
+        <td>2023-03-14</td>
+        <td>愛箭穿心</td>
+        <td>射箭</td>
+      </tr>
+      <tr>
+        <td>2023-03-29</td>
+        <td>第八感</td>
+        <td>潛水</td>
+      </tr>
+      <tr>
+        <td>2023-11-10</td>
+        <td>氣象預報式戀愛</td>
+        <td>籃球</td>
+      </tr>
+      <tr>
+        <td>2024-05-16</td>
+        <td>花開校園</td>
+        <td>跆拳道</td>
+      </tr>
+      <tr>
+        <td>2024-10-10</td>
+        <td>奇異羅曼史</td>
+        <td>健身</td>
+      </tr>
+      <tr>
+        <td>2024-10-17</td>
+        <td>解開跆拳道的詛咒</td>
+        <td>跆拳道</td>
+      </tr>
+      <tr>
+        <td>2025-01-17</td>
+        <td>全偶像足球隊</td>
+        <td>足球</td>
+      </tr>
+      <tr>
+        <td>2025-06-05</td>
+        <td>球童戰術</td>
+        <td>籃球+體操</td>
+      </tr>
+      <tr>
+        <td>2025-11-06</td>
+        <td>桃花盛開</td>
+        <td>柔術</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ===== 廚師 ===== -->
+  <div class="tab-content" id="chef">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th>BL上映日期</th>
+      <th>BL劇名</th>
+      <th>說明</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【廚師BL】的資料請放這裡 -->
+      <tr>
+        <td>2021-01-22</td>
+        <td>致我的星星</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2022-06-05</td>
+        <td>致我的星星 II</td>
+        <td>&nbsp;</td>
+      </tr>	  
+      <tr>
+        <td>2021-09-24</td>
+        <td>佛羅里達飯店</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2021-10-21</td>
+        <td>美味羅曼史</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2022-04-26</td>
+        <td>喜歡我的海</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2023-03-02</td>
+        <td>為你沉醉</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2023-09-27</td>
+        <td>食慾良好</td>
+        <td>&nbsp;</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+    <!-- ===== 古裝 ===== -->
+  <div class="tab-content" id="ancient">
+    <div class="table-wrapper">
+      <table>	
+  <thead>
+    <tr>
+      <th>BL上映日期</th>
+      <th>BL劇名</th>
+      <th>說明</th>
+	</tr>   
+  </thead>
+      <tbody>
+	  <!-- 【古裝BL】的資料請放這裡 -->
+      <tr>
+        <td>2021-04-15</td>
+        <td>柳書生的婚禮</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2021-12-23</td>
+        <td>染色 </td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2022-05-18</td>
+        <td>春情之亂</td>
+        <td>&nbsp;</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  
+  
+<!-- 如果有新的公司，請往下貼 -->
+	  </div>
+      </div>
+      </div>
+	  <button class="nav next" onclick="moveSlide(1)">❯</button>
+	  <div class="dots" id="dots"></div>
+	</div>
+
+  </div>
+
+  <!-- 右側欄 -->
+  <aside class="side right">
+	<h3>📂韓團下海求生記</h3>
+    <hr />
+    <a class="card-link" href="https://www.dcard.tw/f/entertainer/p/254830204" target="_blank"><span class="num">(上) </span>(05~14出道)</a>
+    <a class="card-link" href="https://www.dcard.tw/f/entertainer/p/255051301" target="_blank"><span class="num">(下) </span>(15~24出道)</a>
+	<br>
+	<br>
+	<br>
+	<hr class="divider"> 
+	<br>
+	<br>
+	<br>
+	<br>	
+  </aside>
+
+</div>
+
+<script>
+// [01] 全域變數與深色模式切換
+let currentIndex = 1;
+let isAnimating = false;
+
+function toggleDark() {
+  const isDark = document.body.classList.toggle("dark");
+  document.getElementById("darkBtn").textContent = isDark ? "☀️ 日間模式" : "🌙 夜間模式";
+}
+
+// [02] 畫面載入初始化 (包含表格資料統計、特定樣式套用與輪播圖建置)
+window.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("track");
+  const slides = document.querySelectorAll("#track .slide");
+  const dotsContainer = document.getElementById("dots");
+  const realCount = slides.length;
+
+  let currentIndex = 1; 
+  let isAnimating = false;
+
+  if (track && realCount > 0) {
+    track.append(slides[0].cloneNode(true));
+    track.prepend(slides[realCount - 1].cloneNode(true));
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    
+    dotsContainer.innerHTML = "";
+    for (let i = 0; i < realCount; i++) {
+      const dot = document.createElement("span");
+      dot.addEventListener("click", () => {
+        if (isAnimating) return;
+        currentIndex = i + 1;
+        track.style.transition = "transform 0.5s ease-in-out";
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateDots();
+      });
+      dotsContainer.append(dot);
+    }
+    
+    if (typeof updateDots === 'function') {
+        updateDots();
+    }
+  }
+});
+
+// [03] 輪播圖控制邏輯與無縫循環邊界處理
+function moveSlide(direction) {
+  if (isAnimating) return;
+  isAnimating = true;
+  currentIndex += direction;
+
+  const track = document.getElementById("track");
+  const len = document.querySelectorAll(".slide").length;
+
+  track.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+  track.addEventListener("transitionend", function onEnd() {
+    track.removeEventListener("transitionend", onEnd);
+    
+    if (currentIndex === len - 1 || currentIndex === 0) {
+      currentIndex = currentIndex === 0 ? len - 2 : 1;
+      track.style.transition = "none";
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+    
+    updateDots();
+    isAnimating = false;
+  });
+}
+
+// [04] 介面狀態更新 (包含導覽點對應與頁籤切換)
+function updateDots() {
+  const dots = document.querySelectorAll(".dots span");
+  if (!dots.length) return;
+  
+  dots.forEach(dot => dot.classList.remove("active"));
+  dots[(currentIndex - 1 + dots.length) % dots.length].classList.add("active");
+}
+
+function switchTab(selectEl) {
+  const slide = selectEl.closest(".slide");
+  slide.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+  slide.querySelector("#" + selectEl.value).classList.add("active");
+}
+</script>
+
+</body>
+</html>

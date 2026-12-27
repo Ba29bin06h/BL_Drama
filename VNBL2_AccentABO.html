@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>越南BL劇2_口音ABO</title>
+
+<style>
+/* ============================================================
+   1. 全域變數與基礎設定
+   ============================================================ */
+:root {
+  --main: #2563eb;
+  --main-dark: #1e40af;
+  --bg: linear-gradient(to right, #e6f2ff, #e6fce6);
+  --card: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --table-head: #f8fafc;
+  --link-main-dark: #93c5fd;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+body.dark {
+  --bg: linear-gradient(to right, #0f172a, #111827);
+  --card: #1f2937;
+  --text: #e0e7ff;
+  --border: #374151;
+  --table-head: #334155;
+  --link-main-dark: #80b3ff;
+}
+
+/* ============================================================
+   2. 導覽列與按鈕
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a,
+.navbar .right-buttons button {
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--main);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a {
+  color: var(--main) !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--main) !important;
+  padding: 4px 8px;
+}
+
+.navbar .right-buttons a { padding: 4px 12px; }
+.navbar .right-buttons { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.navbar .right-buttons button { padding: 6px 12px; background: var(--card); color: var(--text); }
+
+.navbar .home-link:hover,
+.navbar .right-buttons a:hover,
+.navbar .right-buttons button:hover {
+  background-color: var(--main-dark) !important;
+  color: white !important;
+  border-color: var(--main-dark) !important;
+}
+
+/* ============================================================
+   3. 主要佈局與側邊欄
+   ============================================================ */
+.layout {
+  max-width: 1600px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  gap: 30px;
+  align-items: start;
+}
+
+.side {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  height: fit-content;
+  color: var(--text);
+}
+
+.side h3 { margin-top: 0; font-size: 16px; text-align: center; }
+.side a { display: block; text-decoration: none; color: var(--main); margin: 8px 0; font-size: 14px; }
+.side a:hover { text-decoration: underline; color: var(--main-dark); }
+
+body.dark .side { color: #cbd5e1; }
+body.dark .side a { color: var(--link-main-dark); }
+body.dark .side a:hover { color: #ffffff; }
+
+/* ============================================================
+   4. 內容區與文字樣式
+   ============================================================ */
+.content {
+  background: var(--card);
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  min-width: 0;
+}
+
+.content h1, .content h2, .content h3 {
+  text-align: center;
+  color: var(--text);
+  margin-top: 20px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.content h2 a { color: var(--main); text-decoration: underline; }
+body.dark .content h2 { color: #e0e7ff; }
+body.dark .content h2 a { color: var(--link-main-dark); }
+
+.card-link.bold-black {
+  font-family: '黑體', 'Microsoft JhengHei', 'SimHei', sans-serif;
+  font-weight: 700;
+  background: none !important;
+  text-decoration: none !important;
+  cursor: default;
+  color: black !important;
+}
+
+body.dark .card-link.bold-black { color: white !important; }
+.card-link .num { display: inline-block; text-align: right; margin-right: 6px; }
+.desc-list { list-style: none; padding-left: 0; margin: 0; }
+.desc-list li { margin: 3px 0; padding-left: 14px; position: relative; line-height: 1.4; text-align: left;}
+.desc-list li::before { content: "-"; position: absolute; left: 0; color: var(--text); }
+
+/* ============================================================
+   5. 資料表格樣式
+   ============================================================ */
+.table-wrapper { overflow: auto; margin-top: 20px; max-height: 600px; }
+table { width: 100%; border-collapse: collapse; min-width: 900px; }
+th, td { padding: 8px; border-bottom: 1px solid #000; text-align: left; }
+
+thead tr th {
+  background: var(--table-head);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: none;
+  padding-bottom: 10px;
+  box-shadow: inset 0 -2px 0 #000; /* 用 box-shadow 畫底線，往下捲動時才不會消失 */
+  text-align: center;
+}
+
+table th:nth-child(1), table td:nth-child(1) { width: 100px; }
+table th:nth-child(n+2):nth-child(-n+4), 
+table td:nth-child(n+2):nth-child(-n+4) { width: 200px; }
+
+td.center { text-align: center; }
+
+table a { color: var(--main); text-decoration: underline; transition: 0.2s; }
+.content table tbody tr:hover td { color: inherit !important; }
+
+body.dark table, body.dark th, body.dark td { color: #dfe2f0; border-bottom: 1px solid #3a3f52; }
+body.dark thead tr th { background-color: #2c3340; border-bottom: none; box-shadow: inset 0 -2px 0 #475569; }
+body.dark table a { color: var(--link-main-dark); }
+
+/* ============================================================
+   6. 輪播組件與互動分頁
+   ============================================================ */
+.slider { position: relative; width: 100%; margin-top: 20px; }
+.slider-window { overflow: hidden; }
+.slider-track { display: flex; transition: transform 0.4s ease; }
+.slide { min-width: 100%; text-align: center; }
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 5;
+  transition: 0.25s;
+}
+.prev { left: -50px; }
+.next { right: -50px; }
+.nav:hover { background: var(--main); color: white; border-color: var(--main); }
+
+.dots { text-align: center; margin-top: 15px; }
+.dots span {
+  display: inline-block;
+  width: 10px; height: 10px; margin: 5px;
+  background: #cbd5e1; border-radius: 50%;
+  cursor: pointer; transition: 0.3s;
+}
+.dots span.active { background: var(--main); transform: scale(1.2); }
+
+body.dark .nav { background: #1f2937; border-color: #374151; }
+body.dark .nav:hover { background: #3b82f6; border-color: #3b82f6; }
+body.dark .dots span { background: #475569; }
+body.dark .dots span.active { background: var(--link-main-dark); }
+
+/* ============================================================
+   7. 響應式設計
+   ============================================================ */
+@media(max-width: 1200px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { order: 2; }
+  .content { order: 1; }
+  .navbar a:first-child { margin-bottom: 5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <!-- 左側回目錄 -->
+  <a href="https://ba29bin06h.github.io/BL_Drama/Catalog.html" class="home-link">
+    🏠 回目錄 (Back To Catalog)
+  </a>
+  <a href="https://ba29bin06h.github.io/BL_Drama/VNBL.html" class="home-link">
+    📖 回越南BL劇
+  </a>
+  
+  <!-- 右側按鈕群 -->
+  <div class="right-buttons">
+    <a href="https://www.dcard.tw/@ba06bin29h" target="_blank">
+      💬 Dcard 個人牆
+    </a>
+    <button id="darkBtn" onclick="toggleDark()">🌙 夜間模式</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- 左側欄 -->
+  <aside class="side left">
+    <h3>📂巴比恩整理區</h3>
+    <hr />
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/VNBL1_Company.html"><span class="num">1.</span>依工作室分類</a>
+    <a class="card-link bold-black"><span class="num">2.</span>口音ABO</a>
+	<a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/International.html" target="_blank"><span class="num">3.</span>跨國整理(另開視窗)</a>
+	<hr class="divider"> 
+    <a class="card-link" href="https://ba29bin06h.github.io/BL_Drama/VNBL4_Actors.html"><span class="num">4.</span>北部演員SNS</a>
+	<br>
+	<hr class="divider"> 
+    <a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/260003653/b/2" target="_blank"><span class="num">5_1.</span>聯邦東洋腐之美(越)</a>
+    <a class="card-link" href="https://www.dcard.tw/f/tvepisode/p/257989661" target="_blank"><span class="num">5_2.</span>聯邦東洋腐之美(柬)</a>
+	<a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/257894089/b/2" target="_blank"><span class="num">5_3.</span>聯邦東洋腐之美(寮)</a>
+	<br> 
+  </aside>
+
+  <!-- 中間內容 ✅（重點） -->
+  <div class="content">
+	<div class="slider">
+	<h1>越南BL劇2_口音ABO</h1>
+	  <button class="nav prev" onclick="moveSlide(-1)">❮</button>
+		<div class="slider-window">
+        <div class="slider-track" id="track">
+		
+<!-- BL資訊 -->		
+<!-- Slide 1 -->
+<div class="slide">
+  <h2>北攻北受(Công Bắc Thụ Bắc)</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>BL上映日期</th>
+          <th>中文劇名</th>
+          <th>英文劇名</th>
+          <th>越文劇名</th>
+		  <th>設定說明</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- 野狼與狐狸的戀愛Bac-Bac -->
+      <tr>
+        <td>17-11-2017</td>
+        <td>亞當的秘密-兄弟</td>
+        <td>My Brother</td>
+        <td>Bí Mật Của Adam 2</td>
+        <td>CiF TV</td>
+      </tr>
+      <tr>
+        <td>02-05-2021</td>
+        <td>老闆別過來</td>
+        <td>My Lascivious Boss</td>
+        <td>Ông Chủ, Đừng Đến Đây</td>
+        <td>CiF TV</td>
+      </tr>
+      <tr>
+        <td>29-10-2022</td>
+        <td>愛情帳單</td>
+        <td>Love Bill</td>
+        <td>Lời Hứa Mùa Hạ </td>
+        <td>伯榮受</td>
+      </tr>
+      <tr>
+        <td>27-05-2025</td>
+        <td>跟姊夫偷情</td>
+        <td>My Sweet Brother in Law</td>
+        <td>Vụng Trộm Với Anh Rể</td>
+        <td>MOI Studio</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <h2>北攻南受(Công Bắc Thụ Nam)</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>BL上映日期</th>
+          <th>中文劇名</th>
+          <th>英文劇名</th>
+          <th>越文劇名</th>
+		  <th>設定說明</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- 野狼與綿羊的戀愛Bac-Nam -->
+      <tr>
+        <td>30-12-2020</td>
+        <td>國民歐巴</td>
+        <td>Nation Brother</td>
+        <td>Anh Trai Quốc Dân</td>
+        <td>伯榮攻</td>
+      </tr>
+      <tr>
+        <td>16-01-2021</td>
+        <td>傻瓜-我和我們</td>
+        <td>FOOLs</td>
+        <td>Những Kẻ Khờ</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>23-03-2021</td>
+        <td>我心安在</td>
+        <td>The Most Peaceful Place Is My Place</td>
+        <td>Nơi Bình Yên Nhất Là Về Bên Em</td>
+        <td>伯榮攻</td>
+      </tr>
+      <tr>
+        <td>05-06-2022</td>
+        <td>我想見到你</td>
+        <td>Want to See You</td>
+        <td>Muốn Nhìn Thấy Em</td>
+        <td>伯榮攻</td>
+      </tr>
+      <tr>
+        <td>06-05-2023</td>
+        <td>喵不可言</td>
+        <td>ViAn the Series</td>
+        <td>ViAn the Series</td>
+        <td>伯榮攻</td>
+      </tr>
+      <tr>
+        <td>23-03-2024</td>
+        <td>灑滿星光的季節</td>
+        <td>Be Your Star</td>
+        <td>Mùa Sao Đầu Tiên</td>
+        <td>伯榮攻</td>
+      </tr>
+      <tr>
+        <td>12-11-2024</td>
+        <td>依偎著你</td>
+        <td>Stand by Me</td>
+        <td>Đảo Nhỏ Nuôi Mèo</td>
+        <td>Qplus TV + Huy Cao攻</td>
+      </tr>
+      <tr>
+        <td>06-09-2025</td>
+        <td>等待陽光升起</td>
+        <td>Awaiting Dawn</td>
+        <td>Chờ Ngày Nắng Lên</td>
+        <td><ul class='desc-list'><li>O2 production
+</li><li>Bùi Trung Thái攻
+</li><li>大叻人口音怎麼怪怪的</li></ul></td>
+      </tr>
+      <tr>
+        <td>16-09-2025</td>
+        <td>回到河內愛上你</td>
+        <td>Hot Brother Next Door</td>
+        <td>Hà Nội, Anh yêu &quot;Anh&quot;</td>
+        <td><ul class='desc-list'><li>MOI Studio
+</li><li>順化人裝西貢</li></ul></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <h2>南攻北受(Công Nam Thụ Bắc)</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>BL上映日期</th>
+          <th>中文劇名</th>
+          <th>英文劇名</th>
+          <th>越文劇名</th>
+		  <th>設定說明</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- 柴犬與女王的故事Nam-Bac -->
+      <tr>
+        <td>05-01-2021</td>
+        <td>你是我的男孩</td>
+        <td>You Are ma Boy</td>
+        <td>Em Là Chàng Trai Của Anh</td>
+        <td>伯榮副攻(BG線)</td>
+      </tr>
+      <tr>
+        <td>28-11-2021</td>
+        <td>愛上灰姑男</td>
+        <td>Mr.Cinderella</td>
+        <td>Chàng Lọ Lem </td>
+        <td>伯榮受</td>
+      </tr>
+      <tr>
+        <td>23-09-2023</td>
+        <td>愛上灰姑男 II</td>
+        <td>Mr.Cinderella II</td>
+        <td>Chàng Lọ Lem II</td>
+        <td>伯榮受</td>
+      </tr>
+      <tr>
+        <td>28-09-2024</td>
+        <td>少年法官</td>
+        <td>Teenager Judge</td>
+        <td>Thẩm Phán Học Đường</td>
+        <td>伯榮受</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <h2>南攻南受(Công Nam Thụ Nam)</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>BL上映日期</th>
+          <th>中文劇名</th>
+          <th>英文劇名</th>
+          <th>越文劇名</th>
+		  <th>設定說明</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- 南攻南受的資料請放這裡 -->
+      <tr>
+        <td>31-08-2017</td>
+        <td>我的天空</td>
+        <td>My Sky</td>
+        <td>Bầu Trời Của Khánh</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>04-12-2017</td>
+        <td>情牽一生</td>
+        <td>Forever Love</td>
+        <td>Tình Khiên Nhất Sinh</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>05-05-2018</td>
+        <td>只為遇見所以相逢</td>
+        <td>Because of Meeting, We Meet Each Other</td>
+        <td>Vì Gặp Nên Mới Tương Phùng</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>20-07-2018</td>
+        <td>熱血少年團</td>
+        <td>Active Boys</td>
+        <td>Những Chàng Trai Năng Động</td>
+        <td>O2 production</td>
+      </tr>
+      <tr>
+        <td>09-01-2020</td>
+        <td>蘇安記</td>
+        <td>The Time Adventure of To An</td>
+        <td>Tô An Ký</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>12-06-2020</td>
+        <td>戀愛舞曲</td>
+        <td>Stage of Love</td>
+        <td>Stage of Love</td>
+        <td>Gia Huy v.s. Duy Harry</td>
+      </tr>
+      <tr>
+        <td>29-10-2020</td>
+        <td>飛行的快樂</td>
+        <td>Happiness Flies Far Away</td>
+        <td>Hạnh Phúc Xa Bay</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>23-12-2020</td>
+        <td>做我的陽光寶貝</td>
+        <td>Follow my Sunshine</td>
+        <td>Sau Vạt Nắng </td>
+        <td>2B entertainment</td>
+      </tr>
+      <tr>
+        <td>20-05-2021</td>
+        <td>傻男有傻愛</td>
+        <td>Stupid Boys Stupid Love</td>
+        <td>Yêu Đi Sợ Gì</td>
+        <td>RLStudio</td>
+      </tr>
+      <tr>
+        <td>15-01-2022</td>
+        <td>假裝相愛</td>
+        <td>You Are My Stupid Boy</td>
+        <td>Tựa Ánh Dương Ngời</td>
+        <td>RLStudio</td>
+      </tr>
+      <tr>
+        <td>22-04-2022</td>
+        <td>風平浪靜</td>
+        <td>The Promise</td>
+        <td>Biển Lặng</td>
+        <td><span style='color:red;'><ul class='desc-list'><li>2B entertainment
+</li><li>受的北部好朋友</li></ul></span></td>
+      </tr>
+      <tr>
+        <td>26-11-2022</td>
+        <td>閃閃發光的星星</td>
+        <td>The Star Always Follow You</td>
+        <td>Lấp Lánh Tựa Ánh Sao Trời</td>
+        <td>RLStudio</td>
+      </tr>
+      <tr>
+        <td>10-02-2023</td>
+        <td>祈願</td>
+        <td>Oh My God</td>
+        <td>Tổ Độ</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>09-06-2023</td>
+        <td>墊底天才</td>
+        <td>Stupid Genius</td>
+        <td>Thiên Tài Hạng Bét</td>
+        <td>RLStudio</td>
+      </tr>
+      <tr>
+        <td>17-05-2024</td>
+        <td>夏日樹下</td>
+        <td>Under the Oak Tree</td>
+        <td>Dưới Tán Cây Mùa Hè</td>
+        <td><span style='color:red;'><ul class='desc-list'><li>2B entertainment
+</li><li>Cô(X)、Thầy(O)的口音有點…特別</li></ul></span></td>
+      </tr>
+      <tr>
+        <td>09-01-2025</td>
+        <td>渴望</td>
+        <td>The Lust</td>
+        <td>Khát</td>
+        <td>2B娛樂</td>
+      </tr>
+      <tr>
+        <td>07-02-2025</td>
+        <td>為愛而戰</td>
+        <td>Fight for Love</td>
+        <td>Vì Yêu Mà Chiến</td>
+        <td><span style='color:red;'><ul class='desc-list'><li>RLStudio
+</li><li>Pham Anh Tuấn北部人</li></ul></span></td>
+      </tr>
+      <tr>
+        <td>03-10-2025</td>
+        <td>我的小鬼男友</td>
+        <td>My Little Ghost</td>
+        <td>Chàng Kẹ</td>
+        <td><span style='color:red;'><ul class='desc-list'><li>Qplus TV
+</li><li>Huy Cao當白無常
+</li><li>Bùi Trung Thái當小三(被導演抓包)</li></ul></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 如果有新的投影片，請往下貼 -->
+	  
+        </div>
+      </div>
+	  <button class="nav next" onclick="moveSlide(1)">❯</button>
+	  <div class="dots" id="dots"></div>
+	</div>
+
+  </div>
+
+  <!-- 右側欄 -->
+  <aside class="side right">
+	<h3>📂越腐協奏曲</h3>
+    <hr />
+    <a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/255315146" target="_blank"><span class="num">(1) </span>伯榮</a>
+    <a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/255785719" target="_blank"><span class="num">(2) </span>BACA cp	</a>
+    <a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/256663429" target="_blank"><span class="num">(3) </span>Gia Huy</a>
+    <a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/256914289" target="_blank"><span class="num">(4) </span>張明草</a>
+	<a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/257583880" target="_blank"><span class="num">(5) </span>Nam Mario</a>
+	<hr class="divider"> 
+	<a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/257643634" target="_blank"><span class="num">(6) </span>偽骨科</a>
+	<a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/257834930" target="_blank"><span class="num">(7) </span>BE</a>
+	<a class="card-link" href="https://www.dcard.tw/f/boyslovedrama/p/257894089" target="_blank"><span class="num">(完) </span>直拍</a>
+	<a class="card-link" href="#" target="_blank"><span class="num">(北) </span>河內BL聖地巡禮</a>
+  </aside>
+
+</div>
+
+<script>
+// [01] UI 模式切換邏輯
+const toggleDark = () => {
+  const isDark = document.body.classList.toggle("dark");
+  document.getElementById("darkBtn").textContent = isDark ? "☀️ 日間模式" : "🌙 夜間模式";
+};
+
+// ===== Slider（循環版 + 點點同步 + 點點瞬移） =====
+let currentIndex = 1; // ⭐ 從第 1 張開始（因為有 clone）
+let isAnimating = false;
+
+window.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("track");
+  const slides = document.querySelectorAll("#track .slide");
+  const dotsContainer = document.getElementById("dots");
+
+  // [02] 建立無縫循環節點（改用 append 與 prepend）
+  track.append(slides[0].cloneNode(true));
+  track.prepend(slides[slides.length - 1].cloneNode(true));
+
+  // 初始化位置
+  updatePosition();
+
+  // [03] 標題更新與導覽點生成（整併為單一迴圈）
+  slides.forEach((slide, i) => {
+    // 1. 自動統計每個工作室作品數，直接輸出文字
+    const title = slide.querySelector("h2");
+    const rows = slide.querySelectorAll("tbody tr");
+    
+    if (title && rows.length > 0) {
+      const baseText = title.textContent.replace(/，共\d+部$/, "").trim();
+      title.textContent = `${baseText}，共 ${rows.length} 部`;
+    }
+
+    // 2. 生成點點
+    const dot = document.createElement("span");
+    dot.addEventListener("click", () => {
+      currentIndex = i + 1; // +1 因為有 clone
+      track.style.transition = "none"; // 瞬移
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      updateDots(); // 點點立刻亮
+    });
+    dotsContainer.append(dot);
+  });
+
+  updateDots();
+});
+
+// [04] 左右按鈕滑動
+function moveSlide(direction) {
+  if (isAnimating) return;
+
+  const track = document.getElementById("track");
+  const allSlides = document.querySelectorAll(".slide");
+
+  isAnimating = true;
+  currentIndex += direction;
+
+  track.style.transition = "transform 0.45s cubic-bezier(0.22,1,0.36,1)";
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+  // 動畫結束後處理無縫循環
+  track.addEventListener("transitionend", function onTransitionEnd() {
+    track.removeEventListener("transitionend", onTransitionEnd);
+
+    // 處理 clone 無縫循環邊界
+    if (currentIndex === allSlides.length - 1) {
+      track.style.transition = "none";
+      currentIndex = 1;
+      track.style.transform = `translateX(-100%)`;
+    } else if (currentIndex === 0) {
+      track.style.transition = "none";
+      currentIndex = allSlides.length - 2;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    updateDots(); // 動畫結束後才更新點點
+    isAnimating = false;
+  });
+}
+
+// [05] 更新 slide 位置（初始化用）
+function updatePosition() {
+  const track = document.getElementById("track");
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+}
+
+// [06] 更新點點亮起
+function updateDots() {
+  const dots = document.querySelectorAll(".dots span");
+  const total = dots.length;
+
+  dots.forEach(dot => dot.classList.remove("active"));
+
+  let realIndex = currentIndex - 1; // 扣掉 clone
+  if (realIndex < 0) realIndex = total - 1;
+  if (realIndex >= total) realIndex = 0;
+
+  dots[realIndex].classList.add("active");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>韓國BL劇1_有S2的韓國BL劇</title>
+
+<style>
+/* ============================================================
+   1. 全域變數與基礎設定
+   ============================================================ */
+:root {
+  --main: #2563eb;
+  --main-dark: #1e40af;
+  --bg: linear-gradient(to right, #e6f2ff, #e6fce6);
+  --card: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --table-head: #f8fafc;
+  --row-blue: #eef6ff;
+  --row-purple: #f6f0ff;
+  --row-green: #f1fbf4;
+  --link-main-dark: #93c5fd;
+  --table-border: #000000;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+body.dark {
+  --bg: linear-gradient(to right, #0f172a, #111827);
+  --card: #1f2937;
+  --text: #e0e7ff;
+  --border: #374151;
+  --table-head: #334155;
+  --row-blue: #1e2c44;
+  --row-purple: #2a223b;
+  --row-green: #1e3a2f;
+  --link-main-dark: #80b3ff;
+  --table-border: #3a3f52;
+}
+
+/* ============================================================
+   2. 導覽列與按鈕
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a,
+.navbar .right-buttons button {
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--main);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a {
+  color: var(--main) !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--main) !important;
+  padding: 4px 8px;
+}
+
+.navbar .right-buttons a { padding: 4px 12px; }
+.navbar .right-buttons { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.navbar .right-buttons button { padding: 6px 12px; background: var(--card); color: var(--text); }
+
+.navbar .home-link:hover,
+.navbar .right-buttons a:hover,
+.navbar .right-buttons button:hover {
+  background-color: var(--main-dark) !important;
+  color: white !important;
+  border-color: var(--main-dark) !important;
+}
+
+/* ============================================================
+   3. 主要佈局
+   ============================================================ */
+.layout {
+  max-width: 1050px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* ============================================================
+   4. 內容區塊與表格
+   ============================================================ */
+.content {
+  background: var(--card);
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow-x: hidden;
+}
+
+.content h1 {
+  text-align: center;
+  color: var(--text);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.table-wrapper {
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 20px;
+  max-height: 600px;
+}
+
+table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th, td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #000;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+thead tr th {
+  background: var(--table-head);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: none;
+  padding-bottom: 10px;
+  box-shadow: inset 0 -2px 0 #000; /* 用 box-shadow 畫底線，往下捲動時才不會消失 */
+  text-align: center;
+}
+
+/* 特定欄位寬度與對齊（百分比分配，不產生水平捲軸） */
+th:nth-child(1), td:nth-child(1) { width: 11%; text-align: center; white-space: nowrap; }
+th:nth-child(2), td:nth-child(2) { width: 20%; }
+th:nth-child(3), td:nth-child(3) { width: 6%; text-align: center; }
+th:nth-child(4), td:nth-child(4) { width: 8%; text-align: center; }
+th:nth-child(5), td:nth-child(5) { width: 6%; text-align: center; }
+th:nth-child(6), td:nth-child(6) { width: 14%;text-align: center; }
+th:nth-child(7), td:nth-child(7) { width: 14%;text-align: center; }
+th:nth-child(8), td:nth-child(8) { width: 21%; }
+
+/* 一般模式連結 */
+td a { color: #2563eb; text-decoration: none; }
+td a:hover { color: #1e40af; text-decoration: underline; }
+body.dark td a { color: #93c5fd; }
+body.dark td a:hover { color: #ffffff; }
+
+td.center { text-align: center; }
+td:nth-child(6), td:nth-child(7) { border-right: 1px solid #000; border-left: 1px solid #000; }
+
+.desc-list { margin: 0; padding-left: 18px; }
+
+.blue-row { background-color: var(--row-blue); }
+.purple-row { background-color: var(--row-purple); }
+.green-row { background-color: var(--row-green); }
+
+.content table tbody tr.blue-row:hover { background-color: var(--row-blue) !important; }
+.content table tbody tr.purple-row:hover { background-color: var(--row-purple) !important; }
+.content table tbody tr.green-row:hover { background-color: var(--row-green) !important; }
+.content table tbody tr:hover td { color: inherit !important; }
+
+body.dark table, body.dark th, body.dark td { color: #dfe2f0; border-bottom: 1px solid #3a3f52; }
+body.dark thead tr th { background-color: #2c3340; color: #e0e7ff; border-bottom: none; box-shadow: inset 0 -2px 0 #475569; }
+body.dark .blue-row { background-color: #1e2a3b; }
+body.dark .purple-row { background-color: #2a223b; }
+body.dark .green-row { background-color: var(--row-green); }
+body.dark td.center { border-color: #3a3f52; }
+body.dark td:nth-child(6), body.dark td:nth-child(7) { border-left-color: #3a3f52; border-right-color: #3a3f52; }
+
+/* ============================================================
+   5. 響應式設計
+   ============================================================ */
+@media(max-width: 1200px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { order: 2; }
+  .content { order: 1; }
+  .navbar a:first-child { margin-bottom: 5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <!-- 左側回目錄 -->
+  <a href="https://ba29bin06h.github.io/BL_Drama/Catalog.html" class="home-link">
+    🏠 回目錄 (Back To Catalog)
+  </a>
+  <a href="https://ba29bin06h.github.io/BL_Drama/KRBL1_Company.html" class="home-link">
+    📖 回韓國BL劇1_依工作室分類
+  </a>
+
+  <!-- 右側按鈕群 -->
+  <div class="right-buttons">
+    <a href="https://www.dcard.tw/@ba06bin29h" target="_blank">
+      💬 Dcard 個人牆
+    </a>
+    <button id="darkBtn" onclick="toggleDark()">🌙 夜間模式</button>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="content">
+    <h1>韓國BL劇1_有S2的韓國BL劇</h1>
+
+    <div class="table-wrapper">
+      <table id="blTable">
+        <thead>
+          <tr>
+            <th>BL上映日期</th>
+            <th>BL劇名</th>
+            <th>親密戲</th>
+            <th>平均時長</th>
+            <th>集數</th>
+            <th>攻</th>
+            <th>受</th>
+            <th>補充說明</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr>
+<td>2020-12-30</td>
+<td>遇見你之後</td>
+<td>0</td>
+<td>15</td>
+<td>8</td>
+<td rowspan='2'>허현준/한상혁<br>↓<br>고유한/김세현</td>
+<td rowspan='2'>홍유준<br>↓<br>최연우</td>
+<td rowspan='2'><ul class='desc-list'><li>攻換人</li></ul></td>
+</tr>
+<tr>
+<td>2022-01-21</td>
+<td>遇見你之後 II</td>
+<td>0</td>
+<td>15</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2021-01-22</td>
+<td>致我的星星</td>
+<td>0</td>
+<td>15</td>
+<td>9</td>
+<td rowspan='2'>손우현<br>↓<br>강서준</td>
+<td rowspan='2'>김강민<br>↓<br>한지우</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2022-06-05</td>
+<td>致我的星星 II</td>
+<td>0</td>
+<td>30</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2022-05-13</td>
+<td>現正上課中</td>
+<td>0</td>
+<td>20</td>
+<td>6</td>
+<td rowspan='3'>&nbsp;</td>
+<td rowspan='3'>&nbsp;</td>
+<td rowspan='3'><ul class='desc-list'><li>主演大換血</li></ul></td>
+</tr>
+<tr>
+<td>2023-08-11</td>
+<td>現正上課中 II</td>
+<td>1</td>
+<td>25</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2026-05-28</td>
+<td>現正上課中 III</td>
+<td>1</td>
+<td>15</td>
+<td>16</td>
+</tr>
+<tr>
+<td>2025-01-30</td>
+<td>格紋襯衫</td>
+<td>0</td>
+<td>10</td>
+<td>8</td>
+<td rowspan='2'>최동호<br>↓<br>박정우</td>
+<td rowspan='2'>전유빈<br>↓<br>이한결</td>
+<td rowspan='2'><ul class='desc-list'><li>都有出演經驗</li></ul></td>
+</tr>
+<tr>
+<td>2025-12-08</td>
+<td>格紋襯衫 II</td>
+<td>0</td>
+<td>10</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2022-02-03</td>
+<td>想咬一口的嘴唇</td>
+<td>1</td>
+<td>10</td>
+<td>8</td>
+<td rowspan='2'>김지웅</td>
+<td rowspan='2'>윤서빈</td>
+<td rowspan='2'><ul class='desc-list'><li>兩個人生日剛好差1年</li></ul></td>
+</tr>
+<tr>
+<td>2022-10-13</td>
+<td>豐德別墅304號隱情</td>
+<td>0</td>
+<td>30</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2023-11-10</td>
+<td>氣象預報式戀愛</td>
+<td>0</td>
+<td>20</td>
+<td>8</td>
+<td rowspan='2'>신정유</td>
+<td rowspan='2'>우지한</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2026-03-05</td>
+<td>總會再次相遇</td>
+<td>0</td>
+<td>30</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2025-05-09</td>
+<td>甜心服務</td>
+<td>0</td>
+<td>20</td>
+<td>12</td>
+<td rowspan='4'>정명철</td>
+<td rowspan='4'>김현서</td>
+<td rowspan='4'><ul class='desc-list'><li>《SweetHeart Service》這部兩人各自有伴侶</li></ul></td>
+</tr>
+<tr>
+<td>2025-11-15</td>
+<td>漲潮時接吻</td>
+<td>0.5</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2026-02-04</td>
+<td>漲潮時接吻 II</td>
+<td>1</td>
+<td>30</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2026-07-08</td>
+<td>罪與愛</td>
+<td>1</td>
+<td>25</td>
+<td>10</td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleDark() {
+  document.body.classList.toggle("dark");
+
+  const darkBtn = document.getElementById("darkBtn");
+  if(document.body.classList.contains("dark")) {
+    darkBtn.textContent = "☀️ 日間模式";
+  } else {
+    darkBtn.textContent = "🌙 夜間模式";
+  }
+}
+
+// ===== 表格分組套色（以「攻」欄的 rowspan 判斷新劇群開始）=====
+window.addEventListener("DOMContentLoaded", () => {
+  const rows = document.querySelectorAll("#blTable tbody tr");
+  let groupCount = 0;
+  let currentColorClass = "";
+
+  rows.forEach(row => {
+    const atkCell = row.cells[5]; // 第6欄＝攻，只有劇群首行才存在且帶 rowspan
+
+    if (atkCell && atkCell.hasAttribute("rowspan")) {
+      groupCount++;
+      currentColorClass = (groupCount % 2 === 0) ? "purple-row" : "blue-row";
+    }
+
+    Array.from(row.cells).forEach(cell => {
+      cell.classList.remove("blue-row", "purple-row", "green-row");
+      cell.classList.add(currentColorClass);
+    });
+  });
+
+  // 最後八列改用綠色，與其他頁面的綠色一致
+  Array.from(rows).slice(-8).forEach(row => {
+    Array.from(row.cells).forEach(cell => {
+      cell.classList.remove("blue-row", "purple-row");
+      cell.classList.add("green-row");
+    });
+  });
+});
+</script>
+
+</body>
+</html>

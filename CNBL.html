@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chinese BL Drama</title>
+
+<style>
+/* ============================================================
+   1. 全域變數與基礎設定
+   ============================================================ */
+:root {
+  --main: #2563eb;
+  --main-dark: #1e40af;
+  --bg: linear-gradient(to right, #e6f2ff, #e6fce6);
+  --card: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --table-head: #f8fafc;
+  --even-year: #f6f0ff;
+  --odd-year: #eef6ff;
+  --link-main-dark: #93c5fd;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+body.dark {
+  --bg: linear-gradient(to right, #0f172a, #111827);
+  --card: #1f2937;
+  --text: #e0e7ff;
+  --border: #374151;
+  --table-head: #334155;
+  --odd-year: #1e2c44;
+  --even-year: #2a223b;
+  --link-main-dark: #80b3ff;
+}
+
+/* ============================================================
+   2. 導覽列與按鈕
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a,
+.navbar .right-buttons button {
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--main);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a {
+  color: var(--main) !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--main) !important;
+  padding: 4px 8px;
+}
+
+.navbar .right-buttons a { padding: 4px 12px; }
+.navbar .right-buttons { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.navbar .right-buttons button { padding: 6px 12px; background: var(--card); color: var(--text); }
+
+.navbar .home-link:hover,
+.navbar .right-buttons a:hover,
+.navbar .right-buttons button:hover {
+  background-color: var(--main-dark) !important;
+  color: white !important;
+  border-color: var(--main-dark) !important;
+}
+
+/* ============================================================
+   3. 主要佈局與側邊欄
+   ============================================================ */
+.layout {
+  max-width: 1050px; 
+  margin: 40px auto;
+  padding: 0 20px;   
+}
+
+.side {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  height: fit-content;
+  color: var(--text);
+}
+
+.side h3 { margin-top: 0; font-size: 16px; text-align: center; }
+.side a { display: block; text-decoration: none; color: var(--main); margin: 8px 0; font-size: 14px; }
+.side a:hover { text-decoration: underline; color: var(--main-dark); }
+
+body.dark .side { color: #cbd5e1; }
+body.dark .side a { color: var(--link-main-dark); }
+body.dark .side a:hover { color: #ffffff; }
+
+/* ============================================================
+   4. 內容區塊與表格
+   ============================================================ */
+.content {
+  padding: 20px 30px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  min-width: 0;
+}
+
+h1 { text-align: center; margin-bottom: 10px; }
+h2 { margin-top: 30px; }
+
+.table-wrapper { overflow: auto; margin-top: 20px; max-height: 600px; }
+table { width: 100%; border-collapse: collapse; min-width: 900px; }
+th, td { padding: 8px; text-align: left; border-bottom: 1px solid #000; }
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--table-head);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: none;
+  padding-bottom: 10px;
+  box-shadow: inset 0 -2px 0 #000; /* 用 box-shadow 畫底線，往下捲動時才不會消失 */
+  text-align: center;
+}
+
+.even-year { background-color: var(--even-year); }
+.odd-year { background-color: var(--odd-year); }
+
+/* 特定欄位寬度與對齊 */
+th:nth-child(1), td:nth-child(1) { min-width: 90px; width: 90px; }
+th:nth-child(4), td:nth-child(4),
+th:nth-child(5), td:nth-child(5),
+th:nth-child(6), td:nth-child(6) {
+  min-width: 60px;
+  width: 60px;
+  text-align: center;
+}
+
+th:nth-child(7), td:nth-child(7) { min-width: 100px; width: 100px; }
+
+.card-link { display: block; }
+.card-link .num { display: inline-block; text-align: right; margin-right: 6px; }
+
+/* ============================================================
+   5. 連結組件
+   ============================================================ */
+.link-boxes { display: flex; align-items: center; gap: 6px; }
+
+.link-boxes a {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  padding: 4px 6px;
+  font-size: 0.75rem;
+  border: 1px solid var(--main);
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+  transition: 0.2s;
+  color: var(--main);
+  text-decoration: none;
+}
+
+.link-boxes a:hover {
+  color: #fff;
+  background-color: var(--main-dark);
+  border-color: var(--main-dark);
+}
+
+/* ============================================================
+   6. 深色模式細節優化
+   ============================================================ */
+body.dark table,
+body.dark th,
+body.dark td {
+    color: #dfe2f0;
+    border-bottom: 1px solid #3a3f52;
+}
+
+body.dark thead tr th {
+    background-color: #2c3340;
+    color: #e0e7ff;
+    border-bottom: none;
+    box-shadow: inset 0 -2px 0 #475569;
+}
+
+body.dark .link-boxes a {
+    color: #80b3ff;
+    border-color: #80b3ff;
+}
+
+body.dark .link-boxes a:hover {
+    background-color: #4b6cb7;
+    color: #fff;
+}
+
+/* ============================================================
+   7. 搜索條件區塊
+   ============================================================ */
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  background: var(--table-head);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.search-filters .filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.search-filters label { font-size: 0.75rem; opacity: 0.8; }
+
+.search-filters input[type="text"],
+.search-filters select {
+  padding: 6px 10px;
+  border: 1px solid var(--main);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.85rem;
+  outline: none;
+  min-width: 160px;
+}
+
+.search-filters input[type="text"]:focus,
+.search-filters select:focus {
+  border-color: var(--main-dark);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.search-filters .filter-reset {
+  align-self: flex-end;
+  padding: 6px 12px;
+  border: 1px solid var(--main);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--main);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.search-filters .filter-reset:hover {
+  background: var(--main-dark);
+  color: #fff;
+  border-color: var(--main-dark);
+}
+
+.search-filters .filter-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  opacity: 0.75;
+  align-self: flex-end;
+}
+
+/* ============================================================
+   8. 響應式設計
+   ============================================================ */
+@media(max-width: 1200px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { order: 2; }
+  .content { order: 1; }
+  .navbar a:first-child { margin-bottom: 5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <!-- 左側回目錄 -->
+  <a href="https://ba29bin06h.github.io/BL_Drama/Catalog.html" class="home-link">
+    🏠 回目錄 (Back To Catalog)
+  </a>
+
+  <!-- 右側按鈕群 -->
+  <div class="right-buttons">
+    <a href="https://www.dcard.tw/@ba06bin29h" target="_blank">
+      💬 Dcard 個人牆
+    </a>
+    <button id="darkBtn" onclick="toggleDark()">🌙 夜間模式</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- 中間內容 -->
+  <div class="content">
+    <h1>Chinese BL Drama</h1>
+
+    <div class="search-filters">
+      <div class="filter-item">
+        <label for="searchTitle">🔍 劇名搜尋/Title search</label>
+        <input type="text" id="searchTitle" placeholder="中/EN..." />
+      </div>
+      <div class="filter-item">
+        <label for="filterIntimacy">親密戲/Intimacy</label>
+        <select id="filterIntimacy">
+          <option value="">全部</option>
+          <option value="0">0</option>
+          <option value="0.5">0.5</option>
+          <option value="1">1</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <label for="filterDuration">總時長/Total duration</label>
+        <select id="filterDuration">
+          <option value="">全部</option>
+          <option value="short">短(&lt; 3小時)</option>
+          <option value="medium">中(3 ~ 6小時)</option>
+          <option value="long">長(&gt; 6小時)</option>
+        </select>
+      </div>
+      <button type="button" class="filter-reset" id="filterResetBtn">↺ 重置條件/Reset filters</button>
+      <span class="filter-count" id="filterCount"></span>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="blTable">
+        <thead>
+          <tr>
+            <th>上映日期<br>Start Date</th>
+            <th>劇名</th>
+            <th>Drama Title</th>
+            <th>親密戲</th>
+            <th>平均時長<br>Duration</th>
+            <th>集數<br>Episodes</th>
+            <th>連結<br>Links</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+  <td>2020.06.25</td>
+  <td>冰糖陷阱</td>
+  <td>Capture Lover</td>
+  <td>1</td>
+  <td>15</td>
+  <td>10</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.linetv.tw/drama/18235/eps/1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://baike.baidu.com/item/%E5%86%B0%E7%B3%96%E9%99%B7%E9%98%B1/23406226" target="_blank" rel="noopener noreferrer">💯</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2022.02.11</td>
+  <td>在你心之所向的地方</td>
+  <td>In Your Heart</td>
+  <td>1</td>
+  <td>20</td>
+  <td>8</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.linetv.tw/drama/18234/eps/1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://baike.baidu.com/item/%E5%9C%A8%E4%BD%A0%E5%BF%83%E4%B9%8B%E6%89%80%E5%90%91%E7%9A%84%E5%9C%B0%E6%96%B9/60265036" target="_blank" rel="noopener noreferrer">💯</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2023.07.07</td>
+  <td>哥哥你別跑</td>
+  <td>Stay With Me</td>
+  <td>0</td>
+  <td>35</td>
+  <td>24</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=uKw2HYIrPw0&list=PLSIJismKOisH-il1HmSk60qQFwfiK5yqC" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://baike.baidu.com/item/%E5%93%A5%E5%93%A5%E4%BD%A0%E5%88%AB%E8%B7%91/63186952" target="_blank" rel="noopener noreferrer">💯</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2024.10.26</td>
+  <td>路過我年少時光的藍色</td>
+  <td>Blue Canvas of Youthful Days</td>
+  <td>0</td>
+  <td>30</td>
+  <td>12</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.gagaoolala.com/tc/videos/4899/blue-canvas-of-youthful-days-2024" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://baike.baidu.com/item/%E8%B7%AF%E8%BF%87%E6%88%91%E5%B9%B4%E5%B0%91%E6%97%B6%E5%85%89%E7%9A%84%E8%93%9D%E8%89%B2/64762202" target="_blank" rel="noopener noreferrer">💯</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2025.01.11</td>
+  <td>這次換我先回頭</td>
+  <td>I'll Turn Back This Time</td>
+  <td>0</td>
+  <td>45</td>
+  <td>6</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=g24XZ9DRrAU" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://baike.baidu.com/item/%E8%BF%99%E6%AC%A1%E6%8D%A2%E6%88%91%E5%85%88%E5%9B%9E%E5%A4%B4/65404896" target="_blank" rel="noopener noreferrer">💯</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2025.03.03</td>
+  <td>荔枝樹下熱烈島</td>
+  <td>Secrets Happened On The Litchi Island</td>
+  <td>0.5</td>
+  <td>15</td>
+  <td>7</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=a1xPF5mvVhc&list=PL-CWu74qAe0yVW9kUOx_UDuBzYdQl4fZ3&index=1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2025.05.24</td>
+  <td>你是我目光裡的星</td>
+  <td>The Sparkle In Your Eye</td>
+  <td>0</td>
+  <td>25</td>
+  <td>12</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.gagaoolala.com/tc/videos/5365/the-sparkle-in-your-eye-2025" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://baike.baidu.com/item/%E4%BD%A0%E6%98%AF%E6%88%91%E7%9B%AE%E5%85%89%E9%87%8C%E7%9A%84%E6%98%9F/65715783" target="_blank" rel="noopener noreferrer">💯</a>
+      <a href="https://www.youtube.com/watch?v=gPadaPWhV0k" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2025.06.19</td>
+  <td>逆愛</td>
+  <td>Revenged Love</td>
+  <td>1</td>
+  <td>40</td>
+  <td>24</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=tlCSMHgOKbE&list=PLiCVOcxScfwh-Gkl0A0SeugdHQUg4QZIu" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://zh.wikipedia.org/wiki/%E9%80%86%E6%84%9B" target="_blank" rel="noopener noreferrer">🆆</a>
+      <a href="https://www.youtube.com/watch?v=sIYVaV07x0s" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2025.07.12</td>
+  <td>垂涎</td>
+  <td>ABO Desire</td>
+  <td>0.5</td>
+  <td>50</td>
+  <td>16</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.linetv.tw/drama/18768/eps/1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://zh.wikipedia.org/zh-tw/%E5%9E%82%E6%B6%8E" target="_blank" rel="noopener noreferrer">🆆</a>
+      <a href="https://www.youtube.com/watch?v=COQaE5pLDuc" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2025.10.19</td>
+  <td>星軌</td>
+  <td>PlutoCharon</td>
+  <td>1</td>
+  <td>30</td>
+  <td>8</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=WvVsVFGVeOA&list=PLxAWksEAXo1RdJkrZrGmvPazjcifkV7Qx" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2025.11.15</td>
+  <td>吾岸</td>
+  <td>To My Shore</td>
+  <td>1</td>
+  <td>45</td>
+  <td>15</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=MIJo_qzblLs&list=PLkzvQsQu-ofspj7SNmPelNq66_49fV2DB&index=15" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://zh.wikipedia.org/zh-tw/%E5%90%BE%E5%B2%B8" target="_blank" rel="noopener noreferrer">🆆</a>
+      <a href="https://www.youtube.com/watch?v=iKR2fZjJLPo" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.02.06</td>
+  <td>許你十年</td>
+  <td>Love After Addiction</td>
+  <td>1</td>
+  <td>25</td>
+  <td>12</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.gagaoolala.com/tc/videos/6236/love-after-addiction-2026-e01" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.04.03</td>
+  <td>你的心事映在我的眉間</td>
+  <td>Feel What You Feel</td>
+  <td>0.5</td>
+  <td>40</td>
+  <td>8</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://video.friday.tw/drama/detail/4830" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a href="https://www.youtube.com/watch?v=9nwG0tdMNVE" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.05.07</td>
+  <td>當我看向你</td>
+  <td>The Gaze</td>
+  <td>0.5</td>
+  <td>40</td>
+  <td>10</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=h-6w7ksux4A&list=PL4P1OCiJ7Wk9nm_ipTZBddva9f61JlaGY&index=1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.05.08</td>
+  <td>雙程</td>
+  <td>Double Helix</td>
+  <td>1</td>
+  <td>45</td>
+  <td>12</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=1zvhC8Vwp48&list=PLUevmU-2pXyQ&index=1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a href="https://www.youtube.com/watch?v=WtXXP3JzN4k" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.05.15</td>
+  <td>淪陷</td>
+  <td>Lost To You</td>
+  <td>1</td>
+  <td>35</td>
+  <td>12</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=LxbfDqmhTIo" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.05.24</td>
+  <td>頂峰</td>
+  <td>Dual Stars</td>
+  <td>0</td>
+  <td>25</td>
+  <td>6</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=QWLDs6AHY6M&list=PL0P6L1kgy3ITUD-fneCgsyV7-PgDeZuRO&index=6" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.06.12</td>
+  <td>寒陽風起春山境</td>
+  <td>A Winter Sun Wakes the Wind in Spring Hills' Dream</td>
+  <td>1</td>
+  <td>45</td>
+  <td>17</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=JzGjd1qb5Qc&list=PL-CWu74qAe0wQvZOICK6wayQpEdIBkFWl&index=1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://zh.wikipedia.org/zh-tw/%E5%AF%92%E9%99%BD%E9%A2%A8%E8%B5%B7%E6%98%A5%E5%B1%B1%E5%A2%83" target="_blank" rel="noopener noreferrer">🆆</a>
+      <a href="https://www.youtube.com/watch?v=dqqehb_gEz0&list=PLedD8dpE6Ervax503HKWKXCnhery6Xn7P" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.06.24</td>
+  <td>熾熱的他</td>
+  <td>Blazing Him</td>
+  <td>0</td>
+  <td>25</td>
+  <td>8</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=tNq9UKEgCJ8" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a href="https://www.youtube.com/watch?v=mmT3_OmVULs&list=PLZyW-bS6u8j0" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.06.26</td>
+  <td>解垢</td>
+  <td>Unfold</td>
+  <td>1</td>
+  <td>20</td>
+  <td>8</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.gagaoolala.com/tc/videos/7993/unfold-2026" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://zh.wikipedia.org/zh-tw/%E8%A7%A3%E5%9E%A2" target="_blank" rel="noopener noreferrer">🆆</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.06.27</td>
+  <td>入戲</td>
+  <td>Deep In</td>
+  <td>1</td>
+  <td>40</td>
+  <td>12</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=GSpT5YIVQn0" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://baike.baidu.com/item/%E5%85%A5%E6%88%8F/67098936" target="_blank" rel="noopener noreferrer">💯</a>
+      <a href="https://www.youtube.com/watch?v=wK_Fv01QiMc" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.07.03</td>
+  <td>嫁入高門</td>
+  <td>Bittersweet Love</td>
+  <td>0.5</td>
+  <td>35</td>
+  <td>12</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=Xekwfc4MVKM&list=PLFqLNDPrSOR8&index=1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.07.08</td>
+  <td>藍嘴唇</td>
+  <td>Blue Lips</td>
+  <td>1</td>
+  <td>25</td>
+  <td>16</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=1p20a3ta5RA&list=PLEtnznQZbfY8&index=1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a>&nbsp;</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.08.19</td>
+  <td>赴海</td>
+  <td>Kiss Or Kill</td>
+  <td>1</td>
+  <td>25</td>
+  <td>10</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=CYZlCfcQ7mU&list=PLLf4FExtdWdI&index=8" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://zh.wikipedia.org/zh-tw/%E8%B5%B4%E6%B5%B7" target="_blank" rel="noopener noreferrer">🆆</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.09.04</td>
+  <td>末誓</td>
+  <td>The Last Oath</td>
+  <td>1</td>
+  <td>20</td>
+  <td>24</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=K-UGS_dE8VA" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://zh.wikipedia.org/zh-tw/%E6%9C%AB%E8%AA%93" target="_blank" rel="noopener noreferrer">🆆</a>
+      <a href="https://www.youtube.com/watch?v=bdgK5CF46wc&list=PLLFrgt7iqIXg" target="_blank" rel="noopener noreferrer">🎵</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.09.07</td>
+  <td>請記住我的名字</td>
+  <td>The Missing Piece</td>
+  <td>1</td>
+  <td>35</td>
+  <td>15</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.youtube.com/watch?v=iamPmGESTyc&list=PLGOvxXmhie_0&index=1" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://zh.wikipedia.org/wiki/%E8%AB%8B%E8%A8%98%E4%BD%8F%E6%88%91%E7%9A%84%E5%90%8D%E5%AD%97" target="_blank" rel="noopener noreferrer">🆆</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>2026.09.26</td>
+  <td>非你之物</td>
+  <td>Not Yours</td>
+  <td>0.5</td>
+  <td>45</td>
+  <td>12</td>
+  <td>
+    <div class="link-boxes">
+      <a href="https://www.gagaoolala.com/tc/videos/9176/not-yours-2026" target="_blank" rel="noopener noreferrer">▶️</a>
+      <a href="https://baike.baidu.com/item/%E9%9D%9E%E4%BD%A0%E4%B9%8B%E7%89%A9/68809543" target="_blank" rel="noopener noreferrer">💯</a>
+      <a>&nbsp;</a>
+    </div>
+  </td>
+</tr>
+  <!-- 後續其他條目以同樣方式加入 -->
+</tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleDark() {
+  document.body.classList.toggle("dark");
+  
+  const darkBtn = document.getElementById("darkBtn");
+  if(document.body.classList.contains("dark")) {
+    darkBtn.textContent = "☀️ 日間模式"; 
+  } else {
+    darkBtn.textContent = "🌙 夜間模式"; 
+  }
+}
+
+// 偶數/奇數列 + 搜索篩選功能
+window.addEventListener("DOMContentLoaded", () => {
+  const rows = document.querySelectorAll("#blTable tbody tr");
+  rows.forEach(row => {
+    const year = parseInt(row.cells[0].textContent.split(".")[0]);
+	if (year > 2024) {
+      if (year % 2 === 0) {
+        row.classList.add("even-year");
+      } else {
+        row.classList.add("odd-year");
+      }
+    }
+  });
+
+  const searchInput = document.getElementById("searchTitle");
+  const intimacySelect = document.getElementById("filterIntimacy");
+  const durationSelect = document.getElementById("filterDuration");
+  const resetBtn = document.getElementById("filterResetBtn");
+  const countLabel = document.getElementById("filterCount");
+
+  function getDurationCategory(row) {
+    // 欄位：0上映日期 1中文劇名 2英文劇名 3親密戲 4平均時長 5集數 6連結
+    const avgDuration = parseFloat(row.cells[4].textContent.trim());
+    const episodes = parseFloat(row.cells[5].textContent.trim());
+    if (isNaN(avgDuration) || isNaN(episodes)) return null;
+    const totalMinutes = avgDuration * episodes;
+    if (totalMinutes < 180) return "short";
+    if (totalMinutes <= 360) return "medium";
+    return "long";
+  }
+
+  function applyFilters() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    const intimacyVal = intimacySelect.value;
+    const durationVal = durationSelect.value;
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+      const titleText = (
+        row.cells[1].textContent + " " +
+        row.cells[2].textContent
+      ).toLowerCase();
+
+      const matchesTitle = keyword === "" || titleText.includes(keyword);
+
+      const intimacyText = row.cells[3].textContent.trim();
+      const matchesIntimacy = intimacyVal === "" || intimacyText === intimacyVal;
+
+      const durationCategory = getDurationCategory(row);
+      const matchesDuration = durationVal === "" || durationCategory === durationVal;
+
+      const show = matchesTitle && matchesIntimacy && matchesDuration;
+      row.style.display = show ? "" : "none";
+      if (show) visibleCount++;
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `顯示 ${visibleCount} / ${rows.length} 部`;
+    }
+  }
+
+  searchInput.addEventListener("input", applyFilters);
+  intimacySelect.addEventListener("change", applyFilters);
+  durationSelect.addEventListener("change", applyFilters);
+  resetBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    intimacySelect.value = "";
+    durationSelect.value = "";
+    applyFilters();
+  });
+
+  applyFilters();
+});
+</script>
+
+</body>
+</html>

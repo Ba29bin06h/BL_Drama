@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>日本BL劇1_有S2的日本BL劇</title>
+
+<style>
+/* ============================================================
+   1. 全域變數與基礎設定
+   ============================================================ */
+:root {
+  --main: #2563eb;
+  --main-dark: #1e40af;
+  --bg: linear-gradient(to right, #e6f2ff, #e6fce6);
+  --card: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --table-head: #f8fafc;
+  --row-blue: #eef6ff;
+  --row-purple: #f6f0ff;
+  --row-green: #f1fbf4;
+  --link-main-dark: #93c5fd;
+  --table-border: #000000;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+body.dark {
+  --bg: linear-gradient(to right, #0f172a, #111827);
+  --card: #1f2937;
+  --text: #e0e7ff;
+  --border: #374151;
+  --table-head: #334155;
+  --row-blue: #1e2c44;
+  --row-purple: #2a223b;
+  --row-green: #1e3a2f;
+  --link-main-dark: #80b3ff;
+  --table-border: #3a3f52;
+}
+
+/* ============================================================
+   2. 導覽列與按鈕
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a,
+.navbar .right-buttons button {
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--main);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a {
+  color: var(--main) !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--main) !important;
+  padding: 4px 8px;
+}
+
+.navbar .right-buttons a { padding: 4px 12px; }
+.navbar .right-buttons { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.navbar .right-buttons button { padding: 6px 12px; background: var(--card); color: var(--text); }
+
+.navbar .home-link:hover,
+.navbar .right-buttons a:hover,
+.navbar .right-buttons button:hover {
+  background-color: var(--main-dark) !important;
+  color: white !important;
+  border-color: var(--main-dark) !important;
+}
+
+/* ============================================================
+   3. 主要佈局
+   ============================================================ */
+.layout {
+  max-width: 1050px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* ============================================================
+   4. 內容區塊與表格
+   ============================================================ */
+.content {
+  background: var(--card);
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow-x: hidden;
+}
+
+.content h1 {
+  text-align: center;
+  color: var(--text);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.table-wrapper {
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 20px;
+  max-height: 600px;
+}
+
+table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th, td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #000;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+thead tr th {
+  background: var(--table-head);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: none;
+  padding-bottom: 10px;
+  box-shadow: inset 0 -2px 0 #000; /* 用 box-shadow 畫底線，往下捲動時才不會消失 */
+  text-align: center;
+}
+
+/* 特定欄位寬度與對齊（百分比分配，不產生水平捲軸） */
+th:nth-child(1), td:nth-child(1) { width: 11%; text-align: center; white-space: nowrap; }
+th:nth-child(2), td:nth-child(2) { width: 20%; }
+th:nth-child(3), td:nth-child(3) { width: 6%; text-align: center; }
+th:nth-child(4), td:nth-child(4) { width: 8%; text-align: center; }
+th:nth-child(5), td:nth-child(5) { width: 6%; text-align: center; }
+th:nth-child(6), td:nth-child(6) { width: 14%;text-align: center; }
+th:nth-child(7), td:nth-child(7) { width: 14%;text-align: center; }
+th:nth-child(8), td:nth-child(8) { width: 21%; }
+
+/* 一般模式連結 */
+td a { color: #2563eb; text-decoration: none; }
+td a:hover { color: #1e40af; text-decoration: underline; }
+body.dark td a { color: #93c5fd; }
+body.dark td a:hover { color: #ffffff; }
+
+td.center { text-align: center; }
+td:nth-child(6), td:nth-child(7) { border-right: 1px solid #000; border-left: 1px solid #000; }
+
+.desc-list { margin: 0; padding-left: 18px; }
+
+.blue-row { background-color: var(--row-blue); }
+.purple-row { background-color: var(--row-purple); }
+.green-row { background-color: var(--row-green); }
+
+.content table tbody tr.blue-row:hover { background-color: var(--row-blue) !important; }
+.content table tbody tr.purple-row:hover { background-color: var(--row-purple) !important; }
+.content table tbody tr.green-row:hover { background-color: var(--row-green) !important; }
+.content table tbody tr:hover td { color: inherit !important; }
+
+body.dark table, body.dark th, body.dark td { color: #dfe2f0; border-bottom: 1px solid #3a3f52; }
+body.dark thead tr th { background-color: #2c3340; color: #e0e7ff; border-bottom: none; box-shadow: inset 0 -2px 0 #475569; }
+body.dark .blue-row { background-color: #1e2a3b; }
+body.dark .purple-row { background-color: #2a223b; }
+body.dark .green-row { background-color: var(--row-green); }
+body.dark td.center { border-color: #3a3f52; }
+body.dark td:nth-child(6), body.dark td:nth-child(7) { border-left-color: #3a3f52; border-right-color: #3a3f52; }
+
+/* ============================================================
+   5. 響應式設計
+   ============================================================ */
+@media(max-width: 1200px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { order: 2; }
+  .content { order: 1; }
+  .navbar a:first-child { margin-bottom: 5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <!-- 左側回目錄 -->
+  <a href="https://ba29bin06h.github.io/BL_Drama/Catalog.html" class="home-link">
+    🏠 回目錄 (Back To Catalog)
+  </a>
+  <a href="https://ba29bin06h.github.io/BL_Drama/JPBL1_Company.html" class="home-link">
+    📖 回日本BL劇1_依電視台分類
+  </a>
+
+  <!-- 右側按鈕群 -->
+  <div class="right-buttons">
+    <a href="https://www.dcard.tw/@ba06bin29h" target="_blank">
+      💬 Dcard 個人牆
+    </a>
+    <button id="darkBtn" onclick="toggleDark()">🌙 夜間模式</button>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="content">
+    <h1>日本BL劇1_有S2的日本BL劇</h1>
+
+    <div class="table-wrapper">
+      <table id="blTable">
+        <thead>
+          <tr>
+            <th>BL上映日期</th>
+            <th>BL劇名</th>
+            <th>親密戲</th>
+            <th>平均時長</th>
+            <th>集數</th>
+            <th>攻</th>
+            <th>受</th>
+            <th>補充說明</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr>
+<td>2018-04-21</td>
+<td>大叔的愛</td>
+<td>0</td>
+<td>40</td>
+<td>7</td>
+<td rowspan='2'>田中圭<br>↓<br>春田創一</td>
+<td rowspan='2'>林遣都<br>↓<br>牧凌太</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2024-01-05</td>
+<td>大叔的愛－Returns</td>
+<td>0</td>
+<td>50</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2019-04-06</td>
+<td>昨日的美食</td>
+<td>0</td>
+<td>30</td>
+<td>12</td>
+<td rowspan='2'>西島秀俊<br>↓<br>筧史朗</td>
+<td rowspan='2'>内野聖陽<br>↓<br>矢吹賢二</td>
+<td rowspan='2'>有副CP</td>
+</tr>
+<tr>
+<td>2023-10-07</td>
+<td>昨日的美食 II</td>
+<td>0</td>
+<td>30</td>
+<td>12</td>
+</tr>
+<tr>
+<td>2021-11-19</td>
+<td>美麗的他</td>
+<td>1</td>
+<td>25</td>
+<td>6</td>
+<td rowspan='2'>八木勇征<br>↓<br>清居奏</td>
+<td rowspan='2'>萩原利久<br>↓<br>平良一成</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2023-02-08</td>
+<td>美麗的他 II</td>
+<td>0.5</td>
+<td>25</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2022-06-29</td>
+<td>歡迎光臨自助洗衣店</td>
+<td>0</td>
+<td>25</td>
+<td>12</td>
+<td rowspan='2'>西垣匠<br>↓<br>香月慎太郎</td>
+<td rowspan='2'>草川拓弥<br>↓<br>湊晃</td>
+<td rowspan='2'>有副CP</td>
+</tr>
+<tr>
+<td>2023-07-05</td>
+<td>歡迎光臨自助洗衣店 II</td>
+<td>0.5</td>
+<td>25</td>
+<td>12</td>
+</tr>
+<tr>
+<td>2023-12-24</td>
+<td>我成為BL劇的主角了</td>
+<td>0.5</td>
+<td>50</td>
+<td>3</td>
+<td rowspan='2'>阿部顕嵐<br>↓<br>赤藤優一郎<br>↓<br>桃城晃史</td>
+<td rowspan='2'>阿久津仁愛<br>↓<br>青柳萌<br>↓<br>水谷春日</td>
+<td rowspan='2'>有副CP??</td>
+</tr>
+<tr>
+<td>2025-06-13</td>
+<td>我成為BL劇的主角了 II</td>
+<td>1</td>
+<td>20</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2024-03-06</td>
+<td>第二次戀愛才完美</td>
+<td>1</td>
+<td>25</td>
+<td>6</td>
+<td rowspan='2'>古屋呂敏<br>↓<br>星澤崇<br>【岩永崇】</td>
+<td rowspan='2'>長谷川慎<br>↓<br>宮田晃啓</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2026-09-02</td>
+<td>第二次戀愛才完美 II</td>
+<td>1</td>
+<td>25</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2024-04-19</td>
+<td>25時，赤坂見</td>
+<td>1</td>
+<td>25</td>
+<td>10</td>
+<td rowspan='2'>駒木根葵汰<br>↓<br>羽山麻水<br>↓<br>涼二</td>
+<td rowspan='2'>新原泰佑<br>↓<br>白崎由岐<br>↓<br>拓海</td>
+<td rowspan='2'>有副CP??</td>
+</tr>
+<tr>
+<td>2025-10-02</td>
+<td>25時，赤坂見 II</td>
+<td>1</td>
+<td>25</td>
+<td>11</td>
+</tr>
+<tr>
+<td>2024-08-05</td>
+<td>美妝搭檔情人</td>
+<td>1</td>
+<td>25</td>
+<td>8</td>
+<td rowspan='2'>豐田裕大<br>↓<br>佐橋斗真</td>
+<td rowspan='2'>奧野壯<br>↓<br>間宮棗</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2026-01-16</td>
+<td>美妝搭檔情人 II</td>
+<td>0</td>
+<td>25</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2025-01-10</td>
+<td>相遇驟雨中</td>
+<td>1</td>
+<td>25</td>
+<td>7</td>
+<td rowspan='2'>武藤潤<br>↓<br>萩原一顕</td>
+<td rowspan='2'>伊藤あさひ<br>↓<br>半井整</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2026-11-06</td>
+<td>相遇驟雨中：溫柔的細雨</td>
+<td>1</td>
+<td>25</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2025-07-13</td>
+<td>戀愛的正確標記法</td>
+<td>1</td>
+<td>25</td>
+<td>8</td>
+<td rowspan='2'>岩橋玄樹<br>↓<br>鈴木弘</td>
+<td rowspan='2'>相馬理<br>↓<br>鷲沢夏生</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2026-10-29</td>
+<td>戀愛的正確標記法 II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2025-09-26</td>
+<td>殺死你的旅程</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td rowspan='2'>和田雅成<br>↓<br>片岡錦司</td>
+<td rowspan='2'>髙橋大翔<br>↓<br>小田島漣</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2026-10-08</td>
+<td>殺死你的旅程 II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2025-10-18</td>
+<td>我在學校旅行中被分到了一個糟糕的小組</td>
+<td>0</td>
+<td>25</td>
+<td>11</td>
+<td rowspan='2'>簡秀吉<br>↓<br>渡会紬嵩</td>
+<td rowspan='2'>藤本洸大<br>↓<br>日置朝陽</td>
+<td rowspan='2'>&nbsp;</td>
+</tr>
+<tr>
+<td>2026-10-18</td>
+<td>我在學校旅行中被分到了一個糟糕的小組 II</td>
+<td>0</td>
+<td>25</td>
+<td>11</td>
+</tr>
+<tr>
+<td>2024-11-02</td>
+<td>戀愛的預感</td>
+<td>1</td>
+<td>30</td>
+<td>10</td>
+<td rowspan='3'>南雲奨馬</td>
+<td rowspan='3'>濱屋拓斗</td>
+<td rowspan='3'><ul class='desc-list'><li>有副CP</li></ul></td>
+</tr>
+<tr>
+<td>2025-08-12</td>
+<td>海洋之戀～愛之歸處～</td>
+<td>1</td>
+<td>30</td>
+<td>12</td>
+</tr>
+<tr>
+<td>2026-02-01</td>
+<td>The Boy Next World ～平行世界的戀人～</td>
+<td>1</td>
+<td>30</td>
+<td>12</td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleDark() {
+  document.body.classList.toggle("dark");
+
+  const darkBtn = document.getElementById("darkBtn");
+  if(document.body.classList.contains("dark")) {
+    darkBtn.textContent = "☀️ 日間模式";
+  } else {
+    darkBtn.textContent = "🌙 夜間模式";
+  }
+}
+
+// ===== 表格分組套色（以「攻」欄的 rowspan 判斷新劇群開始）=====
+window.addEventListener("DOMContentLoaded", () => {
+  const rows = document.querySelectorAll("#blTable tbody tr");
+  let groupCount = 0;
+  let currentColorClass = "";
+
+  rows.forEach(row => {
+    const atkCell = row.cells[5]; // 第6欄＝攻，只有劇群首行才存在且帶 rowspan
+
+    if (atkCell && atkCell.hasAttribute("rowspan")) {
+      groupCount++;
+      currentColorClass = (groupCount % 2 === 0) ? "purple-row" : "blue-row";
+    }
+
+    Array.from(row.cells).forEach(cell => {
+      cell.classList.remove("blue-row", "purple-row", "green-row");
+      cell.classList.add(currentColorClass);
+    });
+  });
+
+  // 最後三列（戀愛的預感群組）改用綠色，與其他頁面的綠色一致
+  Array.from(rows).slice(-3).forEach(row => {
+    Array.from(row.cells).forEach(cell => {
+      cell.classList.remove("blue-row", "purple-row");
+      cell.classList.add("green-row");
+    });
+  });
+});
+</script>
+
+</body>
+</html>

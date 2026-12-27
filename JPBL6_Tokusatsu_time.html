@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>日本特攝時間軸</title>
+
+<style>
+/* ============================================================
+   1. 全域變數與基礎設定
+   ============================================================ */
+:root {
+  --main: #2563eb;
+  --main-dark: #1e40af;
+  --bg: linear-gradient(to right, #e6f2ff, #e6fce6);
+  --card: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --table-head: #f8fafc;
+  --link-main-dark: #93c5fd;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+body.dark {
+  --bg: linear-gradient(to right, #0f172a, #111827);
+  --card: #1f2937;
+  --text: #e0e7ff;
+  --border: #374151;
+  --table-head: #334155;
+  --link-main-dark: #80b3ff;
+}
+
+/* ============================================================
+   2. 導覽列與按鈕
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a,
+.navbar .right-buttons button {
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--main);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.navbar .home-link,
+.navbar .right-buttons a {
+  color: var(--main) !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--main) !important;
+  padding: 4px 8px;
+}
+
+.navbar .right-buttons a { padding: 4px 12px; }
+.navbar .right-buttons { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.navbar .right-buttons button { padding: 6px 12px; background: var(--card); color: var(--text); }
+
+.navbar .home-link:hover,
+.navbar .right-buttons a:hover,
+.navbar .right-buttons button:hover {
+  background-color: var(--main-dark) !important;
+  color: white !important;
+  border-color: var(--main-dark) !important;
+}
+
+/* ============================================================
+   3. 主要佈局
+   ============================================================ */
+.layout {
+  max-width: 1050px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* ============================================================
+   4. 內容區塊與表格
+   ============================================================ */
+.content {
+  background: var(--card);
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow-x: hidden;
+}
+
+.content h1 {
+  text-align: center;
+  color: var(--text);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.table-wrapper {
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 20px;
+  max-height: 600px;
+}
+
+table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th, td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #000;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+thead tr th {
+  background: var(--table-head);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: none;
+  padding-bottom: 10px;
+  box-shadow: inset 0 -2px 0 #000; /* 用 box-shadow 畫底線，往下捲動時才不會消失 */
+  text-align: center;
+}
+
+/* 一般模式 */
+td a {color: #2563eb;text-decoration: none;}
+td a:hover {color: #1e40af;text-decoration: underline;}
+
+/* 深夜模式 */
+body.dark td a {color: #93c5fd;}
+body.dark td a:hover {color: #ffffff;}
+
+/* 第一戰隊與卡邦無限之間的區隔粗線（僅超級戰隊欄） */
+td.divider-top { border-top: 3px solid #000; }
+body.dark td.divider-top { border-top-color: #475569; }
+/* 2026 第二列只有超級戰隊欄，避免被當成第 1 欄而置中 */
+td.sentai-only { text-align: left !important; }
+
+/* 特定欄位寬度與對齊（百分比分配，不產生水平捲軸） */
+th:nth-child(1), td:nth-child(1) { width: 12%; text-align: center; }
+th:nth-child(2), td:nth-child(2) { width: 10%; text-align: center; }
+th:nth-child(3), td:nth-child(3),
+th:nth-child(4), td:nth-child(4),
+th:nth-child(5), td:nth-child(5) { width: 26%; text-align: left; }
+
+/* 表頭一律置中（需壓過上面各欄的對齊設定） */
+thead tr th:nth-child(n) { text-align: center; }
+
+.card-link { display: block; }
+.card-link .num { display: inline-block; text-align: right; margin-right: 6px; }
+
+
+/* ============================================================
+   5. 連結組件
+   ============================================================ */
+.link-boxes { display: flex; align-items: center; gap: 6px; }
+
+.link-boxes a {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  padding: 4px 6px;
+  font-size: 0.75rem;
+  border: 1px solid var(--main);
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+  transition: 0.2s;
+  color: var(--main);
+  text-decoration: none;
+}
+
+.link-boxes a:hover {
+  color: #fff;
+  background-color: var(--main-dark);
+  border-color: var(--main-dark);
+}
+
+/* ============================================================
+   6. 深色模式細節優化
+   ============================================================ */
+body.dark table,
+body.dark th,
+body.dark td {
+    color: #dfe2f0;
+    border-bottom: 1px solid #3a3f52;
+}
+
+body.dark thead tr th {
+    background-color: #2c3340;
+    color: #e0e7ff;
+    border-bottom: none;
+    box-shadow: inset 0 -2px 0 #475569;
+}
+
+body.dark .link-boxes a {
+    color: #80b3ff;
+    border-color: #80b3ff;
+}
+
+body.dark .link-boxes a:hover {
+    background-color: #4b6cb7;
+    color: #fff;
+}
+
+/* ============================================================
+   7. 響應式設計
+   ============================================================ */
+@media(max-width: 1200px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { order: 2; }
+  .content { order: 1; }
+  .navbar a:first-child { margin-bottom: 5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <!-- 左側回目錄 -->
+  <a href="https://ba29bin06h.github.io/BL_Drama/Catalog.html" class="home-link">
+    🏠 回目錄 (Back To Catalog)
+  </a>
+  <a href="https://ba29bin06h.github.io/BL_Drama/JPBL6_Tokusatsu.html" class="home-link">
+    📖 回日本BL劇6_依特攝分類
+  </a>
+
+  <!-- 右側按鈕群 -->
+  <div class="right-buttons">
+    <a href="https://www.dcard.tw/@ba06bin29h" target="_blank">
+      💬 Dcard 個人牆
+    </a>
+    <button id="darkBtn" onclick="toggleDark()">🌙 夜間模式</button>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="content">
+    <h1>日本特攝時間軸</h1>
+
+    <div class="table-wrapper">
+      <table id="blTable">
+        <thead>
+                <tr>
+                    <th>日本年分</th>
+                    <th>西元年分</th>
+                    <th>假面騎士 (9月)<br><span class="sub-text">50集，日0900</span></th>
+                    <th>超人力霸王 (7月)<br><span class="sub-text">25集，六0900</span></th>
+                    <th>超級戰隊 (3月)<br><span class="sub-text">50集，日0930</span></th>
+                </tr>
+        </thead>
+				<tbody>
+				<tr>
+				<td>平成22年</td>
+				<td>2010</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%AA%E3%83%BC%E3%82%BA/OOO' target='_blank'>仮面ライダーオーズ/OOO</a></td>
+				<td>&nbsp;</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E5%A4%A9%E8%A3%85%E6%88%A6%E9%9A%8A%E3%82%B4%E3%82%BB%E3%82%A4%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>天装戦隊ゴセイジャー</a></td>
+				</tr>
+				<tr>
+				<td>平成23年</td>
+				<td>2011</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%83%95%E3%82%A9%E3%83%BC%E3%82%BC' target='_blank'>仮面ライダーフォーゼ</a></td>
+				<td>&nbsp;</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E6%B5%B7%E8%B3%8A%E6%88%A6%E9%9A%8A%E3%82%B4%E3%83%BC%E3%82%AB%E3%82%A4%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>海賊戦隊ゴーカイジャー</a></td>
+				</tr>
+				<tr>
+				<td>平成24年</td>
+				<td>2012</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%82%B6%E3%83%BC%E3%83%89' target='_blank'>仮面ライダーウィザード</a></td>
+				<td>&nbsp;</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E7%89%B9%E5%91%BD%E6%88%A6%E9%9A%8A%E3%82%B4%E3%83%BC%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA' target='_blank'>特命戦隊ゴーバスターズ</a></td>
+				</tr>
+				<tr>
+				<td>平成25年</td>
+				<td>2013</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E9%8E%A7%E6%AD%A6/%E3%82%AC%E3%82%A4%E3%83%A0' target='_blank'>仮面ライダー鎧武</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%82%AE%E3%83%B3%E3%82%AC' target='_blank'>ウルトラマンギンガ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E7%8D%A3%E9%9B%BB%E6%88%A6%E9%9A%8A%E3%82%AD%E3%83%A7%E3%82%A6%E3%83%AA%E3%83%A5%E3%82%A6%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>獣電戦隊キョウリュウジャー</a></td>
+				</tr>
+				<tr>
+				<td>平成26年</td>
+				<td>2014</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96' target='_blank'>仮面ライダードライブ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%82%AE%E3%83%B3%E3%82%ACS' target='_blank'>ウルトラマンギンガS</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E7%83%88%E8%BB%8A%E6%88%A6%E9%9A%8A%E3%83%88%E3%83%83%E3%82%AD%E3%83%A5%E3%82%A6%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>烈車戦隊トッキュウジャー</a></td>
+				</tr>
+				<tr>
+				<td>平成27年</td>
+				<td>2015</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%B4%E3%83%BC%E3%82%B9%E3%83%88' target='_blank'>仮面ライダーゴースト</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3X' target='_blank'>ウルトラマンX</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E6%89%8B%E8%A3%8F%E5%89%A3%E6%88%A6%E9%9A%8A%E3%83%8B%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>手裏剣戦隊ニンニンジャー</a></td>
+				</tr>
+				<tr>
+				<td>平成28年</td>
+				<td>2016</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%A8%E3%82%B0%E3%82%BC%E3%82%A4%E3%83%89' target='_blank'>仮面ライダーエグゼイド</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%82%AA%E3%83%BC%E3%83%96' target='_blank'>ウルトラマンオーブ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E5%8B%95%E7%89%A9%E6%88%A6%E9%9A%8A%E3%82%B8%E3%83%A5%E3%82%A6%E3%82%AA%E3%82%A6%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>動物戦隊ジュウオウジャー</a></td>
+				</tr>
+				<tr>
+				<td>平成29年</td>
+				<td>2017</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%83%93%E3%83%AB%E3%83%89' target='_blank'>仮面ライダービルド</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%BC%E3%83%89' target='_blank'>ウルトラマンジード</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E5%AE%87%E5%AE%99%E6%88%A6%E9%9A%8A%E3%82%AD%E3%83%A5%E3%82%A6%E3%83%AC%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>宇宙戦隊キュウレンジャー</a></td>
+				</tr>
+				<tr>
+				<td>平成30年</td>
+				<td>2018</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%B8%E3%82%AA%E3%82%A6' target='_blank'>仮面ライダージオウ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3R/B' target='_blank'>ウルトラマンR/B</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E5%BF%AB%E7%9B%97%E6%88%A6%E9%9A%8A%E3%83%AB%E3%83%91%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%BCVS%E8%AD%A6%E5%AF%9F%E6%88%A6%E9%9A%8A%E3%83%91%E3%83%88%E3%83%AC%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>快盗戦隊ルパンレンジャーVS警察戦隊パトレンジャー</a></td>
+				</tr>
+				<tr>
+				<td>令和1年</td>
+				<td>2019</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%BC%E3%83%AD%E3%83%AF%E3%83%B3' target='_blank'>仮面ライダーゼロワン</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%82%BF%E3%82%A4%E3%82%AC' target='_blank'>ウルトラマンタイガ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E9%A8%8E%E5%A3%AB%E7%AB%9C%E6%88%A6%E9%9A%8A%E3%83%AA%E3%83%A5%E3%82%A6%E3%82%BD%E3%82%A6%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>騎士竜戦隊リュウソウジャー</a></td>
+				</tr>
+				<tr>
+				<td>令和2年</td>
+				<td>2020</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%BB%E3%82%A4%E3%83%90%E3%83%BC' target='_blank'>仮面ライダーセイバー</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3Z' target='_blank'>ウルトラマンZ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E9%AD%94%E9%80%B2%E6%88%A6%E9%9A%8A%E3%82%AD%E3%83%A9%E3%83%A1%E3%82%A4%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>魔進戦隊キラメイジャー</a></td>
+				</tr>
+				<tr>
+				<td>令和3年</td>
+				<td>2021</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%83%AA%E3%83%90%E3%82%A4%E3%82%B9' target='_blank'>仮面ライダーリバイス</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC_NEW_GENERATION_TIGA' target='_blank'>ウルトラマントリガー</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E6%A9%9F%E7%95%8C%E6%88%A6%E9%9A%8A%E3%82%BC%E3%83%B3%E3%82%AB%E3%82%A4%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>機界戦隊ゼンカイジャー</a></td>
+				</tr>
+				<tr>
+				<td>令和4年</td>
+				<td>2022</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%AE%E3%83%BC%E3%83%84' target='_blank'>仮面ライダーギーツ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%83%87%E3%83%83%E3%82%AB%E3%83%BC' target='_blank'>ウルトラマンデッカー</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E6%9A%B4%E5%A4%AA%E9%83%8E%E6%88%A6%E9%9A%8A%E3%83%89%E3%83%B3%E3%83%96%E3%83%A9%E3%82%B6%E3%83%BC%E3%82%BA' target='_blank'>暴太郎戦隊ドンブラザーズ</a></td>
+				</tr>
+				<tr>
+				<td>令和5年</td>
+				<td>2023</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%AC%E3%83%83%E3%83%81%E3%83%A3%E3%83%BC%E3%83%89' target='_blank'>仮面ライダーガッチャード</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%83%96%E3%83%AC%E3%83%BC%E3%82%B6%E3%83%BC' target='_blank'>ウルトラマンブレーザー</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E7%8E%8B%E6%A7%98%E6%88%A6%E9%9A%8A%E3%82%AD%E3%83%B3%E3%82%B0%E3%82%AA%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>王様戦隊キングオージャー</a></td>
+				</tr>
+				<tr>
+				<td>令和6年</td>
+				<td>2024</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%AC%E3%83%B4' target='_blank'>仮面ライダーガヴ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%82%A2%E3%83%BC%E3%82%AF' target='_blank'>ウルトラマンアーク</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E7%88%86%E4%B8%8A%E6%88%A6%E9%9A%8A%E3%83%96%E3%83%B3%E3%83%96%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>爆上戦隊ブンブンジャー</a></td>
+				</tr>
+				<tr>
+				<td>令和7年</td>
+				<td>2025</td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%BC%E3%83%83%E3%83%84' target='_blank'>仮面ライダーゼッツ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%82%AA%E3%83%A1%E3%82%AC' target='_blank'>ウルトラマンオメガ</a></td>
+				<td><a href='https://ja.wikipedia.org/wiki/%E3%83%8A%E3%83%B3%E3%83%90%E3%83%BC%E3%83%AF%E3%83%B3%E6%88%A6%E9%9A%8A%E3%82%B4%E3%82%B8%E3%83%A5%E3%82%A6%E3%82%B8%E3%83%A3%E3%83%BC' target='_blank'>ナンバーワン戦隊ゴジュウジャー</a></td>
+				</tr>
+					<tr>
+					<td rowspan='2'>令和8年</td>
+					<td rowspan='2'>2026</td>
+					<td rowspan='2'><a href='https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%83%9E%E3%82%A4%E3%82%B9' target='_blank'>仮面ライダーマイス</a></td>
+					<td rowspan='2'><a href='https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%83%86%E3%82%AA' target='_blank'>ウルトラマンテオ</a></td>
+					<td class='divider-top'><a href='https://ja.wikipedia.org/wiki/%E8%B6%85%E5%AE%87%E5%AE%99%E5%88%91%E4%BA%8B%E3%82%AE%E3%83%A3%E3%83%90%E3%83%B3_%E3%82%A4%E3%83%B3%E3%83%95%E3%82%A3%E3%83%8B%E3%83%86%E3%82%A3' target='_blank'>超宇宙刑事ギャバン インフィニティ</a></td>
+					</tr>
+					<tr>
+					<td class='sentai-only'><a href='https://ja.wikipedia.org/wiki/%E8%A7%92%E9%86%92%E3%83%8F%E3%83%B3%E3%82%BF%E3%83%BC_%E3%82%AA%E3%83%A1%E3%82%AC%E3%83%9B%E3%83%BC%E3%83%B3' target='_blank'>角醒ハンター オメガホーン</a></td>
+					</tr>
+  <!-- 後續其他條目以同樣方式加入 -->
+</tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleDark() {
+  document.body.classList.toggle("dark");
+  
+  const darkBtn = document.getElementById("darkBtn");
+  if(document.body.classList.contains("dark")) {
+    darkBtn.textContent = "☀️ 日間模式"; 
+  } else {
+    darkBtn.textContent = "🌙 夜間模式"; 
+  }
+}
+
+</script>
+
+</body>
+</html>
